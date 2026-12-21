@@ -47,8 +47,14 @@ pub fn registry() -> Registry {
 /// resolved by the host's compiled-in template table rather than the
 /// filesystem.
 pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
-    &[(
-        "stack-cargo",
-        include_str!("../../../../plugins/stack-cargo/plugin.jsonc"),
-    )]
+    &[
+        (
+            "stack-cargo",
+            include_str!("../../../../plugins/stack-cargo/plugin.jsonc"),
+        ),
+        (
+            "stack-node",
+            include_str!("../../../../plugins/stack-node/plugin.jsonc"),
+        ),
+    ]
 }

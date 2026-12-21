@@ -1,0 +1,25 @@
+{
+  "name": "{{ name }}",
+  "version": "0.1.0",
+  "description": "",
+  "type": "module",
+  "main": "{% if typescript %}dist/index.js{% else %}src/index.js{% endif %}",
+  "scripts": {
+    "start": "{% if typescript %}node dist/index.js{% else %}node src/index.js{% endif %}",
+    "build": "{% if typescript %}tsc{% else %}node --check src/index.js{% endif %}",
+    "dev": "{% if typescript %}tsx watch src/index.ts{% else %}node --watch src/index.js{% endif %}",
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0"{% if typescript %},
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0"{% endif %}
+  }
+}

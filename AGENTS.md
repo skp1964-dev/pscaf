@@ -39,7 +39,9 @@ Working rules for contributors and AI agents in this repository
   has a deterministic template renderer (placeholders + `if/else`
   blocks) and the `cargo` stack is the first bundled stack plugin
   generated from template files under `plugins/stack-cargo/`, loaded by
-  bundled discovery. Migrating the other 13 stacks is next.
+  bundled discovery; `node`/`node-ts` followed under
+  `plugins/stack-node/` (conditional JS/TS blocks). Migrating the other
+  12 stacks is next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

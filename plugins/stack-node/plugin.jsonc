@@ -1,0 +1,43 @@
+// Bundled first-party stack plugin: mise + node (JavaScript and TypeScript).
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.node",
+  "name": "Node.js",
+  "version": "2.0.0",
+  "description": "mise + node JavaScript and TypeScript project stacks",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "node", "version": ">=20", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "node",
+      "summary": "mise + node (JavaScript)",
+      "marker": "mise.toml",
+      "detect": [{ "file": "package.json", "priority": 50 }],
+      "templates": "templates/node"
+    },
+    {
+      "name": "node-ts",
+      "summary": "mise + node (TypeScript)",
+      "marker": "mise.toml",
+      "detect": [{ "file": "package.json", "priority": 50 }, { "file": "tsconfig.json", "priority": 60 }],
+      "templates": "templates/node"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}
