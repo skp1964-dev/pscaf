@@ -17,6 +17,7 @@ pscaf-cli = { path = "crates/pscaf-cli" }
 members = [
     "crates/pscaf-core",
     "crates/pscaf-templates",
+    "crates/pscaf-manifest",
     "crates/pscaf-doctor",
     "crates/pscaf-cli",
 ]
@@ -32,4 +33,6 @@ repository = "https://github.com/skp1964-dev/pscaf"
 clap = "4.5"
 toml = { version = "0.8", features = ["preserve_order"] }
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

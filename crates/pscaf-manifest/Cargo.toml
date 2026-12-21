@@ -1,0 +1,12 @@
+[package]
+name = "pscaf-manifest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Ownership manifest model and JSONC loader for pscaf"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

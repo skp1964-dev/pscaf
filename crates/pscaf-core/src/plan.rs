@@ -24,15 +24,20 @@ pub enum PlanOp {
     Remove { path: PathBuf },
     /// Change the permission bits of an existing file.
     Chmod { path: PathBuf, mode: u32 },
+    /// Write a host-owned metadata file (for example the ownership
+    /// manifest). Unlike [`PlanOp::Write`] it is never treated as a
+    /// conflict: the host owns its content and keeps a journal backup.
+    UpdateMetadata { path: PathBuf, content: String },
 }
 
 impl PlanOp {
     /// The relative destination of this operation.
     pub fn path(&self) -> &Path {
         match self {
-            PlanOp::Write { path, .. } | PlanOp::Remove { path } | PlanOp::Chmod { path, .. } => {
-                path
-            }
+            PlanOp::Write { path, .. }
+            | PlanOp::Remove { path }
+            | PlanOp::Chmod { path, .. }
+            | PlanOp::UpdateMetadata { path, .. } => path,
         }
     }
 }
@@ -149,6 +154,7 @@ impl Plan {
                         });
                     }
                 }
+                PlanOp::UpdateMetadata { .. } => {}
             }
         }
         conflicts
@@ -353,6 +359,31 @@ fn apply_one(root: &Path, entry: &Path, op: &PlanOp, records: &mut Vec<Record>) 
                 "remove\t{}\t{}\t{mode:o}",
                 op.path().display(),
                 backup_name(entry, &backup)
+            ))
+        }
+        PlanOp::UpdateMetadata { content, .. } => {
+            let backup = backup_of(root, entry, &path, records.len())?;
+            let old_mode = backup.as_ref().and_then(|_| mode_of(&path));
+            atomic_write(&path, content, Some(0o644))?;
+            records.push(Record::Write {
+                path: op.path().to_path_buf(),
+                backup,
+                mode: old_mode,
+            });
+            Ok(format!(
+                "write\t{}\t{}\t{}",
+                op.path().display(),
+                records
+                    .last()
+                    .and_then(|record| match record {
+                        Record::Write { backup, .. } =>
+                            backup.as_ref().map(|path| backup_name(entry, path)),
+                        _ => None,
+                    })
+                    .unwrap_or_else(|| "-".to_string()),
+                old_mode
+                    .map(|mode| format!("{mode:o}"))
+                    .unwrap_or_else(|| "-".to_string())
             ))
         }
         PlanOp::Chmod { mode, .. } => {
@@ -569,6 +600,27 @@ mod tests {
             content: content.to_string(),
             mode: Some(0o644),
         }
+    }
+
+    #[test]
+    fn metadata_writes_ignore_existing_content_and_undo() {
+        let temp = Temp::new();
+        std::fs::write(temp.path().join("manifest.jsonc"), "old").unwrap();
+        let plan = Plan::new(vec![PlanOp::UpdateMetadata {
+            path: PathBuf::from("manifest.jsonc"),
+            content: "new\n".to_string(),
+        }]);
+        let report = plan.apply(temp.path(), &ApplyOptions::default()).unwrap();
+        assert_eq!(report.status, ApplyStatus::Applied);
+        assert_eq!(
+            std::fs::read_to_string(temp.path().join("manifest.jsonc")).unwrap(),
+            "new\n"
+        );
+        undo_last(temp.path(), None).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(temp.path().join("manifest.jsonc")).unwrap(),
+            "old"
+        );
     }
 
     #[test]

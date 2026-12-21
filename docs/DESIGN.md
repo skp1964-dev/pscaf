@@ -1438,8 +1438,10 @@ start
 (metadata + ownership manifest + plugin set);
 if (ownership manifest exists?) then (yes)
 else (no)
-  :Report missing ownership manifest;
-  :Advise "pscafng doctor --fix";
+  :Bootstrap manifest from the
+current tree (D-20): matching files
+become managed, differing files seeded;
+  :Write .pscaf/manifest.jsonc;
   stop
 endif
 

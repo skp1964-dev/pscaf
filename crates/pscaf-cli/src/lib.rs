@@ -10,6 +10,8 @@ use pscaf_core::{ArgKind, ArgValue, InitRequest, Registry, Stack};
 use pscaf_templates::manuals;
 use pscaf_templates::stacks;
 
+mod update;
+
 /// The version reported by `--version`.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -93,6 +95,21 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
                 .unwrap_or_default();
             show_help(&topic, registry)
         }
+        Some(("update", sub)) => update::run_update(&update::UpdateArgs {
+            path: sub
+                .get_one::<String>("path")
+                .cloned()
+                .unwrap_or_else(|| ".".to_string()),
+            stack: sub.get_one::<String>("stack").cloned(),
+            dry_run: sub.get_flag("dry_run"),
+            force: sub.get_flag("force"),
+            yes: sub.get_flag("yes"),
+        }),
+        Some(("undo", sub)) => update::run_undo(
+            sub.get_one::<String>("path")
+                .map(String::as_str)
+                .unwrap_or("."),
+        ),
         Some(("init", sub)) => match sub.subcommand() {
             None => {
                 println!("{}", init_synopsis(registry));
@@ -349,7 +366,9 @@ fn build_command(registry: &Registry) -> Command {
             Arg::new("stack")
                 .long("stack")
                 .value_name("<name>")
-                .value_parser(clap::builder::PossibleValuesParser::new(stack_names)),
+                .value_parser(clap::builder::PossibleValuesParser::new(
+                    stack_names.clone(),
+                )),
         )
         .arg(Arg::new("fix").long("fix").action(ArgAction::SetTrue))
         .arg(
@@ -388,6 +407,48 @@ fn build_command(registry: &Registry) -> Command {
                         .value_name("<topic>")
                         .num_args(0..)
                         .action(ArgAction::Append),
+                ),
+        )
+        .subcommand(
+            Command::new("update")
+                .disable_help_flag(true)
+                .arg(help_arg())
+                .arg(
+                    Arg::new("path")
+                        .value_name("path")
+                        .num_args(0..=1)
+                        .default_value("."),
+                )
+                .arg(
+                    Arg::new("stack")
+                        .long("stack")
+                        .value_name("<name>")
+                        .value_parser(clap::builder::PossibleValuesParser::new(
+                            stack_names.clone(),
+                        )),
+                )
+                .arg(
+                    Arg::new("dry_run")
+                        .long("dry-run")
+                        .action(ArgAction::SetTrue),
+                )
+                .arg(Arg::new("force").long("force").action(ArgAction::SetTrue))
+                .arg(
+                    Arg::new("yes")
+                        .short('y')
+                        .long("yes")
+                        .action(ArgAction::SetTrue),
+                ),
+        )
+        .subcommand(
+            Command::new("undo")
+                .disable_help_flag(true)
+                .arg(help_arg())
+                .arg(
+                    Arg::new("path")
+                        .value_name("path")
+                        .num_args(0..=1)
+                        .default_value("."),
                 ),
         )
 }

@@ -20,8 +20,11 @@ Working rules for contributors and AI agents in this repository
   and all 128 parity cases pass byte-exact against the goldens
   (`./scripts/parity`): init/help for the 14 stacks and doctor
   diagnostics, fixes and legacy metadata handling. The Plan/apply engine
-  with journal and undo lives in `pscaf-core`; the ownership manifest,
-  `update` and `undo` commands are the next Phase 2 work.
+  with journal and undo lives in `pscaf-core`; `pscaf-manifest` owns the
+  JSONC ownership manifest, and `pscafng update` (lazy bootstrap,
+  `--dry-run`, `--force`) and `pscafng undo` build on top of them
+  (D-20). The remaining Phase 2 work is the lifecycle generators and
+  the wider update policy.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the
