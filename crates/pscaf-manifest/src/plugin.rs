@@ -231,11 +231,15 @@ pub struct PluginManifest {
 }
 
 impl PluginManifest {
+    /// Parse a manifest from JSONC text.
+    pub fn parse(text: &str) -> Result<Self, PluginError> {
+        let stripped = crate::jsonc::strip(text);
+        Ok(serde_json::from_str(&stripped)?)
+    }
+
     /// Load a manifest from a JSONC file.
     pub fn load(path: &Path) -> Result<Self, PluginError> {
-        let text = std::fs::read_to_string(path)?;
-        let stripped = crate::jsonc::strip(&text);
-        Ok(serde_json::from_str(&stripped)?)
+        Self::parse(&std::fs::read_to_string(path)?)
     }
 }
 

@@ -388,6 +388,7 @@ version = "2.0.0"
 dependencies = [
  "pscaf-manifest",
  "pscaf-plugin-sdk",
+ "pscaf-templates",
  "semver",
  "serde_json",
 ]

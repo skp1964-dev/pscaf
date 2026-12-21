@@ -1,0 +1,36 @@
+// Bundled first-party stack plugin: mise + cargo.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.cargo",
+  "name": "Cargo / Rust",
+  "version": "2.0.0",
+  "description": "mise + cargo Rust project stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "cargo", "version": ">=1.75", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "cargo",
+      "summary": "mise + cargo (basic Rust project)",
+      "marker": "Cargo.toml",
+      "detect": [{ "file": "Cargo.toml", "priority": 100 }],
+      "templates": "templates/cargo"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

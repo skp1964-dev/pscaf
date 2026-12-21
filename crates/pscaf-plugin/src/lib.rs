@@ -78,6 +78,8 @@ pub struct HostContext {
     pub env_paths: Vec<PathBuf>,
     /// `~/.config/pscaf/plugins`.
     pub user_dir: Option<PathBuf>,
+    /// Compiled-in plugin manifests as (logical root, JSONC text).
+    pub bundled: &'static [(&'static str, &'static str)],
 }
 
 impl HostContext {
@@ -93,6 +95,7 @@ impl HostContext {
             project_root,
             env_paths,
             user_dir,
+            bundled: pscaf_templates::stacks::bundled_plugins(),
         }
     }
 }
@@ -162,6 +165,49 @@ pub fn discover_unlocked(ctx: &HostContext) -> PluginSet {
 fn discover_with(ctx: &HostContext, verify_lock: bool) -> PluginSet {
     let mut plugins: Vec<PluginCandidate> = Vec::new();
     let mut diagnostics: Vec<PluginDiagnostic> = Vec::new();
+
+    // Compiled-in bundled plugins come first and cannot be shadowed.
+    for (logical_root, text) in ctx.bundled {
+        let manifest = match PluginManifest::parse(text) {
+            Ok(manifest) => manifest,
+            Err(error) => {
+                diagnostics.push(diagnostic(
+                    None,
+                    Severity::Error,
+                    "bundled-manifest-invalid",
+                    format!("{logical_root}: {error}"),
+                ));
+                continue;
+            }
+        };
+        let id = manifest.id.clone();
+        match validate_manifest(&manifest, &ctx.host) {
+            Err(error) => {
+                diagnostics.push(diagnostic(
+                    Some(&id),
+                    Severity::Error,
+                    "manifest-invalid",
+                    error.to_string(),
+                ));
+                continue;
+            }
+            Ok(warnings) => {
+                for warning in warnings {
+                    diagnostics.push(diagnostic(
+                        Some(&id),
+                        Severity::Warning,
+                        "capability-unknown",
+                        warning,
+                    ));
+                }
+            }
+        }
+        plugins.push(PluginCandidate {
+            root: PathBuf::from(format!("<bundled>/{logical_root}")),
+            source: DiscoverySource::Bundled,
+            manifest,
+        });
+    }
 
     let mut sources: Vec<(DiscoverySource, PathBuf)> = Vec::new();
     for dir in &ctx.env_paths {
@@ -525,6 +571,7 @@ mod tests {
             project_root: Some(project.to_path_buf()),
             env_paths: Vec::new(),
             user_dir: None,
+            bundled: &[],
         }
     }
 

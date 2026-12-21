@@ -9,5 +9,6 @@ description = "Plugin discovery, validation and dependency resolution for pscaf"
 [dependencies]
 pscaf-manifest = { path = "../pscaf-manifest" }
 pscaf-plugin-sdk = { path = "../pscaf-plugin-sdk" }
+pscaf-templates = { path = "../pscaf-templates" }
 semver.workspace = true
 serde_json.workspace = true

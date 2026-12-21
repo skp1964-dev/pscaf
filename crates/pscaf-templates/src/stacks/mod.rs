@@ -40,3 +40,15 @@ pub static STACKS: &[&Stack] = &[
 pub fn registry() -> Registry {
     Registry::new(STACKS)
 }
+
+/// Compiled-in plugin manifests as (logical root, JSONC text).
+///
+/// Bundled plugins are part of the binary, so their template paths are
+/// resolved by the host's compiled-in template table rather than the
+/// filesystem.
+pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
+    &[(
+        "stack-cargo",
+        include_str!("../../../../plugins/stack-cargo/plugin.jsonc"),
+    )]
+}

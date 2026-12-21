@@ -35,9 +35,11 @@ Working rules for contributors and AI agents in this repository
   rejects changed plugins until re-locked; `scaffold` generates a
   plugin that `check` accepts. `pscaf-plugin-sdk` holds the JSON-RPC
   wire types and `pscaf-plugin::hooks` the stdio hook client
-  (hello/ready handshake, capability invoke, timeouts). Bundled plugin
-  discovery and the migration of the 14 stacks to plugin manifests are
-  next.
+  (hello/ready handshake, capability invoke, timeouts). `pscaf-templates`
+  has a deterministic template renderer (placeholders + `if/else`
+  blocks) and the `cargo` stack is the first bundled stack plugin
+  generated from template files under `plugins/stack-cargo/`, loaded by
+  bundled discovery. Migrating the other 13 stacks is next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

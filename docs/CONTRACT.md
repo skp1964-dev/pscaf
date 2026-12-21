@@ -255,14 +255,16 @@ parity cases still pass without them.
 - `plugin list [--path <project>]`: discovers plugins in
   `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins` then
   `<project>/.pscaf/plugins` (project defaults to the current
-  directory), rejects duplicate ids, resolves dependencies and prints the
-  activation order as `  <id> <version> <source>`. Diagnostics go to
-  stderr; exit 1 when any is an error.
+  directory) after the compiled-in bundled plugins, rejects duplicate
+  ids, resolves dependencies and prints the activation order as
+  `  <id> <version> <source>`. Diagnostics go to stderr; exit 1 when any
+  is an error.
 - `plugin info <id> [--path <project>]`: prints the manifest summary of
   one discovered plugin; exit 1 when it is not found.
 - `plugin lock [--path <project>]`: writes `.pscaf/plugins.lock.jsonc`
   (schema v1: id, version, source, sourcePath, `sha256:` manifest
-  digest) for the resolved external plugins. Discovery verifies the
+  digest) for the resolved external plugins (bundled plugins are not
+  locked). Discovery verifies the
   lockfile: a changed manifest is rejected as `lockfile-mismatch` until
   re-locked, and a missing locked plugin is a warning.
 - `plugin scaffold <name> [--path <parent>] [--stack <stack>]`: creates

@@ -10,7 +10,9 @@ use pscaf_manifest::{
     check_paths, validate_manifest, HostInfo, LockEntry, PluginLockfile, PluginManifest,
     LOCKFILE_PATH,
 };
-use pscaf_plugin::{discover, discover_unlocked, HostContext, PluginSet, Severity};
+use pscaf_plugin::{
+    discover, discover_unlocked, DiscoverySource, HostContext, PluginSet, Severity,
+};
 
 fn host_context(path: Option<&str>) -> HostContext {
     let project_root = match path {
@@ -91,9 +93,11 @@ pub fn run_lock(path: Option<&str>) -> i32 {
         eprintln!("pscaf plugin lock: no project directory");
         return 1;
     };
+    // The lockfile pins external plugins; bundled ones ship with the binary.
     let mut entries: Vec<LockEntry> = set
         .plugins
         .iter()
+        .filter(|plugin| plugin.source != DiscoverySource::Bundled)
         .map(|plugin| LockEntry {
             id: plugin.id().to_string(),
             version: plugin.version().to_string(),
