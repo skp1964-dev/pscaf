@@ -8,3 +8,6 @@ description = "Embedded manuals and first-party stack generators for pscaf"
 
 [dependencies]
 pscaf-core = { path = "../pscaf-core" }
+
+[dev-dependencies]
+pscaf-manifest = { path = "../pscaf-manifest" }

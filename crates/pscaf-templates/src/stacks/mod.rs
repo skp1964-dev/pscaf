@@ -46,6 +46,7 @@ pub fn registry() -> Registry {
 /// Bundled plugins are part of the binary, so their template paths are
 /// resolved by the host's compiled-in template table rather than the
 /// filesystem.
+#[allow(clippy::items_after_test_module)]
 pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
     &[
         (
@@ -97,4 +98,51 @@ pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
             include_str!("../../../../plugins/stack-python/plugin.jsonc"),
         ),
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn every_stack_is_declared_by_a_bundled_plugin() {
+        let host = pscaf_manifest::HostInfo::current();
+        let mut declared: BTreeSet<String> = BTreeSet::new();
+        for (root, text) in bundled_plugins() {
+            let manifest = pscaf_manifest::PluginManifest::parse(text)
+                .unwrap_or_else(|error| panic!("{root}: {error}"));
+            pscaf_manifest::validate_manifest(&manifest, &host)
+                .unwrap_or_else(|error| panic!("{root}: {error}"));
+            for stack in &manifest.stacks {
+                assert!(
+                    declared.insert(stack.name.clone()),
+                    "stack {} is declared twice",
+                    stack.name
+                );
+                let known = STACKS
+                    .iter()
+                    .find(|candidate| candidate.name == stack.name)
+                    .unwrap_or_else(|| panic!("manifest declares unknown stack {}", stack.name));
+                assert_eq!(known.summary, stack.summary, "{} summary", stack.name);
+            }
+        }
+        for stack in STACKS {
+            assert!(
+                declared.contains(stack.name),
+                "stack {} has no bundled plugin manifest",
+                stack.name
+            );
+            assert!(
+                stack.detect.is_some(),
+                "stack {} has no detect hook",
+                stack.name
+            );
+            assert!(
+                stack.render.is_some(),
+                "stack {} has no render hook",
+                stack.name
+            );
+        }
+    }
 }
