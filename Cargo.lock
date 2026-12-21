@@ -349,6 +349,7 @@ dependencies = [
  "pscaf-core",
  "pscaf-doctor",
  "pscaf-manifest",
+ "pscaf-plugin",
  "pscaf-templates",
 ]
 
@@ -379,6 +380,14 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "pscaf-plugin"
+version = "2.0.0"
+dependencies = [
+ "pscaf-manifest",
+ "semver",
 ]
 
 [[package]]

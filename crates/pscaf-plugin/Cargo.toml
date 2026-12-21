@@ -1,0 +1,11 @@
+[package]
+name = "pscaf-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Plugin discovery, validation and dependency resolution for pscaf"
+
+[dependencies]
+pscaf-manifest = { path = "../pscaf-manifest" }
+semver.workspace = true

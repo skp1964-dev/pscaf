@@ -728,9 +728,12 @@ The Python implementation remains the reference until Phase 6.
 - Extract stack knowledge from Python modules into first-party JSONC
   manifests + templates, initially bundled.
   (Started 2026-12-21: the plugin manifest v1 model with strict
-  validation, semver host/API compatibility checks, path containment and
-  `pscafng plugin check` exist in `pscaf-manifest`/`pscaf-cli`.
-  Bundled discovery and moving the 14 stack generators behind manifests
+  validation, semver host/API compatibility checks and path containment
+  lives in `pscaf-manifest`; `pscaf-plugin` discovers plugins from
+  `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins` and
+  `.pscaf/plugins`, rejects duplicate ids and resolves dependencies;
+  `pscafng plugin check/list/info` expose it. Bundled plugin discovery,
+  the lockfile and moving the 14 stack generators behind manifests
   remain.)
 - Add executable hook protocol (JSON-RPC stdio) + SDK + conformance kit.
 - Implement external discovery, lockfile, compatibility preflight,

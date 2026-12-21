@@ -18,6 +18,7 @@ members = [
     "crates/pscaf-core",
     "crates/pscaf-templates",
     "crates/pscaf-manifest",
+    "crates/pscaf-plugin",
     "crates/pscaf-doctor",
     "crates/pscaf-cli",
 ]

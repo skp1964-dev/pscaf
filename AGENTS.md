@@ -27,9 +27,12 @@ Working rules for contributors and AI agents in this repository
   (`--lifecycle`, `--ci`, `--desktop`, `--completions`, `--autostart`);
   default init output is unchanged, so parity still passes
   (see `docs/CONTRACT.md` §2.6). Phase 3 has started with the plugin
-  manifest v1 contract in `pscaf-manifest` and `pscafng plugin check`;
-  bundled plugin discovery and the migration of the 14 stacks to plugin
-  manifests are next.
+  manifest v1 contract in `pscaf-manifest` and the `pscaf-plugin` host
+  (discovery from `$PSCAF_PLUGIN_PATH`, the user dir and
+  `.pscaf/plugins`, duplicate rejection, dependency resolution) exposed
+  as `pscafng plugin check/list/info`. Bundled plugin discovery, the
+  lockfile and the migration of the 14 stacks to plugin manifests are
+  next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

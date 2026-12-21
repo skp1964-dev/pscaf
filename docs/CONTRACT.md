@@ -252,6 +252,14 @@ parity cases still pass without them.
   checks declared paths stay inside the plugin root, and prints
   `✅ <id> <version> is valid` (exit 0) or `❌ ...` (exit 1). Unknown
   capability names are reported as warnings.
+- `plugin list [--path <project>]`: discovers plugins in
+  `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins` then
+  `<project>/.pscaf/plugins` (project defaults to the current
+  directory), rejects duplicate ids, resolves dependencies and prints the
+  activation order as `  <id> <version> <source>`. Diagnostics go to
+  stderr; exit 1 when any is an error.
+- `plugin info <id> [--path <project>]`: prints the manifest summary of
+  one discovered plugin; exit 1 when it is not found.
 
 These extensions have no reference golden fixtures; their behaviour is
 covered by Rust unit and integration tests instead.

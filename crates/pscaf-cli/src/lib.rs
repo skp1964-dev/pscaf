@@ -96,20 +96,27 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
                 .unwrap_or_default();
             show_help(&topic, registry)
         }
-        Some(("plugin", sub)) => {
-            match sub.subcommand() {
-                Some(("check", check)) => plugin::run_check(
-                    check
-                        .get_one::<String>("path")
-                        .map(String::as_str)
-                        .unwrap_or("."),
-                ),
-                _ => {
-                    println!("pscaf plugin - manage stack plugins\n\nusage:\n  pscaf plugin check <path>");
-                    0
-                }
+        Some(("plugin", sub)) => match sub.subcommand() {
+            Some(("check", check)) => plugin::run_check(
+                check
+                    .get_one::<String>("path")
+                    .map(String::as_str)
+                    .unwrap_or("."),
+            ),
+            Some(("list", list)) => {
+                plugin::run_list(list.get_one::<String>("path").map(String::as_str))
             }
-        }
+            Some(("info", info)) => plugin::run_info(
+                info.get_one::<String>("id")
+                    .map(String::as_str)
+                    .unwrap_or_default(),
+                info.get_one::<String>("path").map(String::as_str),
+            ),
+            _ => {
+                println!("pscaf plugin - manage stack plugins\n\nusage:\n  pscaf plugin check <path>\n  pscaf plugin list [--path <project>]\n  pscaf plugin info <id> [--path <project>]");
+                0
+            }
+        },
         Some(("update", sub)) => update::run_update(&update::UpdateArgs {
             path: sub
                 .get_one::<String>("path")
@@ -499,6 +506,19 @@ fn build_command(registry: &Registry) -> Command {
                         .disable_help_flag(true)
                         .arg(help_arg())
                         .arg(Arg::new("path").value_name("path").required(true)),
+                )
+                .subcommand(
+                    Command::new("list")
+                        .disable_help_flag(true)
+                        .arg(help_arg())
+                        .arg(Arg::new("path").long("path").value_name("path").num_args(1)),
+                )
+                .subcommand(
+                    Command::new("info")
+                        .disable_help_flag(true)
+                        .arg(help_arg())
+                        .arg(Arg::new("id").value_name("id").required(true))
+                        .arg(Arg::new("path").long("path").value_name("path").num_args(1)),
                 ),
         )
         .subcommand(

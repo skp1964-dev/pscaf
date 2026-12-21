@@ -11,4 +11,5 @@ clap.workspace = true
 pscaf-core = { path = "../pscaf-core" }
 pscaf-templates = { path = "../pscaf-templates" }
 pscaf-manifest = { path = "../pscaf-manifest" }
+pscaf-plugin = { path = "../pscaf-plugin" }
 pscaf-doctor = { path = "../pscaf-doctor" }
