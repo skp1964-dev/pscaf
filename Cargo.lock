@@ -350,6 +350,7 @@ dependencies = [
  "pscaf-doctor",
  "pscaf-manifest",
  "pscaf-plugin",
+ "pscaf-plugin-testkit",
  "pscaf-templates",
 ]
 

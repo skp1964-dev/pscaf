@@ -741,7 +741,8 @@ The Python implementation remains the reference until Phase 6.
   the stdio hook client (hello/ready handshake, invoke, timeouts).
   `pscaf-plugin-testkit` starts the conformance kit with manifest,
   Plan-safety/idempotence, hook-handshake, capability round-trip and
-  host-version matrix helpers; golden fixture data and the migration
+  host-version matrix helpers, and the scaffolded plugin is checked for
+  conformance in the test suite; golden fixture data and the migration
   matrix remain.
   `pscaf-templates` has a deterministic template renderer and bundled
   discovery loads `plugins/stack-cargo/plugin.jsonc` and

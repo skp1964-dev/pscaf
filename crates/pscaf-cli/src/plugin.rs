@@ -321,3 +321,24 @@ pub fn run_check(input: &str) -> i32 {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scaffolded_plugin_passes_conformance() {
+        let temp = pscaf_plugin_testkit::TempDir::new("pscaf-scaffold-conformance").unwrap();
+        let parent = temp.path().display().to_string();
+        assert_eq!(run_scaffold("hello", Some(&parent), Some("uv")), 0);
+
+        let root = temp.path().join("hello");
+        let text = std::fs::read_to_string(root.join("plugin.jsonc")).unwrap();
+        let manifest = pscaf_plugin_testkit::assert_manifest_valid(&text);
+        assert_eq!(manifest.stacks[0].name, "uv");
+        check_paths(&manifest, &root).expect("declared paths exist inside the plugin");
+
+        // A second scaffold into the same place aborts.
+        assert_eq!(run_scaffold("hello", Some(&parent), Some("uv")), 1);
+    }
+}
