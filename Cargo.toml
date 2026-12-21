@@ -20,6 +20,7 @@ members = [
     "crates/pscaf-manifest",
     "crates/pscaf-plugin-sdk",
     "crates/pscaf-plugin",
+    "crates/pscaf-plugin-testkit",
     "crates/pscaf-doctor",
     "crates/pscaf-cli",
 ]

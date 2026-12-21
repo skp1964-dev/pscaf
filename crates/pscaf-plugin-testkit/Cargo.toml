@@ -1,0 +1,12 @@
+[package]
+name = "pscaf-plugin-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Conformance helpers for pscaf plugins and plans"
+
+[dependencies]
+pscaf-core = { path = "../pscaf-core" }
+pscaf-manifest = { path = "../pscaf-manifest" }
+pscaf-plugin = { path = "../pscaf-plugin" }

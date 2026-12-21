@@ -12,40 +12,30 @@ Working rules for contributors and AI agents in this repository
 
 ## Current status
 
-- The project is at **Phase 2**. All §11 decisions (D-01..D-19) were
+- The project is at **Phase 3**. All §11 decisions (D-01..D-20) were
   accepted 2026-12-21 and recorded in `docs/DECISIONS.md`. Phase 0
   (contract, 128 golden fixtures, parity harness) is complete and
-  committed (`11d2cb9`). The Rust workspace now has `pscaf-core`,
-  `pscaf-templates`, `pscaf-doctor` and `pscaf-cli` (binary `pscafng`),
-  and all 128 parity cases pass byte-exact against the goldens
-  (`./scripts/parity`): init/help for the 14 stacks and doctor
-  diagnostics, fixes and legacy metadata handling. The Plan/apply engine
-  with journal and undo lives in `pscaf-core`; `pscaf-manifest` owns the
-  JSONC ownership manifest, and `pscafng update` (lazy bootstrap,
-  `--dry-run`, `--force`, `--prune`, `--interactive`, executable-bit
-  repair) and
-  `pscafng undo` build on top of them (D-20). The lifecycle generators are available as opt-in flags
-  (`--lifecycle`, `--ci`, `--desktop`, `--completions`, `--autostart`);
-  default init output is unchanged, so parity still passes
-  (see `docs/CONTRACT.md` §2.6). Phase 3 has started with the plugin
-  manifest v1 contract in `pscaf-manifest` and the `pscaf-plugin` host
-  (discovery from `$PSCAF_PLUGIN_PATH`, the user dir and
-  `.pscaf/plugins`, duplicate rejection, dependency resolution) exposed
-  as `pscafng plugin check/list/info/lock/scaffold`. The lockfile
-  (`.pscaf/plugins.lock.jsonc`) pins manifest digests and discovery
-  rejects changed plugins until re-locked; `scaffold` generates a
-  plugin that `check` accepts. `pscaf-plugin-sdk` holds the JSON-RPC
-  wire types and `pscaf-plugin::hooks` the stdio hook client
-  (hello/ready handshake, capability invoke, timeouts). `pscaf-templates`
-  has a deterministic template renderer (placeholders + `if/else`
-  blocks) and the `cargo` stack is the first bundled stack plugin
-  generated from template files under `plugins/stack-cargo/`, loaded by
-  bundled discovery; `node`/`node-ts` followed under
-  `plugins/stack-node/` (conditional JS/TS blocks), then `react` and
-  `react-native` (Expo/CLI variants), then the CMake trio `c`, `cpp`
-  `python-c-ext`, `go`, both Linux driver stacks, `rust-ffi`, and
-  `uv`/`pixi`. All 14 stack names are now declared by 12 bundled plugin
-  manifests and every generated file comes from plugin-owned templates.
+  committed (`11d2cb9`), and all 128 parity cases pass byte-exact for
+  the Rust CLI (`./scripts/parity`): init/help for the 14 stacks and
+  doctor diagnostics, fixes and legacy metadata handling.
+- Host capabilities implemented so far: `pscaf-core` (project model,
+  ArgSpec/Stack contract, metadata writer, lifecycle finish and
+  packaging writers, journaled Plan/apply with undo), `pscaf-doctor`
+  (detection, checks, safe repairs), `pscaf-manifest` (ownership
+  manifest and plugin/lockfile schemas), `pscaf-plugin` (bundled and
+  external discovery, dependency resolution, digest pinning, stdio hook
+  client), `pscaf-plugin-sdk` (hook wire types),
+  `pscaf-plugin-testkit` (conformance helpers), `pscaf-templates`
+  (embedded manuals, template renderer, the 14 stack generators) and
+  `pscaf-cli` (binary `pscafng`).
+- CLI extras beyond the frozen reference surface: opt-in init flags
+  `--lifecycle`, `--ci`, `--desktop`, `--completions`, `--autostart`
+  (default output unchanged), `update` (`--dry-run`, `--force`,
+  `--prune`, `--interactive`), `undo`, and
+  `plugin check/list/info/lock/scaffold`. See `docs/CONTRACT.md` §2.6.
+- The 14 stack names are declared by 12 bundled plugin manifests and
+  every generated file comes from plugin-owned templates under
+  `plugins/`.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

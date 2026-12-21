@@ -402,6 +402,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pscaf-plugin-testkit"
+version = "2.0.0"
+dependencies = [
+ "pscaf-core",
+ "pscaf-manifest",
+ "pscaf-plugin",
+]
+
+[[package]]
 name = "pscaf-templates"
 version = "2.0.0"
 dependencies = [
