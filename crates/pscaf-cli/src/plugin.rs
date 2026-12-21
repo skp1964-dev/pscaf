@@ -5,7 +5,7 @@
 
 use std::path::{Path, PathBuf};
 
-use pscaf_core::{ApplyOptions, ApplyStatus, Plan, PlanOp};
+use pscaf_core::{write, ApplyOptions, ApplyStatus, Plan, PlanOp};
 use pscaf_manifest::{
     check_paths, validate_manifest, HostInfo, LockEntry, PluginLockfile, PluginManifest,
     LOCKFILE_PATH,
@@ -124,6 +124,122 @@ pub fn run_lock(path: Option<&str>) -> i32 {
         },
         Err(error) => {
             eprintln!("pscaf plugin lock: {error}");
+            1
+        }
+    }
+}
+
+/// Run `pscaf plugin scaffold <name>` and return the exit code.
+pub fn run_scaffold(name: &str, path: Option<&str>, stack_name: Option<&str>) -> i32 {
+    let parent = path
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."));
+    let target = parent.join(name);
+    if target.exists() {
+        eprintln!("Directory {} already exists — aborting", target.display());
+        return 1;
+    }
+    let stack = stack_name.unwrap_or(name);
+    let id = format!("dev.example.{name}");
+    let result = (|| -> pscaf_core::Result<()> {
+        std::fs::create_dir_all(target.join(format!("templates/{stack}")))?;
+        std::fs::create_dir_all(target.join("manuals"))?;
+        write(
+            target.as_path(),
+            "plugin.jsonc",
+            &format!(
+                r##"// Stack plugin scaffolded by pscaf.
+{{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "{id}",
+  "name": "{name}",
+  "version": "0.1.0",
+  "description": "A pscaf stack plugin",
+  "host": {{ "version": ">=2.0.0, <3.0.0" }},
+  "provides": [
+    {{ "capability": "init", "version": "1.0" }},
+    {{ "capability": "detect", "version": "1.0" }},
+    {{ "capability": "doctor", "version": "1.0" }}
+  ],
+  "requires": {{ "plugins": [], "tools": [] }},
+  "stacks": [
+    {{
+      "name": "{stack}",
+      "summary": "mise + {stack}",
+      "marker": "mise.toml",
+      "detect": [{{ "file": "mise.toml", "priority": 10 }}],
+      "templates": "templates/{stack}",
+      "manual": "manuals/{stack}.md"
+    }}
+  ],
+  "contributions": {{
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  }},
+  "metadata": {{ "license": "MIT", "maintainers": [] }}
+}}
+"##
+            ),
+            None,
+        )?;
+        write(
+            target.as_path(),
+            &format!("manuals/{stack}.md"),
+            &format!(
+                r##"PSCAF-INIT-{upper}(1)  User Commands  PSCAF-INIT-{upper}(1)
+
+NAME
+    pscaf init {stack} - mise + {stack}
+
+DESCRIPTION
+    Stack plugin scaffolded by pscaf. Keep this manual at most 80 columns.
+"##,
+                upper = stack.to_uppercase()
+            ),
+            None,
+        )?;
+        write(target.as_path(), "templates/.gitkeep", "", None)?;
+        write(
+            target.as_path(),
+            "README.md",
+            &format!(
+                r##"# {name}
+
+A pscaf stack plugin providing the {stack} stack.
+
+## Layout
+
+- plugin.jsonc - manifest (id, capabilities, stacks, contributions)
+- templates/{stack}/ - files rendered into generated projects
+- manuals/{stack}.md - embedded manual, at most 80 columns
+
+## Validate
+
+    pscafng plugin check .
+
+## Use it in a project
+
+Copy this directory to <project>/.pscaf/plugins/{name}, then:
+
+    pscafng plugin list
+    pscafng plugin lock
+"##
+            ),
+            None,
+        )
+    })();
+    match result {
+        Ok(()) => {
+            println!("✅ Plugin scaffolded at {}", target.display());
+            println!("   Validate: pscafng plugin check {}", target.display());
+            0
+        }
+        Err(error) => {
+            eprintln!("pscaf plugin scaffold: {error}");
             1
         }
     }

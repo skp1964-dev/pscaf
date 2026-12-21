@@ -265,6 +265,10 @@ parity cases still pass without them.
   digest) for the resolved external plugins. Discovery verifies the
   lockfile: a changed manifest is rejected as `lockfile-mismatch` until
   re-locked, and a missing locked plugin is a warning.
+- `plugin scaffold <name> [--path <parent>] [--stack <stack>]`: creates
+  a new plugin directory (`plugin.jsonc`, `templates/<stack>/`,
+  `manuals/<stack>.md`, README) that `plugin check` accepts; aborts if
+  the directory exists.
 
 These extensions have no reference golden fixtures; their behaviour is
 covered by Rust unit and integration tests instead.

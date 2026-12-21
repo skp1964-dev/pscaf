@@ -732,10 +732,11 @@ The Python implementation remains the reference until Phase 6.
   lives in `pscaf-manifest`; `pscaf-plugin` discovers plugins from
   `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins` and
   `.pscaf/plugins`, rejects duplicate ids and resolves dependencies;
-  `pscafng plugin check/list/info/lock` expose it, and
+  `pscafng plugin check/list/info/lock/scaffold` expose it,
   `.pscaf/plugins.lock.jsonc` pins manifest digests (changed plugins
-  are rejected until re-locked). Bundled plugin discovery and moving the
-  14 stack generators behind manifests remain.)
+  are rejected until re-locked), and `plugin scaffold` generates a
+  plugin project that `plugin check` accepts. Bundled plugin discovery
+  and moving the 14 stack generators behind manifests remain.)
 - Add executable hook protocol (JSON-RPC stdio) + SDK + conformance kit.
 - Implement external discovery, lockfile, compatibility preflight,
   `plugin list/info/check/scaffold`.

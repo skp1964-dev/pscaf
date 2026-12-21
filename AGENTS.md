@@ -30,10 +30,11 @@ Working rules for contributors and AI agents in this repository
   manifest v1 contract in `pscaf-manifest` and the `pscaf-plugin` host
   (discovery from `$PSCAF_PLUGIN_PATH`, the user dir and
   `.pscaf/plugins`, duplicate rejection, dependency resolution) exposed
-  as `pscafng plugin check/list/info/lock`. The lockfile
+  as `pscafng plugin check/list/info/lock/scaffold`. The lockfile
   (`.pscaf/plugins.lock.jsonc`) pins manifest digests and discovery
-  rejects changed plugins until re-locked. Bundled plugin discovery and
-  the migration of the 14 stacks to plugin manifests are next.
+  rejects changed plugins until re-locked; `scaffold` generates a
+  plugin that `check` accepts. Bundled plugin discovery and the
+  migration of the 14 stacks to plugin manifests are next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

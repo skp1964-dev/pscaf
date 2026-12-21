@@ -109,6 +109,14 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
             Some(("lock", lock)) => {
                 plugin::run_lock(lock.get_one::<String>("path").map(String::as_str))
             }
+            Some(("scaffold", scaffold)) => plugin::run_scaffold(
+                scaffold
+                    .get_one::<String>("name")
+                    .map(String::as_str)
+                    .unwrap_or_default(),
+                scaffold.get_one::<String>("path").map(String::as_str),
+                scaffold.get_one::<String>("stack").map(String::as_str),
+            ),
             Some(("info", info)) => plugin::run_info(
                 info.get_one::<String>("id")
                     .map(String::as_str)
@@ -521,6 +529,24 @@ fn build_command(registry: &Registry) -> Command {
                         .disable_help_flag(true)
                         .arg(help_arg())
                         .arg(Arg::new("path").long("path").value_name("path").num_args(1)),
+                )
+                .subcommand(
+                    Command::new("scaffold")
+                        .disable_help_flag(true)
+                        .arg(help_arg())
+                        .arg(Arg::new("name").value_name("name").required(true))
+                        .arg(
+                            Arg::new("path")
+                                .long("path")
+                                .value_name("parent")
+                                .num_args(1),
+                        )
+                        .arg(
+                            Arg::new("stack")
+                                .long("stack")
+                                .value_name("stack")
+                                .num_args(1),
+                        ),
                 )
                 .subcommand(
                     Command::new("info")
