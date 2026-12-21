@@ -740,9 +740,9 @@ The Python implementation remains the reference until Phase 6.
   the stdio hook client (hello/ready handshake, invoke, timeouts).
   `pscaf-templates` has a deterministic template renderer and bundled
   discovery loads `plugins/stack-cargo/plugin.jsonc` and
-  `plugins/stack-node/plugin.jsonc`; the cargo and node/node-ts stacks
-  already generate from template files there, with byte-exact parity.
-  Migrating the other 12 stacks remains.)
+  `plugins/stack-node/plugin.jsonc`; the cargo, node/node-ts, react and
+  react-native stacks already generate from template files there, with
+  byte-exact parity. Migrating the other 9 stacks remains.)
 - Add executable hook protocol (JSON-RPC stdio) + SDK + conformance kit.
 - Implement external discovery, lockfile, compatibility preflight,
   `plugin list/info/check/scaffold`.

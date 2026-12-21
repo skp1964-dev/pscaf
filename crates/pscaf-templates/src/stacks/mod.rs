@@ -56,5 +56,13 @@ pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
             "stack-node",
             include_str!("../../../../plugins/stack-node/plugin.jsonc"),
         ),
+        (
+            "stack-react",
+            include_str!("../../../../plugins/stack-react/plugin.jsonc"),
+        ),
+        (
+            "stack-react-native",
+            include_str!("../../../../plugins/stack-react-native/plugin.jsonc"),
+        ),
     ]
 }

@@ -1,0 +1,40 @@
+// Bundled first-party stack plugin: mise + react-native (CLI or Expo).
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.react-native",
+  "name": "React Native",
+  "version": "2.0.0",
+  "description": "mise + react-native CLI and Expo project stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "node", "version": ">=20", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "react-native",
+      "summary": "mise + react-native (CLI by default, Expo via --expo)",
+      "marker": "package.json",
+      "detect": [
+        { "file": "package.json", "priority": 50 },
+        { "file": "app.json", "priority": 60 },
+        { "file": "metro.config.js", "priority": 55 }
+      ],
+      "templates": "templates/react-native"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

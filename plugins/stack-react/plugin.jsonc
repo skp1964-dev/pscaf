@@ -1,0 +1,36 @@
+// Bundled first-party stack plugin: mise + react (Vite).
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.react",
+  "name": "React",
+  "version": "2.0.0",
+  "description": "mise + react Vite project stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "node", "version": ">=20", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "react",
+      "summary": "mise + react (Vite + React + TypeScript)",
+      "marker": "vite.config.ts",
+      "detect": [{ "file": "vite.config.ts", "priority": 100 }],
+      "templates": "templates/react"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}
