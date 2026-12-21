@@ -1,0 +1,55 @@
+# mise configuration for demo
+[tools]
+cmake = "3.28"
+python = "3.15"
+
+[tasks.configure]
+run = "cmake -S . -B build"
+description = "Configure the CMake build directory"
+
+[tasks.build]
+run = "cmake -S . -B build && cmake --build build"
+description = "Configure and build the C extension"
+depends = ["configure"]
+
+[tasks.build-debug]
+run = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build"
+description = "Configure and build a debug build of the extension"
+depends = ["configure"]
+
+[tasks.build-release]
+run = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build"
+description = "Configure and build a release build of the extension"
+depends = ["configure"]
+
+[tasks.run]
+run = "python3 -c \"import sys; sys.path.insert(0,'build'); import demo; print(demo.hello())\""
+description = "Import and exercise the built extension"
+depends = ["build"]
+
+[tasks.test]
+run = "ctest --test-dir build"
+description = "Run the CTest suite (imports the extension)"
+depends = ["build"]
+
+[tasks.package]
+run = "cpack --config build/CPackConfig.cmake"
+description = "Create a package with CPack"
+depends = ["build"]
+
+[tasks.install]
+run = "cmake --install build --prefix ./install"
+description = "Install build artifacts into ./install"
+depends = ["build"]
+
+[tasks.clean]
+run = "rm -rf build build-dir .flatpak-builder build install dist ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
+description = "Remove build, install and packaging artifacts"
+
+[_.pscaf]
+stack = "python-c-ext"
+schema = 1
+created = "<DATE>"
+
+[_.pscaf.options]
+cmake = "3.28"

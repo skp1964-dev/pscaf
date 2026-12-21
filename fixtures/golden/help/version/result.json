@@ -1,0 +1,12 @@
+{
+  "id": "help/version",
+  "argv": [
+    "--version"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf <VERSION>\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

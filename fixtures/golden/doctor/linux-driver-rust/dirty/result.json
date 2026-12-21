@@ -1,0 +1,54 @@
+{
+  "id": "doctor/linux-driver-rust/dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: linux-driver-rust, from [_.pscaf] metadata)\n  ERROR [content-missing] Kbuild: missing 'obj-m' (Kbuild)\n  ERROR [content-missing] src/lib.rs: missing 'module!' (src/lib.rs)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "3d905da56ea015053f1f1ada267ab6be83893d55405d1534377f630b9deb0ef8"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "df215b5d914143d5c7548e81d6cad86f8ba293eb684ba775c08e99d5398d9e1a"
+    },
+    "demo/Kbuild": {
+      "mode": "0644",
+      "sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4"
+    },
+    "demo/Makefile": {
+      "mode": "0644",
+      "sha256": "c38aca19ba7e8d1133c5d7d78737c34067a1b48ee9197894e1b444bf485b12af"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "f2c4745ed4c3f9133140f4edefe0875cacec7526eda227aa01138adc6a035299"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "829f58f4a6dcdf2f3a9331ae54c04d5eaeef723f2550b8c235d658969d08fdd6"
+    },
+    "demo/scripts/load": {
+      "mode": "0755",
+      "sha256": "9c6692c3abe233d9034ced52b682670467e9e8f2138a6b1126e8dc03dde72256"
+    },
+    "demo/scripts/unload": {
+      "mode": "0755",
+      "sha256": "1183f504f7dc46acc3b8e9f5e4be6191df555a61554050d0a3364b52c39ee316"
+    },
+    "demo/src/lib.rs": {
+      "mode": "0644",
+      "sha256": "a187a86831786f9f14799492412ddecea1b4db767d97e40e01f87e1f5dc942bd"
+    }
+  }
+}

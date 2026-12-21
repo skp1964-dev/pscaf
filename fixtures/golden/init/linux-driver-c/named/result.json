@@ -1,0 +1,69 @@
+{
+  "id": "init/linux-driver-c/named",
+  "argv": [
+    "init",
+    "linux-driver-c",
+    "demo",
+    "--name",
+    "my-mod",
+    "--kernel",
+    "/opt/kernel",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\n✅ direnv: .envrc allowed\n\n✅ Project 'demo' initialized at <SANDBOX>/demo (linux kernel module, C)\n   Module: my_mod\n\nNext steps:\n  cd <SANDBOX>/demo\n  make\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "42ebbced7c3a464989d08d5569736ef570024a0464106e6c744b19b49db130e6"
+    },
+    "demo/Kbuild": {
+      "mode": "0644",
+      "sha256": "e4dd335c8f6ce11bc0862dd744fc6214f756f7e4b01be4e8b41eb938a1bfd8b5"
+    },
+    "demo/Makefile": {
+      "mode": "0644",
+      "sha256": "0c87f892665e7094a2e50ffaf5bbf695e0120a316a09f107b9252e1be84c18e5"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "21493c2625bf8ead4887aa8946a8eae508b22c9f8a7f2d8d07c56e6d20f6b669"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "9c53f6944b8dd2cb9fa9915cfe2b3c5a75ee8ffbafcb170ddb634000b0e1751a"
+    },
+    "demo/my_mod.c": {
+      "mode": "0644",
+      "sha256": "c621d6df6e98de960a8a076a02540f3d8dac78d706cf0238713b3e740450b9df"
+    },
+    "demo/scripts/load": {
+      "mode": "0755",
+      "sha256": "5c3783039f9b10e4607678f2ddf05e96f32bb0e10ffc12d2e7186bf660fe5efd"
+    },
+    "demo/scripts/unload": {
+      "mode": "0755",
+      "sha256": "b5a4ff2bbb90bfa4222f52eed764648eaab6f41ea6ba9d9a285dad69ca99baa8"
+    },
+    "demo/src/my_mod.c": {
+      "mode": "0644",
+      "sha256": "c621d6df6e98de960a8a076a02540f3d8dac78d706cf0238713b3e740450b9df"
+    },
+    "demo/src/my_mod.h": {
+      "mode": "0644",
+      "sha256": "a364955b26eac0fad7faea95a0f73c9afc252008ac29da67b82e431756052292"
+    }
+  }
+}

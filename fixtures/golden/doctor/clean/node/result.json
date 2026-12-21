@@ -1,0 +1,51 @@
+{
+  "id": "doctor/clean/node",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: node, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src",
+    "demo/tests"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "b2f8677e6dfd173647f088cbba13b89a74992a86b047978c2f32b5efbc6e0613"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "501655353ec0b4f180af536cb146847fcbe8aba24ef6c1d8d67f4782df0a6b37"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "2635509f47b6df6ac5b1e1b642c0853c9f287b865c5f99cdc6fffb8955c88168"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "a78f856ce63c4616c6d894b6c5fc8111b004e202d155d3a4ea74dba1c354a9ac"
+    },
+    "demo/package.json": {
+      "mode": "0644",
+      "sha256": "6a11f08fe66560f1168be513134b2ede8de0be3dbd66b77ab54a6b8031359673"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "demo/src/index.js": {
+      "mode": "0644",
+      "sha256": "b4197d5a8bb1ae2dc54ad11bd92689e6ce68ffc53bcb66bc8f85818fd8ca1dc1"
+    },
+    "demo/tests/test_basic.js": {
+      "mode": "0644",
+      "sha256": "1ecd7350c9cf17ba3830f351646886d758181d19d4c02ef4941baf8a2873efef"
+    }
+  }
+}

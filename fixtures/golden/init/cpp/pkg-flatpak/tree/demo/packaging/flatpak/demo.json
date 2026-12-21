@@ -1,0 +1,28 @@
+{
+  "app-id": "io.example.Demo",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "demo",
+  "modules": [
+    {
+      "name": "demo",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 demo.sh /app/bin/demo",
+        "install -Dm644 demo.desktop /app/share/applications/io.example.Demo.desktop"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "path": "demo.sh"
+        },
+        {
+          "type": "file",
+          "path": "demo.desktop",
+          "dest-filename": "demo.desktop"
+        }
+      ]
+    }
+  ]
+}

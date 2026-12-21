@@ -1,0 +1,19 @@
+{
+  "id": "init/uv/dir-exists",
+  "argv": [
+    "init",
+    "uv",
+    "demo",
+    "--no-venv",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Directory <SANDBOX>/demo already exists — aborting\n",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {}
+}

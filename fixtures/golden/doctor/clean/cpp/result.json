@@ -1,0 +1,42 @@
+{
+  "id": "doctor/clean/cpp",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: cpp, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "a82b989fa84d6aefdacf1b98aa6a7c260aaeb397b418ff889a04ffddc348b712"
+    },
+    "demo/CMakeLists.txt": {
+      "mode": "0644",
+      "sha256": "3e580cc70c290aa1382056c6c6d2df15c16556b10d205b99dedcc92fafd2a3c6"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "eed36b7e9d192b46d4b0b6604bab699a1af3201f5af3a7c5c59d0bfade06c81e"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "38929def753b4fadafe7410d1f6eca9c4e7a4fda87a0df3690630496b8367547"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "demo/src/main.cpp": {
+      "mode": "0644",
+      "sha256": "4efa4a52fd8ae8c929e688036088f6342c69b7f47092d5ed8436ae0457770fe8"
+    }
+  }
+}

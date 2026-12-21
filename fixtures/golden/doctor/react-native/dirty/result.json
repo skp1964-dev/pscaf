@@ -1,0 +1,66 @@
+{
+  "id": "doctor/react-native/dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: react-native, from [_.pscaf] metadata)\n  ERROR [rn-dep-missing] package.json is missing the react-native dependency (package.json)\n  ERROR [missing-key] app.json is missing \"name\" (app.json)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "5a33d7b6b6068ee6020e7c01febaf931290162f4529e89eedc84974ac2abf8d5"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "0aa0447753d54d6b0b15be205a019ff01da90f830ea852ba708c86fb13784333"
+    },
+    "demo/App.tsx": {
+      "mode": "0644",
+      "sha256": "5ed04fb9a3eee029cda68beaf9e23d7cea471126c5699ab9368cb41225f67f7a"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "9915c8e1c8aa30d8a79034d4d8fa814575b71bb901cad7da91262ffce778e916"
+    },
+    "demo/app.json": {
+      "mode": "0644",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "demo/babel.config.js": {
+      "mode": "0644",
+      "sha256": "c245ebbd64e49fc21a06292497f189b29de85e51e15752e3b936a393e845ef2c"
+    },
+    "demo/index.js": {
+      "mode": "0644",
+      "sha256": "73d2c4b345b688a68bdced8434bc736572957a7e32a65023da4a0e81185fadba"
+    },
+    "demo/metro.config.js": {
+      "mode": "0644",
+      "sha256": "7e545599ce220f0f417db3e910bf7ca2566b99b06e79eff6742d05cffa3ebeb9"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "349b0bc4ebb90a3d108e2c7c06d2783f996c4fb4b9a9fcaaefac681cd39c199c"
+    },
+    "demo/package.json": {
+      "mode": "0644",
+      "sha256": "e834ff2be20bd83016b0316609051bcab52a3d407d20b3a0af57edf188c56ec5"
+    },
+    "demo/tsconfig.json": {
+      "mode": "0644",
+      "sha256": "7d18a9062d8ac2b254167fd5ac30089e449072a75ad89c1a9c88dad896c9bd63"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "83f50fb346d219aa99cb9cbaa5c6bc54ba28f4200855bdb2553dd9d07273f4d2"
+    }
+  }
+}

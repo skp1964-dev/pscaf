@@ -1,0 +1,73 @@
+{
+  "id": "init/go/service",
+  "argv": [
+    "init",
+    "go",
+    "svc",
+    "--service",
+    "--module",
+    "example.org/svc",
+    "--go",
+    "1.24",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (go)...\n✅ direnv: .envrc allowed\n\n✅ Project 'svc' initialized at <SANDBOX>/svc (mise + go)\n   Go: 1.24\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/svc\n  mise trust && mise install\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "go mod tidy",
+    "direnv allow"
+  ],
+  "dirs": [
+    "svc",
+    "svc/cmd",
+    "svc/cmd/svc",
+    "svc/internal",
+    "svc/scripts"
+  ],
+  "files": {
+    "svc/.env.example": {
+      "mode": "0644",
+      "sha256": "3e0938428993cc86234d732fae399120de229360de0447f67f903611b7fec50f"
+    },
+    "svc/.gitignore": {
+      "mode": "0644",
+      "sha256": "b1b092fadb0df4d2efccebd686c94c656f2f0abde965ca731ec56a08e6036287"
+    },
+    "svc/.golangci.yml": {
+      "mode": "0644",
+      "sha256": "8e733a6fc57437fc548f5546728d618075d7d58864df15c7b4f6b36fc73dde54"
+    },
+    "svc/Makefile": {
+      "mode": "0644",
+      "sha256": "360e462fc882adf7d8ab00e8560c6cd1b2c8959266360b1cd6fdf64a58700902"
+    },
+    "svc/README.md": {
+      "mode": "0644",
+      "sha256": "9c8d0d6ddac0a02e7857953f773064d718cc6385f800ab96651a2efb89c6d246"
+    },
+    "svc/go.mod": {
+      "mode": "0644",
+      "sha256": "098e3c6bdca0e1ce5dd473ef30d273470afa69cdf9fd79f4b91bc8eb6d86ee7a"
+    },
+    "svc/mise.toml": {
+      "mode": "0644",
+      "sha256": "6dc8c5216ec055dc3c90d5953e6871233338ab801e68823108ae40e7406a9c5a"
+    },
+    "svc/cmd/svc/main.go": {
+      "mode": "0644",
+      "sha256": "94bed15ab339fea6b8150a8a8bba97365e9dd736d248755a545a14afd598757a"
+    },
+    "svc/internal/.gitkeep": {
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "svc/scripts/hello": {
+      "mode": "0755",
+      "sha256": "236377e81b6bd0c7214fdf72ffc12277fc7385ce2881960d5f8f15ceda426f84"
+    }
+  }
+}

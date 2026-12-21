@@ -1,0 +1,47 @@
+{
+  "id": "doctor/cargo/missing-metadata-fix",
+  "argv": [
+    "doctor",
+    "demo",
+    "--fix"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: cargo, detected from files)\n  🔧 fixed [metadata-missing] mise.toml has no [_.pscaf] project metadata\nFixed 1 issue(s)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "6477626cfbabedc0372bf37ff29cc0cb4617b61912a16a6d874e60cfb474e0c2"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "393a03b5c41d1dd84459ed0b514757f622cebf1e03302e3d5567c4da3c00d5d8"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "5756481ddb325e7bcc88db71cabcfe4660f2e008c69112042fca0d1eefb7e081"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "9078cab35d813e17efc90673eab4b3b1d0549f98bfdbe3657ddbf9f83923ad6c"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "d7c3afe2e991bba77efef010135f0205beea883450fae79071066527231994ac"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "16422e055a05557f36db3191563dc28385e283c4a4474e4be80c587874fb12fc"
+    },
+    "demo/src/main.rs": {
+      "mode": "0644",
+      "sha256": "c1d2ddedf9de78de08c796bf21395b55b7a0d2b4cd101794c357ffabb4e1d946"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "init/uv/no-mise",
+  "argv": [
+    "init",
+    "uv",
+    "demo",
+    "--no-venv",
+    "-y"
+  ],
+  "exit_code": 0,
+  "stdout": "ℹ️  mise not installed — skipping tool install\n✅ direnv: .envrc allowed\n✅ git: repository initialized\n\n✅ Project 'demo' initialized at <SANDBOX>/demo (mise + uv)\n   Python: 3.12\n   Environment: skipped\n\nNext steps:\n  cd <SANDBOX>/demo\n  mise trust && mise install\n",
+  "stderr": "",
+  "commands": [
+    "direnv allow",
+    "git init",
+    "git add -A"
+  ],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src",
+    "demo/tests"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "bed52b59820f1efbebe950763c4f2d78286ff0595eb1d351a7ac4721c014861b"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "5c78ce4f404a7f3beea46d21fc255aff724b23cb10681a7ebfb06212e3786480"
+    },
+    "demo/.python-version": {
+      "mode": "0644",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "f1d801892320239340b6ad16f6d19a5803bd7d12b455250e5795ee0385b8ac53"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "8ef5c52b3d9b78b2b1a05e339a2e1bca655a747dab969ab9f3d54afd06b13a4c"
+    },
+    "demo/pyproject.toml": {
+      "mode": "0644",
+      "sha256": "a2b60b2bfa62d55497ef76e4110c55e93ff256887669362365cbfc1012c38cc2"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "demo/src/__init__.py": {
+      "mode": "0644",
+      "sha256": "561fb65d30d0fecd6415e128c43b8ab192a4e97bbfe6b1255e89227caf8af87f"
+    },
+    "demo/src/main.py": {
+      "mode": "0644",
+      "sha256": "7d14859b3f65e1d5b3ff94b4c12e45af6394a2213e92971fb70ecb5f0a84d89f"
+    },
+    "demo/tests/test_basic.py": {
+      "mode": "0644",
+      "sha256": "ab4ff2eb2f2a6d9fe97b995dece036e59bd05021f8ce496fe65f9b33d9c29d91"
+    }
+  }
+}

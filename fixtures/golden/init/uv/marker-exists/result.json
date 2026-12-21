@@ -1,0 +1,24 @@
+{
+  "id": "init/uv/marker-exists",
+  "argv": [
+    "init",
+    "uv",
+    "demo",
+    "--no-venv",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "mise.toml already exists in <SANDBOX>/demo — aborting\n",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "0e656972ce5ddf21ba538765ef3ba23ee287317d61d0b059f10a536ed9390d39"
+    }
+  }
+}

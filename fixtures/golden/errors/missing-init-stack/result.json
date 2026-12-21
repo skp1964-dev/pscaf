@@ -1,0 +1,13 @@
+{
+  "id": "errors/missing-init-stack",
+  "argv": [
+    "init",
+    "--bogus"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "<usage-error>\n",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

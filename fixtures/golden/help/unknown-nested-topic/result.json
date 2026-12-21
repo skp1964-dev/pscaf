@@ -1,0 +1,14 @@
+{
+  "id": "help/unknown-nested-topic",
+  "argv": [
+    "help",
+    "uv",
+    "nope"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "no manual for 'uv nope'. topics:\n  c\n  cargo\n  cpp\n  doctor\n  go\n  help\n  help c\n  help cargo\n  help cpp\n  help go\n  help linux-driver-c\n  help linux-driver-rust\n  help node\n  help node-ts\n  help pixi\n  help python-c-ext\n  help react\n  help react-native\n  help rust-ffi\n  help uv\n  init\n  init c\n  init cargo\n  init cpp\n  init go\n  init linux-driver-c\n  init linux-driver-rust\n  init node\n  init node-ts\n  init pixi\n  init python-c-ext\n  init react\n  init react-native\n  init rust-ffi\n  init uv\n  linux-driver-c\n  linux-driver-rust\n  node\n  node-ts\n  pixi\n  python-c-ext\n  react\n  react-native\n  rust-ffi\n  stacks\n  stacks c\n  stacks cargo\n  stacks cpp\n  stacks go\n  stacks linux-driver-c\n  stacks linux-driver-rust\n  stacks node\n  stacks node-ts\n  stacks pixi\n  stacks python-c-ext\n  stacks react\n  stacks react-native\n  stacks rust-ffi\n  stacks uv\n  uv\n",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

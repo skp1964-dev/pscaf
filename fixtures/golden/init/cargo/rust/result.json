@@ -1,0 +1,61 @@
+{
+  "id": "init/cargo/rust",
+  "argv": [
+    "init",
+    "cargo",
+    "app",
+    "--rust",
+    "1.85",
+    "--envrc",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (cargo)...\n✅ direnv: .envrc allowed\n\n✅ Project 'app' initialized at <SANDBOX>/app (mise + cargo)\n   Rust: 1.85\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/app\n  mise trust && mise install\n  mise run build\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "cargo build",
+    "direnv allow"
+  ],
+  "dirs": [
+    "app",
+    "app/scripts",
+    "app/src"
+  ],
+  "files": {
+    "app/.env.example": {
+      "mode": "0644",
+      "sha256": "154ceff5cdfe7f19b86ed4cc6876e26da6a5cecdf0795f986849ee5bc281c765"
+    },
+    "app/.envrc": {
+      "mode": "0644",
+      "sha256": "63fe6e072bb63a64421d995d3095bd5946fefb1be9b30695123f8b129be7a17a"
+    },
+    "app/.gitignore": {
+      "mode": "0644",
+      "sha256": "393a03b5c41d1dd84459ed0b514757f622cebf1e03302e3d5567c4da3c00d5d8"
+    },
+    "app/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "9ddc5ea15ab853f9fdd7a2faa903ff113ad91ec1093a4101fa0e4aa5cbb009ef"
+    },
+    "app/README.md": {
+      "mode": "0644",
+      "sha256": "32e37c050f001239828d02ca8c13ae0d7795ad2717b1e8876be199f37172bbb5"
+    },
+    "app/mise.toml": {
+      "mode": "0644",
+      "sha256": "0de0ae5fad6893e158e343d11648c84f1a68927215aa1b0bbe3cc9c22a6e021c"
+    },
+    "app/scripts/hello": {
+      "mode": "0755",
+      "sha256": "51ed1e0e40e5a066cef7ebf82b77e71764faf495ae4c6757ae833562306e1e79"
+    },
+    "app/src/main.rs": {
+      "mode": "0644",
+      "sha256": "d2862aae01ca95ba22d174b2f51a42b5bd115a11bd0eea3a07132ee41cdce1e8"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "doctor/clean/pixi",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: pixi, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src",
+    "demo/tests"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "6bf0d1212bb0b88ef7f581546319a1a28fa457a2004d2222943f548de31f597f"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "1dd89d235892e63ed50c1c8f783b8c185c0b3b20149ad3b55e267c847297f485"
+    },
+    "demo/.python-version": {
+      "mode": "0644",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "b0643f0968970c7a4e6ccd603f18c2572fe8bbac839ec08b90d792ab77a337f3"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "3147060fe712c5b4eca358f11d8152bbee404535b19deef272c38c6e38089f60"
+    },
+    "demo/pixi.toml": {
+      "mode": "0644",
+      "sha256": "77cbaa00ee4b3f3a3be2129160c8620e1f4a6cd59bed1005c01967748730c373"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "cbc634b2010949dd607c8ac9d7414714296cb3c92a00326b429d8240370dfb81"
+    },
+    "demo/src/__init__.py": {
+      "mode": "0644",
+      "sha256": "561fb65d30d0fecd6415e128c43b8ab192a4e97bbfe6b1255e89227caf8af87f"
+    },
+    "demo/src/main.py": {
+      "mode": "0644",
+      "sha256": "7d14859b3f65e1d5b3ff94b4c12e45af6394a2213e92971fb70ecb5f0a84d89f"
+    },
+    "demo/tests/test_basic.py": {
+      "mode": "0644",
+      "sha256": "2c13af80d7eb294503de7eee8fff0410013a554e80b21c3367e806f5e625033b"
+    }
+  }
+}

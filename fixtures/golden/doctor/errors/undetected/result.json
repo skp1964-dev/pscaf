@@ -1,0 +1,15 @@
+{
+  "id": "doctor/errors/undetected",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "pscaf doctor: could not detect a project stack in <SANDBOX>/demo (use --stack <name>)\n",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {}
+}

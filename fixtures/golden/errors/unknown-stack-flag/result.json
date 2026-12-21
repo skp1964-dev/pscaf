@@ -1,0 +1,14 @@
+{
+  "id": "errors/unknown-stack-flag",
+  "argv": [
+    "init",
+    "uv",
+    "--bogus"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "<usage-error>\n",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

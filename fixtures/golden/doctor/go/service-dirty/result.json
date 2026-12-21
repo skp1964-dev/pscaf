@@ -1,0 +1,60 @@
+{
+  "id": "doctor/go/service-dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: go, from [_.pscaf] metadata)\n  ERROR [content-missing] cmd/demo/main.go: missing func main (cmd/demo/main.go)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/cmd",
+    "demo/cmd/demo",
+    "demo/internal",
+    "demo/scripts"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "dc1598a36933f9cafc32eced2a9d5a6f5327905dc9d64099fa30c9686717afab"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "b1b092fadb0df4d2efccebd686c94c656f2f0abde965ca731ec56a08e6036287"
+    },
+    "demo/.golangci.yml": {
+      "mode": "0644",
+      "sha256": "8e733a6fc57437fc548f5546728d618075d7d58864df15c7b4f6b36fc73dde54"
+    },
+    "demo/Makefile": {
+      "mode": "0644",
+      "sha256": "360e462fc882adf7d8ab00e8560c6cd1b2c8959266360b1cd6fdf64a58700902"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "40baa483b9d55934d75ac3310e237399da9fe41fdc3d589701d0b21d10f8b0ef"
+    },
+    "demo/go.mod": {
+      "mode": "0644",
+      "sha256": "8494911f98b71323092a2e264d2ad15e42528ae505a19e8b92bd81861317cdd3"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "58e1c72e5d1d0389bf7dfd3e6034a43b1fd775d5f9636f7c021f4e54653c8d00"
+    },
+    "demo/cmd/demo/main.go": {
+      "mode": "0644",
+      "sha256": "df1d036cbbf3df46e2045071e082245ece204c7f53ecf0a4e022bff9bb228f47"
+    },
+    "demo/internal/.gitkeep": {
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "236377e81b6bd0c7214fdf72ffc12277fc7385ce2881960d5f8f15ceda426f84"
+    }
+  }
+}

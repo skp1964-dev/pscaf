@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Sample executable script."""
+import sys
+import platform
+
+def main():
+    print("Hello from pixi environment")
+    print(f"Python: {sys.version}")
+    print(f"Platform: {platform.platform()}")
+    print(f"CONDA_PREFIX: {__import__('os').environ.get('CONDA_PREFIX', 'not set')}")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,12 @@
+# Node
+node_modules/
+.expo/
+dist/
+
+# Environment
+.env
+.direnv/
+
+# IDE
+.vscode/
+.idea/

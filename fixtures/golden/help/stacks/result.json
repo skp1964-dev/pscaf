@@ -1,0 +1,12 @@
+{
+  "id": "help/stacks",
+  "argv": [
+    "stacks"
+  ],
+  "exit_code": 0,
+  "stdout": "  c          mise + c (CMake/CTest/CPack)\n  cargo      mise + cargo (basic Rust project)\n  cpp        mise + cpp (CMake/CTest/CPack)\n  go         mise + go (Go modules)\n  linux-driver-c mise + linux-driver-c (out-of-tree kernel module, C)\n  linux-driver-rust mise + linux-driver-rust (out-of-tree kernel module, Rust)\n  node       mise + node (JavaScript)\n  node-ts    mise + node (TypeScript)\n  pixi       mise + pixi (conda-forge packages, ML stacks)\n  python-c-ext mise + python-c-ext (CMake Python C extension)\n  react      mise + react (Vite + React + TypeScript)\n  react-native mise + react-native (CLI by default, Expo via --expo)\n  rust-ffi   mise + rust-ffi (Rust cdylib + C header)\n  uv         mise + uv (PyPI packages, standard Python)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

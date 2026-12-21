@@ -1,0 +1,76 @@
+{
+  "id": "init/pixi/channels",
+  "argv": [
+    "init",
+    "pixi",
+    "ml",
+    "-c",
+    "conda-forge,pytorch",
+    "-p",
+    "3.11",
+    "--envrc",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (pixi)...\n✅ direnv: .envrc allowed\n\n✅ Project 'ml' initialized at <SANDBOX>/ml (mise + pixi)\n   Python: 3.11\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/ml\n  mise run test\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "pixi install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "ml",
+    "ml/scripts",
+    "ml/src",
+    "ml/tests"
+  ],
+  "files": {
+    "ml/.env.example": {
+      "mode": "0644",
+      "sha256": "6248086446b8613d1da688294d56c3bba91ffec7def98c68a2de490377e2afa3"
+    },
+    "ml/.envrc": {
+      "mode": "0644",
+      "sha256": "c4829fc22b3338ca2fda2bd821879051587f880e964e7b2a7b77c5d3412aca27"
+    },
+    "ml/.gitignore": {
+      "mode": "0644",
+      "sha256": "1dd89d235892e63ed50c1c8f783b8c185c0b3b20149ad3b55e267c847297f485"
+    },
+    "ml/.python-version": {
+      "mode": "0644",
+      "sha256": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93"
+    },
+    "ml/README.md": {
+      "mode": "0644",
+      "sha256": "ad939aadb4aae2699de94f2efbf4f102141f7f7a4d2a1c561bdb369a8f7c952e"
+    },
+    "ml/mise.toml": {
+      "mode": "0644",
+      "sha256": "68d79103a955a9262d762ec2512096aa22e4f80d1fc95f4befdc11fc43e8b9b4"
+    },
+    "ml/pixi.toml": {
+      "mode": "0644",
+      "sha256": "d668be44749939f70188ecc9c24ff1cb83cd6bf6ec2c5e39844c57dfa26b3389"
+    },
+    "ml/scripts/hello": {
+      "mode": "0755",
+      "sha256": "cbc634b2010949dd607c8ac9d7414714296cb3c92a00326b429d8240370dfb81"
+    },
+    "ml/src/__init__.py": {
+      "mode": "0644",
+      "sha256": "5051cdefa6d956449f87c5117b2d85c247b4e8670392518a90bd24801b696149"
+    },
+    "ml/src/main.py": {
+      "mode": "0644",
+      "sha256": "2e8e12409f28e2df0fb8a06807728a50d9962253aa4f35d61fa8c138731ed5fd"
+    },
+    "ml/tests/test_basic.py": {
+      "mode": "0644",
+      "sha256": "2c13af80d7eb294503de7eee8fff0410013a554e80b21c3367e806f5e625033b"
+    }
+  }
+}

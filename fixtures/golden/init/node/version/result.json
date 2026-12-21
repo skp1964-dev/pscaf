@@ -1,0 +1,66 @@
+{
+  "id": "init/node/version",
+  "argv": [
+    "init",
+    "node",
+    "app",
+    "-n",
+    "20",
+    "--envrc",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (npm)...\n✅ direnv: .envrc allowed\n\n✅ Project 'app' initialized at <SANDBOX>/app (mise + node (JavaScript))\n   Node: 20\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/app\n  mise run test\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "npm install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "app",
+    "app/scripts",
+    "app/src",
+    "app/tests"
+  ],
+  "files": {
+    "app/.env.example": {
+      "mode": "0644",
+      "sha256": "106b1e948679a91b182c2be4ee4a97b997c65820f0a1f3d8c2e3ba9db08ff049"
+    },
+    "app/.envrc": {
+      "mode": "0644",
+      "sha256": "63fe6e072bb63a64421d995d3095bd5946fefb1be9b30695123f8b129be7a17a"
+    },
+    "app/.gitignore": {
+      "mode": "0644",
+      "sha256": "501655353ec0b4f180af536cb146847fcbe8aba24ef6c1d8d67f4782df0a6b37"
+    },
+    "app/README.md": {
+      "mode": "0644",
+      "sha256": "597b65fbb07b2c502a4aab22c5e66a5becd5cb563e01a8bca102688b73e46d20"
+    },
+    "app/mise.toml": {
+      "mode": "0644",
+      "sha256": "1f72dcb17fe20f8d4832e7c0c4e49fcfd67f43abb161235a6c6859e6807fb784"
+    },
+    "app/package.json": {
+      "mode": "0644",
+      "sha256": "d6540d9607f3d3cad60c8f9288b0597ac3fb0d9cc82bafe4c0b7c62762e34635"
+    },
+    "app/scripts/hello": {
+      "mode": "0755",
+      "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "app/src/index.js": {
+      "mode": "0644",
+      "sha256": "b4197d5a8bb1ae2dc54ad11bd92689e6ce68ffc53bcb66bc8f85818fd8ca1dc1"
+    },
+    "app/tests/test_basic.js": {
+      "mode": "0644",
+      "sha256": "1ecd7350c9cf17ba3830f351646886d758181d19d4c02ef4941baf8a2873efef"
+    }
+  }
+}

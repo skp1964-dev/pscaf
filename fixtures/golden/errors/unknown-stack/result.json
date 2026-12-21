@@ -1,0 +1,13 @@
+{
+  "id": "errors/unknown-stack",
+  "argv": [
+    "init",
+    "nope"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "<usage-error>\n",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

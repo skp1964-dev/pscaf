@@ -1,0 +1,61 @@
+{
+  "id": "init/linux-driver-rust/default",
+  "argv": [
+    "init",
+    "linux-driver-rust",
+    "demo",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\n✅ direnv: .envrc allowed\n\n✅ Project 'demo' initialized at <SANDBOX>/demo (linux kernel module, Rust)\n   Module: demo\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "3d905da56ea015053f1f1ada267ab6be83893d55405d1534377f630b9deb0ef8"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "5756481ddb325e7bcc88db71cabcfe4660f2e008c69112042fca0d1eefb7e081"
+    },
+    "demo/Kbuild": {
+      "mode": "0644",
+      "sha256": "93446b075521389e655c8a005c0b84f24c20b702c27a0511b2004346f5477e56"
+    },
+    "demo/Makefile": {
+      "mode": "0644",
+      "sha256": "c38aca19ba7e8d1133c5d7d78737c34067a1b48ee9197894e1b444bf485b12af"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "f2c4745ed4c3f9133140f4edefe0875cacec7526eda227aa01138adc6a035299"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "829f58f4a6dcdf2f3a9331ae54c04d5eaeef723f2550b8c235d658969d08fdd6"
+    },
+    "demo/scripts/load": {
+      "mode": "0755",
+      "sha256": "9c6692c3abe233d9034ced52b682670467e9e8f2138a6b1126e8dc03dde72256"
+    },
+    "demo/scripts/unload": {
+      "mode": "0755",
+      "sha256": "1183f504f7dc46acc3b8e9f5e4be6191df555a61554050d0a3364b52c39ee316"
+    },
+    "demo/src/lib.rs": {
+      "mode": "0644",
+      "sha256": "f00c2c52e6d213a940e7a3a9ca5997df803e9cd67f1d1f6b9c2cdd987c081891"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "doctor/cargo/forced-empty-report",
+  "argv": [
+    "doctor",
+    "demo",
+    "--stack",
+    "cargo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: cargo, from --stack)\n  ERROR [mise-missing] mise.toml is missing (mise.toml) [fixable]\n  ERROR [file-missing] missing file: .env.example (.env.example) [fixable]\n  ERROR [file-missing] missing file: .gitignore (.gitignore) [fixable]\n  ERROR [file-missing] missing file: Cargo.toml (Cargo.toml) [fixable]\n  ERROR [file-missing] missing file: README.md (README.md) [fixable]\n  ERROR [file-missing] missing file: scripts/hello (scripts/hello) [fixable]\n  ERROR [file-missing] missing file: src/main.rs (src/main.rs) [fixable]\nRun 'pscaf doctor --fix' to repair safe issues.\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {}
+}

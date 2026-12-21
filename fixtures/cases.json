@@ -1,0 +1,1783 @@
+{
+  "schema": 1,
+  "description": "Parity fixture catalog; see fixtures/README.md and fixtures/parity-exceptions.md",
+  "seeds": {
+    "uv-demo": [
+      "init",
+      "uv",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "pixi-demo": [
+      "init",
+      "pixi",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "node-demo": [
+      "init",
+      "node",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "node-ts-demo": [
+      "init",
+      "node-ts",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "react-demo": [
+      "init",
+      "react",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "react-native-demo": [
+      "init",
+      "react-native",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "react-native-expo-demo": [
+      "init",
+      "react-native",
+      "demo",
+      "--expo",
+      "--sdk",
+      "52",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "go-demo": [
+      "init",
+      "go",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "go-service-demo": [
+      "init",
+      "go",
+      "demo",
+      "--service",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "linux-driver-c-demo": [
+      "init",
+      "linux-driver-c",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "linux-driver-rust-demo": [
+      "init",
+      "linux-driver-rust",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "c-demo": [
+      "init",
+      "c",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "cpp-demo": [
+      "init",
+      "cpp",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "python-c-ext-demo": [
+      "init",
+      "python-c-ext",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "rust-ffi-demo": [
+      "init",
+      "rust-ffi",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ],
+    "cargo-demo": [
+      "init",
+      "cargo",
+      "demo",
+      "--no-venv",
+      "--nogit",
+      "-y"
+    ]
+  },
+  "cases": [
+    {
+      "id": "help/bare",
+      "argv": [],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/short",
+      "argv": [
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/long",
+      "argv": [
+        "--help"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-help",
+      "argv": [
+        "help"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stacks",
+      "argv": [
+        "stacks"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/init-synopsis",
+      "argv": [
+        "init"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/init-manual",
+      "argv": [
+        "init",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/init-manual-long",
+      "argv": [
+        "init",
+        "--help"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-init",
+      "argv": [
+        "help",
+        "init"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-stacks",
+      "argv": [
+        "help",
+        "stacks"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-doctor",
+      "argv": [
+        "help",
+        "doctor"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/doctor-short",
+      "argv": [
+        "doctor",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-help-name",
+      "argv": [
+        "help",
+        "help"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-uv-short",
+      "argv": [
+        "init",
+        "uv",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-uv-after-name",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-uv-long",
+      "argv": [
+        "init",
+        "uv",
+        "--help"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-stack-uv",
+      "argv": [
+        "help",
+        "uv"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-init-stack-uv",
+      "argv": [
+        "help",
+        "init",
+        "uv"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/topic-stacks-uv",
+      "argv": [
+        "help",
+        "stacks",
+        "uv"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-uv",
+      "argv": [
+        "init",
+        "uv",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-pixi",
+      "argv": [
+        "init",
+        "pixi",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-node",
+      "argv": [
+        "init",
+        "node",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-node-ts",
+      "argv": [
+        "init",
+        "node-ts",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-react",
+      "argv": [
+        "init",
+        "react",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-react-native",
+      "argv": [
+        "init",
+        "react-native",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-go",
+      "argv": [
+        "init",
+        "go",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-linux-driver-c",
+      "argv": [
+        "init",
+        "linux-driver-c",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-linux-driver-rust",
+      "argv": [
+        "init",
+        "linux-driver-rust",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-c",
+      "argv": [
+        "init",
+        "c",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-cpp",
+      "argv": [
+        "init",
+        "cpp",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-python-c-ext",
+      "argv": [
+        "init",
+        "python-c-ext",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-rust-ffi",
+      "argv": [
+        "init",
+        "rust-ffi",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/stack-cargo",
+      "argv": [
+        "init",
+        "cargo",
+        "-h"
+      ],
+      "normalize": "manual",
+      "phase": 1
+    },
+    {
+      "id": "help/version",
+      "argv": [
+        "--version"
+      ],
+      "normalize": "version"
+    },
+    {
+      "id": "help/unknown-topic",
+      "argv": [
+        "help",
+        "nope"
+      ]
+    },
+    {
+      "id": "help/unknown-nested-topic",
+      "argv": [
+        "help",
+        "uv",
+        "nope"
+      ]
+    },
+    {
+      "id": "errors/unknown-stack",
+      "argv": [
+        "init",
+        "nope"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "errors/unknown-command",
+      "argv": [
+        "bogus"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "errors/unknown-global-flag",
+      "argv": [
+        "--bogus"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "errors/unknown-stack-flag",
+      "argv": [
+        "init",
+        "uv",
+        "--bogus"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "errors/missing-init-stack",
+      "argv": [
+        "init",
+        "--bogus"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "init/uv/default",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/uv/python-envrc",
+      "argv": [
+        "init",
+        "uv",
+        "app",
+        "-p",
+        "3.11",
+        "--envrc",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/uv/no-venv",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/uv/current-dir",
+      "argv": [
+        "init",
+        "uv",
+        "-y",
+        "--nogit",
+        "--no-venv"
+      ]
+    },
+    {
+      "id": "init/uv/marker-exists",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y",
+        "--nogit"
+      ],
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        },
+        {
+          "op": "write",
+          "path": "demo/mise.toml",
+          "content": "existing = true\n"
+        }
+      ]
+    },
+    {
+      "id": "init/uv/dir-exists",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y",
+        "--nogit"
+      ],
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        }
+      ]
+    },
+    {
+      "id": "init/uv/no-git-alias",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y",
+        "--no-git"
+      ]
+    },
+    {
+      "id": "init/uv/git",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y"
+      ]
+    },
+    {
+      "id": "init/uv/missing-tools",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y"
+      ],
+      "env": "bare"
+    },
+    {
+      "id": "init/uv/no-mise",
+      "argv": [
+        "init",
+        "uv",
+        "demo",
+        "--no-venv",
+        "-y"
+      ],
+      "env": "no-mise"
+    },
+    {
+      "id": "init/pixi/default",
+      "argv": [
+        "init",
+        "pixi",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/pixi/channels",
+      "argv": [
+        "init",
+        "pixi",
+        "ml",
+        "-c",
+        "conda-forge,pytorch",
+        "-p",
+        "3.11",
+        "--envrc",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/node/default",
+      "argv": [
+        "init",
+        "node",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/node/version",
+      "argv": [
+        "init",
+        "node",
+        "app",
+        "-n",
+        "20",
+        "--envrc",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/node-ts/default",
+      "argv": [
+        "init",
+        "node-ts",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/react/default",
+      "argv": [
+        "init",
+        "react",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/react/pm",
+      "argv": [
+        "init",
+        "react",
+        "demo",
+        "--pm",
+        "yarn",
+        "-n",
+        "20",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/react-native/cli",
+      "argv": [
+        "init",
+        "react-native",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/react-native/expo",
+      "argv": [
+        "init",
+        "react-native",
+        "demo",
+        "--expo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/react-native/expo-sdk",
+      "argv": [
+        "init",
+        "react-native",
+        "demo",
+        "--expo",
+        "--sdk",
+        "52",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/go/default",
+      "argv": [
+        "init",
+        "go",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/go/service",
+      "argv": [
+        "init",
+        "go",
+        "svc",
+        "--service",
+        "--module",
+        "example.org/svc",
+        "--go",
+        "1.24",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/linux-driver-c/default",
+      "argv": [
+        "init",
+        "linux-driver-c",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/linux-driver-c/named",
+      "argv": [
+        "init",
+        "linux-driver-c",
+        "demo",
+        "--name",
+        "my-mod",
+        "--kernel",
+        "/opt/kernel",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/linux-driver-rust/default",
+      "argv": [
+        "init",
+        "linux-driver-rust",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/linux-driver-rust/named",
+      "argv": [
+        "init",
+        "linux-driver-rust",
+        "demo",
+        "--name",
+        "my-mod",
+        "--kernel",
+        "/opt/kernel",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/c/default",
+      "argv": [
+        "init",
+        "c",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/c/cmake",
+      "argv": [
+        "init",
+        "c",
+        "app",
+        "--cmake",
+        "3.30",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/cpp/default",
+      "argv": [
+        "init",
+        "cpp",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/python-c-ext/default",
+      "argv": [
+        "init",
+        "python-c-ext",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/rust-ffi/default",
+      "argv": [
+        "init",
+        "rust-ffi",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/rust-ffi/hyphen",
+      "argv": [
+        "init",
+        "rust-ffi",
+        "my-lib",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/cargo/default",
+      "argv": [
+        "init",
+        "cargo",
+        "demo",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/cargo/rust",
+      "argv": [
+        "init",
+        "cargo",
+        "app",
+        "--rust",
+        "1.85",
+        "--envrc",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/cargo/pkg-deb",
+      "argv": [
+        "init",
+        "cargo",
+        "demo",
+        "--pkg",
+        "deb",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/node/pkg-appimage",
+      "argv": [
+        "init",
+        "node",
+        "demo",
+        "--pkg",
+        "appimage",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "init/cpp/pkg-flatpak",
+      "argv": [
+        "init",
+        "cpp",
+        "demo",
+        "--pkg",
+        "flatpak",
+        "-y",
+        "--nogit"
+      ]
+    },
+    {
+      "id": "doctor/clean/uv",
+      "phase": 2,
+      "seed": "uv-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/pixi",
+      "phase": 2,
+      "seed": "pixi-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/node",
+      "phase": 2,
+      "seed": "node-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/node-ts",
+      "phase": 2,
+      "seed": "node-ts-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/react",
+      "phase": 2,
+      "seed": "react-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/react-native",
+      "phase": 2,
+      "seed": "react-native-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/react-native-expo",
+      "phase": 2,
+      "seed": "react-native-expo-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/go",
+      "phase": 2,
+      "seed": "go-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/go-service",
+      "phase": 2,
+      "seed": "go-service-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/linux-driver-c",
+      "phase": 2,
+      "seed": "linux-driver-c-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/linux-driver-rust",
+      "phase": 2,
+      "seed": "linux-driver-rust-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/c",
+      "phase": 2,
+      "seed": "c-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/cpp",
+      "phase": 2,
+      "seed": "cpp-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/python-c-ext",
+      "phase": 2,
+      "seed": "python-c-ext-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/rust-ffi",
+      "phase": 2,
+      "seed": "rust-ffi-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/clean/cargo",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/dirty-report",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "demo/src/main.rs"
+        },
+        {
+          "op": "chmod",
+          "path": "demo/scripts/hello",
+          "mode": "0644"
+        },
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "[tasks.test]\nrun = \"cargo test\"\ndescription = \"Run the Cargo test suite\"\ndepends = [\"build\"]",
+          "new": ""
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/dirty-fix",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "demo/src/main.rs"
+        },
+        {
+          "op": "chmod",
+          "path": "demo/scripts/hello",
+          "mode": "0644"
+        },
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "[tasks.test]\nrun = \"cargo test\"\ndescription = \"Run the Cargo test suite\"\ndepends = [\"build\"]",
+          "new": ""
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/cargo/missing-metadata-report",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "strip_metadata",
+          "path": "demo/mise.toml",
+          "marker": "[_.pscaf]"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/missing-metadata-fix",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "strip_metadata",
+          "path": "demo/mise.toml",
+          "marker": "[_.pscaf]"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/uv/forced-mismatch-report",
+      "phase": 2,
+      "seed": "uv-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "stack = \"uv\"",
+          "new": "stack = \"pixi\"",
+          "count": 1
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--stack",
+        "uv"
+      ]
+    },
+    {
+      "id": "doctor/uv/forced-mismatch-fix",
+      "phase": 2,
+      "seed": "uv-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "stack = \"uv\"",
+          "new": "stack = \"pixi\"",
+          "count": 1
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--stack",
+        "uv",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/cargo/legacy-prj-report",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "[_.pscaf",
+          "new": "[_.prj"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/legacy-prj-fix",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/mise.toml",
+          "old": "[_.pscaf",
+          "new": "[_.prj"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/cargo/malformed-report",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "demo/mise.toml",
+          "content": "\nbroken = [\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/malformed-fix",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "demo/mise.toml",
+          "content": "\nbroken = [\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/cargo/malformed-no-metadata",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "strip_metadata",
+          "path": "demo/mise.toml",
+          "marker": "[_.pscaf]"
+        },
+        {
+          "op": "append",
+          "path": "demo/mise.toml",
+          "content": "\nbroken = [\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/forced-empty-report",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--stack",
+        "cargo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/forced-empty-fix",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--stack",
+        "cargo",
+        "--fix"
+      ]
+    },
+    {
+      "id": "doctor/errors/undetected",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/errors/ambiguous",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        },
+        {
+          "op": "write",
+          "path": "demo/Cargo.toml",
+          "content": "[package]\nname = \"demo\"\nversion = \"0.1.0\"\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/go.mod",
+          "content": "module example.com/demo\n\ngo 1.23\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/errors/not-a-directory",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "write",
+          "path": "demo",
+          "content": "file\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/errors/unknown-stack",
+      "phase": 2,
+      "pre": [
+        {
+          "op": "mkdir",
+          "path": "demo"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo",
+        "--stack",
+        "nope"
+      ],
+      "normalize": "usage"
+    },
+    {
+      "id": "doctor/uv/dirty",
+      "phase": 2,
+      "seed": "uv-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/pyproject.toml",
+          "content": "[project]\nname = \"demo\"\nversion = \"0.1.0\"\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/main.py",
+          "content": "\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/pixi/dirty",
+      "phase": 2,
+      "seed": "pixi-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/pixi.toml",
+          "content": "[workspace]\nname = \"demo\"\nversion = \"0.1.0\"\nchannels = [\"conda-forge\"]\nplatforms = [\"linux-64\"]\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/main.py",
+          "content": "\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/node/dirty",
+      "phase": 2,
+      "seed": "node-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/package.json",
+          "old": "\"name\": \"demo\"",
+          "new": "\"name\": \"wrong\"",
+          "count": 1
+        },
+        {
+          "op": "write",
+          "path": "demo/src/index.js",
+          "content": "\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/node-ts/dirty",
+      "phase": 2,
+      "seed": "node-ts-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/tsconfig.json",
+          "content": "{}\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/index.ts",
+          "content": "\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/react/dirty",
+      "phase": 2,
+      "seed": "react-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/package.json",
+          "content": "{\n  \"dependencies\": {}\n}\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/vite.config.ts",
+          "content": "export default {};\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/index.html",
+          "content": "\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/react-native/dirty",
+      "phase": 2,
+      "seed": "react-native-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/package.json",
+          "content": "{\"dependencies\":{\"react\":\"18.3.1\"}}\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/app.json",
+          "content": "{}\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/react-native/expo-dirty",
+      "phase": 2,
+      "seed": "react-native-expo-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/package.json",
+          "content": "{\"dependencies\":{\"react\":\"18.3.1\"}}\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/app.json",
+          "content": "{}\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/go/dirty",
+      "phase": 2,
+      "seed": "go-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/go.mod",
+          "content": "go 1.23\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/main.go",
+          "content": "package main\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/go/service-dirty",
+      "phase": 2,
+      "seed": "go-service-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/cmd/demo/main.go",
+          "content": "package main\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/linux-driver-c/dirty",
+      "phase": 2,
+      "seed": "linux-driver-c-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/Kbuild",
+          "content": "x = 1\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/Makefile",
+          "content": "all:\n\techo hi\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/demo.c",
+          "content": "#include <linux/module.h>\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/linux-driver-rust/dirty",
+      "phase": 2,
+      "seed": "linux-driver-rust-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/Kbuild",
+          "content": "x = 1\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/Cargo.toml",
+          "content": "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/lib.rs",
+          "content": "// nothing\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/c/dirty",
+      "phase": 2,
+      "seed": "c-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/CMakeLists.txt",
+          "content": "cmake_minimum_required(VERSION 3.16)\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/main.c",
+          "content": "void start(void) {}\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cpp/dirty",
+      "phase": 2,
+      "seed": "cpp-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/CMakeLists.txt",
+          "content": "cmake_minimum_required(VERSION 3.16)\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/main.cpp",
+          "content": "void start() {}\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/python-c-ext/dirty",
+      "phase": 2,
+      "seed": "python-c-ext-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/CMakeLists.txt",
+          "old": "find_package(Python3 REQUIRED COMPONENTS Interpreter Development)\n",
+          "new": ""
+        },
+        {
+          "op": "write",
+          "path": "demo/src/demo.c",
+          "content": "#include <Python.h>\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/rust-ffi/dirty",
+      "phase": 2,
+      "seed": "rust-ffi-demo",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "demo/Cargo.toml",
+          "old": "crate-type = [\"cdylib\", \"staticlib\"]",
+          "new": "crate-type = [\"staticlib\"]"
+        },
+        {
+          "op": "write",
+          "path": "demo/include/demo.h",
+          "content": "#ifndef DEMO_H\n#define DEMO_H\n#endif\n"
+        },
+        {
+          "op": "write",
+          "path": "demo/src/lib.rs",
+          "content": "pub fn x() {}\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/virtual-workspace",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/Cargo.toml",
+          "content": "[workspace]\nmembers = []\n"
+        },
+        {
+          "op": "delete",
+          "path": "demo/src/main.rs"
+        },
+        {
+          "op": "delete",
+          "path": "demo/scripts/hello"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    },
+    {
+      "id": "doctor/cargo/missing-package",
+      "phase": 2,
+      "seed": "cargo-demo",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "demo/Cargo.toml",
+          "content": "[lib]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+        }
+      ],
+      "argv": [
+        "doctor",
+        "demo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# mise configuration for demo
+[tools]
+rust = "latest"
+
+[tasks.build]
+run = "cargo build"
+description = "Build the Rust FFI library"
+
+[tasks.build-debug]
+run = "cargo build"
+description = "Build a debug build of the FFI library"
+
+[tasks.build-release]
+run = "cargo build --release"
+description = "Build a release build of the FFI library"
+
+[tasks.run]
+run = "cargo run --example demo"
+description = "Build and run the demo example"
+depends = ["build"]
+
+[tasks.test]
+run = "cargo test"
+description = "Run the FFI library tests"
+depends = ["build"]
+
+[tasks.package]
+run = "cargo package --allow-dirty"
+description = "Create a Cargo package"
+depends = ["build"]
+
+[tasks.install]
+run = "cargo build --release"
+description = "Build release artifacts for installation"
+depends = ["build-release"]
+
+[tasks.clean]
+run = "cargo clean && rm -rf build build-dir .flatpak-builder install ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
+description = "Remove Cargo build and packaging artifacts"
+
+[_.pscaf]
+stack = "rust-ffi"
+schema = 1
+created = "<DATE>"
+
+[_.pscaf.options]
+rust = "latest"

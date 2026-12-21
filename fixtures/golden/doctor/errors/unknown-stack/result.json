@@ -1,0 +1,17 @@
+{
+  "id": "doctor/errors/unknown-stack",
+  "argv": [
+    "doctor",
+    "demo",
+    "--stack",
+    "nope"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "<usage-error>\n",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {}
+}

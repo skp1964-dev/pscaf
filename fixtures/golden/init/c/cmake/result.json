@@ -1,0 +1,52 @@
+{
+  "id": "init/c/cmake",
+  "argv": [
+    "init",
+    "c",
+    "app",
+    "--cmake",
+    "3.30",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (cmake)...\n✅ direnv: .envrc allowed\n\n✅ Project 'app' initialized at <SANDBOX>/app (C + CMake)\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "cmake -S . -B build",
+    "direnv allow"
+  ],
+  "dirs": [
+    "app",
+    "app/scripts",
+    "app/src"
+  ],
+  "files": {
+    "app/.gitignore": {
+      "mode": "0644",
+      "sha256": "dee4c1473b5328704aa740256641b4ff1e545203d8c437f2c97b8ac6084c3830"
+    },
+    "app/CMakeLists.txt": {
+      "mode": "0644",
+      "sha256": "4d33bb37357ed98060d5851cf6db4cf4b26459f51734757adedfc7cf5504a4ea"
+    },
+    "app/README.md": {
+      "mode": "0644",
+      "sha256": "7c3d54aeb8f1d9f3174e9332ebee424ca98872b3895612e842873e5221974bdc"
+    },
+    "app/mise.toml": {
+      "mode": "0644",
+      "sha256": "19058524c8a6e833bbae8b9fca89cdd5f6eac8fabf64d1d60e467d1181eaf775"
+    },
+    "app/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "app/src/main.c": {
+      "mode": "0644",
+      "sha256": "3814d4c25f234396b7c0343be9eda7aa9ae3334fa048b759a03bb93095555a08"
+    }
+  }
+}

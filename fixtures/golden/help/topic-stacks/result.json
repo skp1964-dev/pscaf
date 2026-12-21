@@ -1,0 +1,13 @@
+{
+  "id": "help/topic-stacks",
+  "argv": [
+    "help",
+    "stacks"
+  ],
+  "exit_code": 0,
+  "stdout": "PSCAF-STACKS(1)                  User Commands                 PSCAF-STACKS(1)\n\nNAME\n    pscaf stacks - list the available project stacks\n\nSYNOPSIS\n    pscaf stacks\n\n    pscaf stacks -h | --help      show this manual\n\nDESCRIPTION\n    Prints one line per registered stack: the stack name, then a short\n    description. The name is what you pass to 'pscaf init':\n\n    pscaf init <name> [<project>] [options]\n\n    Stacks are registered by the modules in pscaf/stacks/. Adding a module\n    adds a line here, a subcommand under 'pscaf init' and doctor support\n    through its optional detect/render/diagnose hooks.\n\n    Every generated project stores its stack under [_.pscaf] in mise.toml, which\n    'pscaf doctor' uses for fault-tolerant stack detection.\n\nOUTPUT\n    Two columns, sorted by stack name:\n\n      <name>       <summary>\n\n    Column 1 is the argument for 'pscaf init'; column 2 describes the ecosystem.\n\nEXAMPLES\n    List the stacks:\n        pscaf stacks\n\n    Then read the manual of one:\n        pscaf init uv -h\n\n    Diagnose a project:\n        pscaf doctor .\n\nEXIT STATUS\n    0             always, unless interrupted\n\nSEE ALSO\n    pscaf -h, pscaf init -h, pscaf doctor -h\n\nPSCAF-STACKS <VERSION>                <DATE>                 PSCAF-STACKS(1)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

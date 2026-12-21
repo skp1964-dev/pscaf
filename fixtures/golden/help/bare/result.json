@@ -1,0 +1,10 @@
+{
+  "id": "help/bare",
+  "argv": [],
+  "exit_code": 0,
+  "stdout": "pscaf - scaffold mise-based projects for many languages\n\nusage:\n  pscaf [-h] [--version] <command> [<args>...]\n\ncommands:\n  init <stack>   create a project from a stack\n  doctor         diagnose and safely repair an existing project\n  stacks         list the available stacks\n  help [<topic>] show a manual (same as -h)\n\nexamples:\n  pscaf init uv                  # Python project in the current directory\n  pscaf init uv api -p 3.11      # ./api on Python 3.11\n  pscaf init pixi ml -y          # conda-forge project, no prompts\n  pscaf init cargo app           # create a Rust project in ./app\n  pscaf doctor ./app             # inspect before repairing\n  pscaf doctor ./app --fix       # repair supported issues\n  pscaf help cargo               # stack-specific options and tasks\n  pscaf stacks                   # what can I create?\n\nCaution: init in the current directory may overwrite files and stage changes.\nUse a new directory and --nogit to avoid staging.\nRun 'pscaf -h' for the full manual, 'pscaf <command> -h' for a command.\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

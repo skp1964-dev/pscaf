@@ -1,0 +1,12 @@
+{
+  "id": "errors/unknown-global-flag",
+  "argv": [
+    "--bogus"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "<usage-error>\n",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

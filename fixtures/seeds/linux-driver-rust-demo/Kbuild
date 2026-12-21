@@ -1,0 +1,4 @@
+obj-m := demo.o
+demo-y := src/lib.o
+
+# Rust module support requires CONFIG_RUST=y in the kernel

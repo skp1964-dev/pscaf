@@ -1,0 +1,82 @@
+{
+  "id": "doctor/clean/react",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: react, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "2c39af15169d52479a9844a5d5349ddff5573f70388aa7bb917cd53be11e8b9d"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "e8156c4ddc6a7e2f881aa9aa5849862f3e707e9d027af14597d2c07cbb8cfd38"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "82549199f2118afc7b4e00c39dd22cee1ae77f888eb704766ec206cfff229c04"
+    },
+    "demo/index.html": {
+      "mode": "0644",
+      "sha256": "c9fbd02af38728278e7c9e32bcfec966b4dfc6b39d7a5fa95882248959d6284e"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "257155209364f6ac8b8ffda6d1db0025f1619ae96e726767aa122ed30faaf8a0"
+    },
+    "demo/package.json": {
+      "mode": "0644",
+      "sha256": "4b9b037db9f2bf68681c1e5baf8b04aea1782addd6dc75c54cdb055dfae604cf"
+    },
+    "demo/tsconfig.json": {
+      "mode": "0644",
+      "sha256": "78fb50161a451ef931ef590dcfa7b046827540cf1eda5c57253c925ef2f15132"
+    },
+    "demo/tsconfig.node.json": {
+      "mode": "0644",
+      "sha256": "9e2abb169ea87b7190613a1d4da57ca608463a453bd4231fa3aeee5e308370dd"
+    },
+    "demo/vite.config.ts": {
+      "mode": "0644",
+      "sha256": "0709465427668ae85ef999f63762d7a06fd92962363fe8cc142ad656d3548115"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "ec46f86135d807aaf42829b520c02b93f96a66749be76ee9323b9d809a4bf86e"
+    },
+    "demo/src/App.css": {
+      "mode": "0644",
+      "sha256": "dd9592c7a28023a2427bdaee1c9e66cd50600dd173064dbc7a13210aa88e6a62"
+    },
+    "demo/src/App.test.tsx": {
+      "mode": "0644",
+      "sha256": "b85b6215b229bc5722e440cd65a2734b9d9b320efc9e712024a0c718431326a0"
+    },
+    "demo/src/App.tsx": {
+      "mode": "0644",
+      "sha256": "ad162c683db3ec5de326c9e6e8a68ed98e167b7eb814b4bf1035c4fc61358ecb"
+    },
+    "demo/src/index.css": {
+      "mode": "0644",
+      "sha256": "6d5d98dbd8e7e67e662af93aae9e0dbdd769979e3127688c8296795bbe9422c9"
+    },
+    "demo/src/main.tsx": {
+      "mode": "0644",
+      "sha256": "2ed12a1457cd60b31c0f44f3ea59b8bbc2ddd4a49add3165228d093878fb7c24"
+    },
+    "demo/src/vite-env.d.ts": {
+      "mode": "0644",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Node
+node_modules/
+
+# Environment
+.env
+.direnv/
+
+# IDE
+.vscode/
+.idea/

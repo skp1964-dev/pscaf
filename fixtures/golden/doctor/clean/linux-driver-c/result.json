@@ -1,0 +1,58 @@
+{
+  "id": "doctor/clean/linux-driver-c",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: linux-driver-c, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "42ebbced7c3a464989d08d5569736ef570024a0464106e6c744b19b49db130e6"
+    },
+    "demo/Kbuild": {
+      "mode": "0644",
+      "sha256": "b12238bf906fcfae1d3c5aa78f1b0a09433617d0251e8c37d80f296456a43f25"
+    },
+    "demo/Makefile": {
+      "mode": "0644",
+      "sha256": "d11d58008960d631c9638922f7d4021ef9c1d67b308eab803725ed1906173e03"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "4b7ae9851d9f087fec6185c54bc36051b3078dc3c502cf75d532770d4cbb4ae0"
+    },
+    "demo/demo.c": {
+      "mode": "0644",
+      "sha256": "9c8c8de6c2ad08f6bcd4cde1d1e9adaed7354723f9bef8ba3ee8ceb125ef2b6d"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "e0fa0b9d2e1a7bbe2cf6f359396d3e2e640f246d8b7d9406a175f1bf0fb2eb26"
+    },
+    "demo/scripts/load": {
+      "mode": "0755",
+      "sha256": "9c6692c3abe233d9034ced52b682670467e9e8f2138a6b1126e8dc03dde72256"
+    },
+    "demo/scripts/unload": {
+      "mode": "0755",
+      "sha256": "1183f504f7dc46acc3b8e9f5e4be6191df555a61554050d0a3364b52c39ee316"
+    },
+    "demo/src/demo.c": {
+      "mode": "0644",
+      "sha256": "9c8c8de6c2ad08f6bcd4cde1d1e9adaed7354723f9bef8ba3ee8ceb125ef2b6d"
+    },
+    "demo/src/demo.h": {
+      "mode": "0644",
+      "sha256": "94dba2cd8cd42d03e5b6f8642b9fcffc0bd2bb767f37c759d8caa7e838d0f289"
+    }
+  }
+}

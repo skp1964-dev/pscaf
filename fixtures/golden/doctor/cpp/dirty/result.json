@@ -1,0 +1,42 @@
+{
+  "id": "doctor/cpp/dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: cpp, from [_.pscaf] metadata)\n  ERROR [content-missing] CMakeLists.txt: missing 'project(' (CMakeLists.txt)\n  ERROR [content-missing] CMakeLists.txt: missing 'add_executable' (CMakeLists.txt)\n  ERROR [content-missing] src/main.cpp: missing 'int main' (src/main.cpp)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "a82b989fa84d6aefdacf1b98aa6a7c260aaeb397b418ff889a04ffddc348b712"
+    },
+    "demo/CMakeLists.txt": {
+      "mode": "0644",
+      "sha256": "b7e22910c4a10903cee51f3e01c6342d5156570f33a57cbc716f00fa1135652e"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "eed36b7e9d192b46d4b0b6604bab699a1af3201f5af3a7c5c59d0bfade06c81e"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "38929def753b4fadafe7410d1f6eca9c4e7a4fda87a0df3690630496b8367547"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "demo/src/main.cpp": {
+      "mode": "0644",
+      "sha256": "a7911a7f86db63f334e546b3df12947e23cbdf5f745f836b35a77e55fe49efee"
+    }
+  }
+}

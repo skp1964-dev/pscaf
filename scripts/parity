@@ -1,0 +1,500 @@
+#!/usr/bin/env python3
+"""Golden-fixture parity harness for pscaf (Python reference vs Rust CLI).
+
+Fixtures and expectations are described in fixtures/cases.json.  Each case is
+executed in an isolated temporary sandbox with a stubbed PATH so that tool
+invocations are recorded instead of executed.  Output, command log, tree
+layout, file modes and normalized file contents are compared against
+fixtures/golden/<case-id>/.
+
+Usage:
+  ./scripts/parity --reference-only          # verify reference vs golden
+  ./scripts/parity                           # verify reference + Rust binary
+  ./scripts/parity --phase 1                 # only Phase 1 CLI cases
+  ./scripts/parity --update-golden           # re-capture golden from Python
+  ./scripts/parity --generate-seeds          # rebuild fixture seed projects
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXTURES = ROOT / "fixtures"
+CASES_FILE = FIXTURES / "cases.json"
+GOLDEN_DIR = FIXTURES / "golden"
+SEEDS_DIR = FIXTURES / "seeds"
+DEFAULT_REFERENCE_HOME = Path.home() / "dotfiles" / "tools"
+DEFAULT_RUST_BIN = ROOT / "target" / "debug" / "pscafng"
+
+# Commands stubbed when an environment profile has tools.  The stub records
+# its argv in $PSCAF_PARITY_LOG and exits 0; no tool is actually executed.
+TOOL_COMMANDS = (
+    "mise", "direnv", "git", "uv", "pixi", "npm", "go", "cmake", "cargo",
+)
+
+# Fix the process umask so generated file modes are repository-independent.
+os.umask(0o022)
+
+STUB_SCRIPT = """#!/bin/sh
+if [ -n "${PSCAF_PARITY_LOG:-}" ]; then
+  printf '%s' "${0##*/}" >> "$PSCAF_PARITY_LOG"
+  for arg in "$@"; do
+    printf ' %s' "$arg" >> "$PSCAF_PARITY_LOG"
+  done
+  printf '\n' >> "$PSCAF_PARITY_LOG"
+fi
+exit 0
+"""
+
+
+def load_cases() -> dict:
+    with CASES_FILE.open(encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def normalize_text(text: str, mode: str, stream: str = "file",
+                   sandbox: Path | None = None) -> str:
+    """Normalize dynamic values as specified by the frozen contract."""
+    if sandbox is not None:
+        for candidate in {str(sandbox), os.path.realpath(str(sandbox))}:
+            text = text.replace(candidate, "<SANDBOX>")
+    # Timestamps: ISO dates and RFC-2822-style Debian changelog dates.
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", "<DATE>", text)
+    text = re.sub(
+        r"[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} "
+        r"\d{2}:\d{2}:\d{2} [+-]\d{4}",
+        "<TIMESTAMP>",
+        text,
+    )
+    # Development binary name is normalized to the reference command name.
+    text = text.replace("pscafng", "pscaf")
+    # Parser-provided error detail differs between Python and Rust parsers.
+    text = re.sub(r"(is not valid TOML: ).*", r"\1<parser-detail>", text)
+    text = re.sub(r"(is not valid JSON: ).*", r"\1<parser-detail>", text)
+
+    if mode == "usage":
+        if stream == "stderr" and text.strip():
+            return "<usage-error>\n"
+        return text
+    if mode == "version":
+        if text.strip():
+            return re.sub(
+                r"(?m)^pscaf \d+\.\d+\.\d+[ \t]*$", "pscaf <VERSION>", text
+            )
+        return text
+    if mode == "manual":
+        lines = []
+        for line in text.splitlines(keepends=True):
+            if line.startswith("PSCAF") and "<DATE>" in line:
+                line = re.sub(
+                    r"\b\d+\.\d+\.\d+\b", "<VERSION>", line, count=1
+                )
+            lines.append(line)
+        return "".join(lines)
+    return text
+
+
+def apply_mutation(sandbox: Path, mutation: dict) -> None:
+    op = mutation["op"]
+    rel = mutation.get("path")
+    path = sandbox / rel if rel is not None else sandbox
+    if op == "mkdir":
+        path.mkdir(parents=True, exist_ok=True)
+    elif op == "write":
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(mutation["content"], encoding="utf-8")
+        if "mode" in mutation:
+            mode = mutation["mode"]
+            path.chmod(int(mode, 8) if isinstance(mode, str) else int(mode))
+    elif op == "append":
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(mutation["content"])
+    elif op == "delete":
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path)
+        elif path.exists() or path.is_symlink():
+            path.unlink()
+    elif op == "chmod":
+        mode = mutation["mode"]
+        path.chmod(int(mode, 8) if isinstance(mode, str) else int(mode))
+    elif op == "replace":
+        text = path.read_text(encoding="utf-8")
+        old = mutation["old"]
+        if old not in text:
+            raise RuntimeError(f"mutation old text not found in {rel}: {old!r}")
+        count = int(mutation.get("count", -1))
+        if count < 0:
+            text = text.replace(old, mutation["new"])
+        else:
+            text = text.replace(old, mutation["new"], count)
+        path.write_text(text, encoding="utf-8")
+    elif op == "strip_metadata":
+        marker = mutation.get("marker", "[_.pscaf]")
+        text = path.read_text(encoding="utf-8")
+        index = text.find(marker)
+        if index == -1:
+            raise RuntimeError(f"metadata marker {marker!r} not found in {rel}")
+        path.write_text(text[:index].rstrip() + "\n", encoding="utf-8")
+    else:
+        raise RuntimeError(f"unknown mutation op: {op}")
+
+
+def prepare_sandbox(sandbox: Path, case: dict) -> None:
+    for mutation in case.get("pre", []):
+        apply_mutation(sandbox, mutation)
+    seed = case.get("seed")
+    if seed:
+        src = SEEDS_DIR / seed
+        if not src.is_dir():
+            raise RuntimeError(f"seed not found: {src}")
+        dest = sandbox / case.get("seed_dest", "demo")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(src, dest)
+    for mutation in case.get("mutations", []):
+        apply_mutation(sandbox, mutation)
+
+
+def make_stubs(tmp: Path, profile: str) -> Path:
+    bin_dir = tmp / "bin"
+    bin_dir.mkdir()
+    if profile == "tools":
+        commands = list(TOOL_COMMANDS)
+    elif profile == "no-mise":
+        commands = [c for c in TOOL_COMMANDS if c != "mise"]
+    elif profile == "bare":
+        commands = []
+    else:
+        raise RuntimeError(f"unknown environment profile: {profile}")
+    for name in commands:
+        script = bin_dir / name
+        script.write_text(STUB_SCRIPT, encoding="utf-8")
+        script.chmod(0o755)
+    return bin_dir
+
+
+def capture_tree(sandbox: Path) -> tuple[list[str], dict[str, dict], dict[str, str]]:
+    dirs: list[str] = []
+    files: dict[str, dict] = {}
+    contents: dict[str, str] = {}
+    for root, dirnames, filenames in os.walk(sandbox):
+        dirnames.sort()
+        filenames.sort()
+        root_path = Path(root)
+        for dirname in dirnames:
+            rel = (root_path / dirname).relative_to(sandbox).as_posix()
+            dirs.append(rel)
+        for filename in filenames:
+            file_path = root_path / filename
+            rel = file_path.relative_to(sandbox).as_posix()
+            text = file_path.read_text(encoding="utf-8")
+            normalized = normalize_text(text, "default", "file")
+            mode = stat.S_IMODE(file_path.stat().st_mode)
+            files[rel] = {"mode": f"{mode:04o}", "sha256": sha256(normalized)}
+            contents[rel] = normalized
+    return sorted(dirs), files, contents
+
+
+def run_case(case: dict, implementation: str, reference_home: Path,
+             rust_bin: Path) -> tuple[dict, dict[str, str]]:
+    with tempfile.TemporaryDirectory(prefix="pscaf-parity-") as tmp_name:
+        tmp = Path(tmp_name)
+        sandbox = tmp / "work"
+        sandbox.mkdir()
+        prepare_sandbox(sandbox, case)
+        bin_dir = make_stubs(tmp, case.get("env", "tools"))
+        log_path = tmp / "commands.log"
+        env = os.environ.copy()
+        env["PATH"] = str(bin_dir)
+        env["PSCAF_PARITY_LOG"] = str(log_path)
+        env["TZ"] = "UTC"
+        if implementation == "reference":
+            env["PYTHONPATH"] = str(reference_home)
+            argv = [sys.executable, "-m", "pscaf", *case["argv"]]
+        else:
+            env.pop("PYTHONPATH", None)
+            argv = [str(rust_bin), *case["argv"]]
+        proc = subprocess.run(
+            argv,
+            cwd=str(sandbox),
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        stdout = proc.stdout.decode("utf-8", errors="replace")
+        stderr = proc.stderr.decode("utf-8", errors="replace")
+        commands_raw = (
+            log_path.read_text(encoding="utf-8") if log_path.exists() else ""
+        )
+        mode = case.get("normalize", "default")
+        stdout_norm = normalize_text(stdout, mode, "stdout", sandbox)
+        stderr_norm = normalize_text(stderr, mode, "stderr", sandbox)
+        commands = [
+            normalize_text(line, "default", "file", sandbox).strip()
+            for line in commands_raw.splitlines()
+            if line.strip()
+        ]
+        dirs, files, contents = capture_tree(sandbox)
+        result = {
+            "id": case["id"],
+            "argv": case["argv"],
+            "exit_code": proc.returncode,
+            "stdout": stdout_norm,
+            "stderr": stderr_norm,
+            "commands": commands,
+            "dirs": dirs,
+            "files": files,
+        }
+        return result, contents
+
+
+def golden_paths(case_id: str) -> tuple[Path, Path]:
+    base = GOLDEN_DIR / case_id
+    return base / "result.json", base / "tree"
+
+
+def write_golden(case_id: str, result: dict, contents: dict[str, str]) -> None:
+    result_path, tree_path = golden_paths(case_id)
+    if result_path.parent.exists():
+        shutil.rmtree(result_path.parent)
+    tree_path.mkdir(parents=True)
+    result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+                           encoding="utf-8")
+    for rel, content in sorted(contents.items()):
+        dest = tree_path / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content, encoding="utf-8")
+
+
+def text_diff(label: str, expected: str, actual: str) -> str:
+    diff = difflib.unified_diff(
+        expected.splitlines(keepends=True),
+        actual.splitlines(keepends=True),
+        fromfile=f"golden/{label}",
+        tofile=f"actual/{label}",
+    )
+    text = "".join(diff)
+    if len(text) > 4000:
+        text = text[:4000] + "\n... (truncated)\n"
+    return f"{label} differs:\n{text}"
+
+
+def compare_case(case_id: str, result: dict, contents: dict[str, str]) -> list[str]:
+    result_path, tree_path = golden_paths(case_id)
+    if not result_path.is_file():
+        return [f"missing golden result: {result_path}"]
+    expected = json.loads(result_path.read_text(encoding="utf-8"))
+    problems: list[str] = []
+    for field in ("exit_code", "stdout", "stderr", "commands", "dirs", "files"):
+        if result.get(field) != expected.get(field):
+            if field in ("stdout", "stderr"):
+                problems.append(
+                    text_diff(field, expected.get(field, ""), result.get(field, ""))
+                )
+            else:
+                expected_text = json.dumps(expected.get(field), indent=2,
+                                           ensure_ascii=False, sort_keys=True)
+                actual_text = json.dumps(result.get(field), indent=2,
+                                         ensure_ascii=False, sort_keys=True)
+                problems.append(text_diff(field, expected_text, actual_text))
+    for rel, content in sorted(contents.items()):
+        golden_file = tree_path / rel
+        if not golden_file.is_file():
+            problems.append(f"missing golden tree file: {rel}")
+            continue
+        expected_content = golden_file.read_text(encoding="utf-8")
+        if content != expected_content:
+            problems.append(text_diff(f"tree/{rel}", expected_content, content))
+    for rel in sorted(expected.get("files", {})):
+        if rel not in contents:
+            problems.append(f"missing file in actual tree: {rel}")
+    return problems
+
+
+def generate_seeds(cases_data: dict, reference_home: Path) -> None:
+    seeds = cases_data.get("seeds", {})
+    if SEEDS_DIR.exists():
+        shutil.rmtree(SEEDS_DIR)
+    SEEDS_DIR.mkdir(parents=True)
+    summary = []
+    for seed_id, argv in sorted(seeds.items()):
+        with tempfile.TemporaryDirectory(prefix="pscaf-seed-") as tmp_name:
+            tmp = Path(tmp_name)
+            sandbox = tmp / "work"
+            sandbox.mkdir()
+            bin_dir = make_stubs(tmp, "bare")
+            env = os.environ.copy()
+            env["PATH"] = str(bin_dir)
+            env["TZ"] = "UTC"
+            env["PYTHONPATH"] = str(reference_home)
+            proc = subprocess.run(
+                [sys.executable, "-m", "pscaf", *argv],
+                cwd=str(sandbox),
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"seed {seed_id} failed rc={proc.returncode}: "
+                    f"{proc.stderr.decode('utf-8', errors='replace')}"
+                )
+            project = sandbox / "demo"
+            if not project.is_dir():
+                raise RuntimeError(f"seed {seed_id} did not create demo/")
+            shutil.copytree(project, SEEDS_DIR / seed_id)
+            summary.append(seed_id)
+    print(f"Generated {len(summary)} seed project(s) in {SEEDS_DIR}")
+    for seed_id in summary:
+        print(f"  {seed_id}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference-only", action="store_true",
+                        help="run only the Python reference against golden")
+    parser.add_argument("--rust-bin", default=str(DEFAULT_RUST_BIN),
+                        help="path to the Rust pscafng binary")
+    parser.add_argument("--reference-home", default=str(DEFAULT_REFERENCE_HOME),
+                        help="directory containing the reference pscaf package")
+    parser.add_argument("--phase", type=int, default=99,
+                        help="maximum fixture phase to run (default: all)")
+    parser.add_argument("--case", default=None,
+                        help="only run cases whose id contains this substring")
+    parser.add_argument("--update-golden", action="store_true",
+                        help="re-capture golden fixtures from the Python reference")
+    parser.add_argument("--generate-seeds", action="store_true",
+                        help="regenerate fixture seed projects from the reference")
+    parser.add_argument("--report", default=str(ROOT / "dist" / "parity-report.json"),
+                        help="path for the JSON parity report")
+    parser.add_argument("--no-report", action="store_true",
+                        help="do not write the JSON report artifact")
+    parser.add_argument("--verbose", action="store_true",
+                        help="print one line per passing case")
+    args = parser.parse_args()
+
+    cases_data = load_cases()
+    reference_home = Path(args.reference_home).expanduser()
+    if not (reference_home / "pscaf").is_dir():
+        print(f"reference package not found under {reference_home}", file=sys.stderr)
+        return 2
+    if args.generate_seeds:
+        generate_seeds(cases_data, reference_home)
+        return 0
+
+    cases = []
+    for case in cases_data["cases"]:
+        if int(case.get("phase", 1)) > args.phase:
+            continue
+        if args.case and args.case not in case["id"]:
+            continue
+        cases.append(case)
+    if not cases:
+        print("no cases selected", file=sys.stderr)
+        return 2
+
+    rust_bin = Path(args.rust_bin)
+    if not args.reference_only and not args.update_golden:
+        if not rust_bin.is_file():
+            print(f"Rust binary not found: {rust_bin}", file=sys.stderr)
+            return 2
+
+    implementations = ["reference"]
+    if not args.reference_only and not args.update_golden:
+        implementations.append("rust")
+
+    failures = 0
+    checked = 0
+    report_cases = []
+    for case in cases:
+        case_id = case["id"]
+        for implementation in implementations:
+            checked += 1
+            try:
+                result, contents = run_case(
+                    case, implementation, reference_home, rust_bin
+                )
+            except Exception as exc:  # harness or tool crash
+                failures += 1
+                print(f"FAIL {case_id} ({implementation}): {exc}")
+                report_cases.append({
+                    "id": case_id, "implementation": implementation,
+                    "status": "error", "error": str(exc),
+                })
+                continue
+            if args.update_golden:
+                if implementation != "reference":
+                    continue
+                write_golden(case_id, result, contents)
+                if args.verbose:
+                    print(f"WROTE {case_id}")
+                report_cases.append({
+                    "id": case_id, "implementation": implementation,
+                    "status": "written",
+                })
+                continue
+            problems = compare_case(case_id, result, contents)
+            if problems:
+                failures += 1
+                print(f"FAIL {case_id} ({implementation})")
+                for problem in problems:
+                    print(problem)
+                report_cases.append({
+                    "id": case_id, "implementation": implementation,
+                    "status": "fail", "problems": problems,
+                })
+            else:
+                if args.verbose:
+                    print(f"OK   {case_id} ({implementation})")
+                report_cases.append({
+                    "id": case_id, "implementation": implementation,
+                    "status": "ok",
+                })
+
+    report = {
+        "phase": args.phase,
+        "reference_home": str(reference_home),
+        "rust_bin": None if args.reference_only else str(rust_bin),
+        "checked": checked,
+        "failures": failures,
+        "cases": report_cases,
+    }
+    if not args.no_report:
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    if args.update_golden:
+        print(f"Updated golden fixtures for {len(cases)} case(s)")
+        return 0
+    impls = " + ".join(implementations)
+    if failures:
+        print(f"Parity check FAILED: {failures} failure(s) across {checked} run(s) ({impls})")
+        return 1
+    print(f"Parity check OK: {len(cases)} case(s), {checked} run(s) ({impls})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

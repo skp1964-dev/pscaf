@@ -1,0 +1,42 @@
+{
+  "id": "doctor/clean/python-c-ext",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: python-c-ext, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "5533d8d587b107641f66b510f9de53693d84a800f38ed3c0ab58dedd17d004c1"
+    },
+    "demo/CMakeLists.txt": {
+      "mode": "0644",
+      "sha256": "1998ddcaae8a5be2628160e879144d02f8b6efc71e84500dd19a4b9d95c84bc3"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "a4e0e9faa49f1f5bbc3a2d3eb1ecd3f5e2814208cbec753b4f1aa5804eaaadd8"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "2e635c5c80f216d0e66036907ce8879d0a897d1ddf8859b382879e6293958913"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "demo/src/demo.c": {
+      "mode": "0644",
+      "sha256": "b97a30f713fa86c9eef3ca5c74114535e1b93c7030d9e9f81372f78a2d0f6460"
+    }
+  }
+}

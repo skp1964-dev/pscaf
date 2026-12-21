@@ -1,0 +1,65 @@
+{
+  "id": "init/uv/current-dir",
+  "argv": [
+    "init",
+    "uv",
+    "-y",
+    "--nogit",
+    "--no-venv"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\n✅ direnv: .envrc allowed\n\n✅ Project 'work' initialized at <SANDBOX> (mise + uv)\n   Python: 3.12\n   Environment: skipped\n\nNext steps:\n  cd <SANDBOX>\n  mise run test\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "scripts",
+    "src",
+    "tests"
+  ],
+  "files": {
+    ".env.example": {
+      "mode": "0644",
+      "sha256": "886f5feba5fdb75dec999fe9cf7481c9d0c97425b38db584ceb814a276dcfa8d"
+    },
+    ".gitignore": {
+      "mode": "0644",
+      "sha256": "5c78ce4f404a7f3beea46d21fc255aff724b23cb10681a7ebfb06212e3786480"
+    },
+    ".python-version": {
+      "mode": "0644",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    "README.md": {
+      "mode": "0644",
+      "sha256": "b18c7c6c2b55ad48bf7e739aa8c81785cb144a2799fbce801d77860988ed591c"
+    },
+    "mise.toml": {
+      "mode": "0644",
+      "sha256": "21baec1155d4de7c2346b5bd69da6ad4642f5ab91a3452b37cadb74f97fbf3fe"
+    },
+    "pyproject.toml": {
+      "mode": "0644",
+      "sha256": "613cd71f2b0099f93d8b0263a5635fbceeecc3eea6a23d83501d86754a431abd"
+    },
+    "scripts/hello": {
+      "mode": "0755",
+      "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "src/__init__.py": {
+      "mode": "0644",
+      "sha256": "7bfe1c2b5459b226386651fe6cf4c242325709e563aa73b523d6e94e9a606b30"
+    },
+    "src/main.py": {
+      "mode": "0644",
+      "sha256": "06de5ae1db323b72949e20a3e1243c9728093de84ca76106c1dfece705719d09"
+    },
+    "tests/test_basic.py": {
+      "mode": "0644",
+      "sha256": "ab4ff2eb2f2a6d9fe97b995dece036e59bd05021f8ce496fe65f9b33d9c29d91"
+    }
+  }
+}

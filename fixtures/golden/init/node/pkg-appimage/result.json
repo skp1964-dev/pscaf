@@ -1,0 +1,79 @@
+{
+  "id": "init/node/pkg-appimage",
+  "argv": [
+    "init",
+    "node",
+    "demo",
+    "--pkg",
+    "appimage",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (npm)...\n✅ direnv: .envrc allowed\n\n✅ Project 'demo' initialized at <SANDBOX>/demo (mise + node (JavaScript))\n   Node: 22\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/demo\n  mise run test\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "npm install",
+    "direnv allow"
+  ],
+  "dirs": [
+    "demo",
+    "demo/packaging",
+    "demo/packaging/appimage",
+    "demo/scripts",
+    "demo/src",
+    "demo/tests"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "b2f8677e6dfd173647f088cbba13b89a74992a86b047978c2f32b5efbc6e0613"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "501655353ec0b4f180af536cb146847fcbe8aba24ef6c1d8d67f4782df0a6b37"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "2635509f47b6df6ac5b1e1b642c0853c9f287b865c5f99cdc6fffb8955c88168"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "0b836ec2486428977e5f730133b33cec0424b3d91807c3d02d1a5cbc7f05ea8e"
+    },
+    "demo/package.json": {
+      "mode": "0644",
+      "sha256": "6a11f08fe66560f1168be513134b2ede8de0be3dbd66b77ab54a6b8031359673"
+    },
+    "demo/packaging/appimage/AppRun": {
+      "mode": "0755",
+      "sha256": "90aacca870401a88e9b7e256d46d0a0553eddd95fb8963cae43f56dc2b7a6604"
+    },
+    "demo/packaging/appimage/app": {
+      "mode": "0755",
+      "sha256": "01741664d85d2b87a2ac7c79824b44b3d572aaf9e3f7ff3abfd156f3355cf4c1"
+    },
+    "demo/packaging/appimage/build.sh": {
+      "mode": "0755",
+      "sha256": "e09d501f495ee46a874ef49b5a066a6be05776b8115f034d60ea7a2b5eec053e"
+    },
+    "demo/packaging/appimage/demo.desktop": {
+      "mode": "0644",
+      "sha256": "600387f741ecd5d082cc511c7c0e499c90d8f3b993a189a48fe780ae7b36cb59"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "demo/src/index.js": {
+      "mode": "0644",
+      "sha256": "b4197d5a8bb1ae2dc54ad11bd92689e6ce68ffc53bcb66bc8f85818fd8ca1dc1"
+    },
+    "demo/tests/test_basic.js": {
+      "mode": "0644",
+      "sha256": "1ecd7350c9cf17ba3830f351646886d758181d19d4c02ef4941baf8a2873efef"
+    }
+  }
+}

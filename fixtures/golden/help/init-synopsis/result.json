@@ -1,0 +1,12 @@
+{
+  "id": "help/init-synopsis",
+  "argv": [
+    "init"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf init - create a project from a stack\n\nusage:\n  pscaf init <stack> [<name>] [options]\n\nstacks:\n  c          mise + c (CMake/CTest/CPack)\n  cargo      mise + cargo (basic Rust project)\n  cpp        mise + cpp (CMake/CTest/CPack)\n  go         mise + go (Go modules)\n  linux-driver-c mise + linux-driver-c (out-of-tree kernel module, C)\n  linux-driver-rust mise + linux-driver-rust (out-of-tree kernel module, Rust)\n  node       mise + node (JavaScript)\n  node-ts    mise + node (TypeScript)\n  pixi       mise + pixi (conda-forge packages, ML stacks)\n  python-c-ext mise + python-c-ext (CMake Python C extension)\n  react      mise + react (Vite + React + TypeScript)\n  react-native mise + react-native (CLI by default, Expo via --expo)\n  rust-ffi   mise + rust-ffi (Rust cdylib + C header)\n  uv         mise + uv (PyPI packages, standard Python)\n\nWarning: init in the current directory may overwrite files and\nstage existing changes. Use a new directory or inspect files first;\nuse --nogit to skip staging.\n\nRun 'pscaf init -h' for full help or 'pscaf init <stack> -h' for a stack.\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [],
+  "files": {}
+}

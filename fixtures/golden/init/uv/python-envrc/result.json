@@ -1,0 +1,74 @@
+{
+  "id": "init/uv/python-envrc",
+  "argv": [
+    "init",
+    "uv",
+    "app",
+    "-p",
+    "3.11",
+    "--envrc",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (uv)...\n✅ direnv: .envrc allowed\n\n✅ Project 'app' initialized at <SANDBOX>/app (mise + uv)\n   Python: 3.11\n   Environment: created\n\nNext steps:\n  cd <SANDBOX>/app\n  mise run test\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "uv sync",
+    "direnv allow"
+  ],
+  "dirs": [
+    "app",
+    "app/scripts",
+    "app/src",
+    "app/tests"
+  ],
+  "files": {
+    "app/.env.example": {
+      "mode": "0644",
+      "sha256": "3658031eb52c00941e0340af94d3d4640099614c9b9d2de4c16fa6ee9e51af70"
+    },
+    "app/.envrc": {
+      "mode": "0644",
+      "sha256": "9b74f26e74c40b15e7ac4ea9fa0f4c683b6599e856d810365596f65f16ee8204"
+    },
+    "app/.gitignore": {
+      "mode": "0644",
+      "sha256": "5c78ce4f404a7f3beea46d21fc255aff724b23cb10681a7ebfb06212e3786480"
+    },
+    "app/.python-version": {
+      "mode": "0644",
+      "sha256": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93"
+    },
+    "app/README.md": {
+      "mode": "0644",
+      "sha256": "9bee3fa601876470493832ecce8271ce771156e8dfae5d41771091f45a5a0482"
+    },
+    "app/mise.toml": {
+      "mode": "0644",
+      "sha256": "2041d32e83ce6d6899b6565c1b66b4d7a84fb3260332a60e51618a84c47d6111"
+    },
+    "app/pyproject.toml": {
+      "mode": "0644",
+      "sha256": "750352c2f0db9c51f31e2f050a1a56ee36449c6768557ae47c2f3467b735782f"
+    },
+    "app/scripts/hello": {
+      "mode": "0755",
+      "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "app/src/__init__.py": {
+      "mode": "0644",
+      "sha256": "e777774e760b72ea7da33238883e262760cf68058ae2eabef170ef830938be42"
+    },
+    "app/src/main.py": {
+      "mode": "0644",
+      "sha256": "32670d4f5b7f625e13781f376bf02ec932a38c6821c16750465ff9e804d8b2f8"
+    },
+    "app/tests/test_basic.py": {
+      "mode": "0644",
+      "sha256": "ab4ff2eb2f2a6d9fe97b995dece036e59bd05021f8ce496fe65f9b33d9c29d91"
+    }
+  }
+}

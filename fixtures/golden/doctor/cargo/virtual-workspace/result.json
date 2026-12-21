@@ -1,0 +1,38 @@
+{
+  "id": "doctor/cargo/virtual-workspace",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 0,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: cargo, from [_.pscaf] metadata)\n✅ No issues found\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "6477626cfbabedc0372bf37ff29cc0cb4617b61912a16a6d874e60cfb474e0c2"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "393a03b5c41d1dd84459ed0b514757f622cebf1e03302e3d5567c4da3c00d5d8"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "01682718dc81bf6ca83b17e5a4b7fd755dc44c08357e0c817c20d66e5f474a78"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "9078cab35d813e17efc90673eab4b3b1d0549f98bfdbe3657ddbf9f83923ad6c"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "d7c3afe2e991bba77efef010135f0205beea883450fae79071066527231994ac"
+    }
+  }
+}

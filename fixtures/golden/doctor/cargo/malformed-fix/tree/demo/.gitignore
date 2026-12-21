@@ -1,0 +1,12 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Environment
+.env
+.direnv/
+
+# IDE
+.vscode/
+.idea/

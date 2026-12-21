@@ -1,0 +1,24 @@
+{
+  "id": "doctor/errors/ambiguous",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "pscaf doctor: ambiguous stack in <SANDBOX>/demo: cargo, go (use --stack <name>)\n",
+  "commands": [],
+  "dirs": [
+    "demo"
+  ],
+  "files": {
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "af5af2494a8613d5852d7904a0b435908d81420ef5decdff3b914874ec1f7271"
+    },
+    "demo/go.mod": {
+      "mode": "0644",
+      "sha256": "66ed8cf24633c9d73655fc94475c6d536bd86d09ce4d304a04cc4fd66d188baa"
+    }
+  }
+}

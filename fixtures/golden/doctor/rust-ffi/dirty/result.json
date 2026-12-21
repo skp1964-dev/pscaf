@@ -1,0 +1,52 @@
+{
+  "id": "doctor/rust-ffi/dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: rust-ffi, from [_.pscaf] metadata)\n  ERROR [ffi-crate-type] Cargo.toml [lib] is missing cdylib crate-type (Cargo.toml)\n  ERROR [content-missing] include/demo.h: missing 'demo_add' (include/demo.h)\n  ERROR [content-missing] src/lib.rs: missing '#[no_mangle]' (src/lib.rs)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/examples",
+    "demo/include",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "72dea133fd9cdb28f3dacb155c444aacd54aa50e3849eda10a1bb27f6be045c9"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "db0509be82307e4724d889bde33f0cf77b0a158cdd30c11eed74ad91330f2e27"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "7b2e371ee3b042dabf68712fdc4e4b9decd7982d4909aea56148ab66630a5d33"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "56c693eec16662a1bd435eb20e715a1b2e68b1d3f187206f2a67fd7de50ded31"
+    },
+    "demo/examples/demo.rs": {
+      "mode": "0644",
+      "sha256": "185298e83ed8f5c73f189558967c3ba9dab3692e8e4658ec2fe225a4b17eec51"
+    },
+    "demo/include/demo.h": {
+      "mode": "0644",
+      "sha256": "55b6c601e61f3695723e6de5a43113f27f269c2f75512640542f2a9a9846ac8e"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "demo/src/lib.rs": {
+      "mode": "0644",
+      "sha256": "b24cfbe4c78dd16e885faf5d85441741ba43f13c6b27ebb98badb15ae58a8561"
+    }
+  }
+}

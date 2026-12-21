@@ -1,0 +1,60 @@
+{
+  "id": "init/rust-ffi/default",
+  "argv": [
+    "init",
+    "rust-ffi",
+    "demo",
+    "-y",
+    "--nogit"
+  ],
+  "exit_code": 0,
+  "stdout": "Installing tools...\nCreating environment (cargo)...\n✅ direnv: .envrc allowed\n\n✅ Project 'demo' initialized at <SANDBOX>/demo (Rust FFI)\n\n",
+  "stderr": "",
+  "commands": [
+    "mise trust",
+    "mise install",
+    "cargo build",
+    "direnv allow"
+  ],
+  "dirs": [
+    "demo",
+    "demo/examples",
+    "demo/include",
+    "demo/scripts",
+    "demo/src"
+  ],
+  "files": {
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "72dea133fd9cdb28f3dacb155c444aacd54aa50e3849eda10a1bb27f6be045c9"
+    },
+    "demo/Cargo.toml": {
+      "mode": "0644",
+      "sha256": "821bb227c7635eaf077ba48ef607f8914347789ceeaa9fe2f38daf6982237b37"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "7b2e371ee3b042dabf68712fdc4e4b9decd7982d4909aea56148ab66630a5d33"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "56c693eec16662a1bd435eb20e715a1b2e68b1d3f187206f2a67fd7de50ded31"
+    },
+    "demo/examples/demo.rs": {
+      "mode": "0644",
+      "sha256": "185298e83ed8f5c73f189558967c3ba9dab3692e8e4658ec2fe225a4b17eec51"
+    },
+    "demo/include/demo.h": {
+      "mode": "0644",
+      "sha256": "4ea26eae58c7aa5b6f24c71c1103af83e5850c0f36ced6e4d1aaf1436276e2ea"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "demo/src/lib.rs": {
+      "mode": "0644",
+      "sha256": "fa32d213343327c19ad1983882c50d9e0e11c33d1a62369841bfe763c715221c"
+    }
+  }
+}

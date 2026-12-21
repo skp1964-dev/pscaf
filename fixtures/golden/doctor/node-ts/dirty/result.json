@@ -1,0 +1,59 @@
+{
+  "id": "doctor/node-ts/dirty",
+  "argv": [
+    "doctor",
+    "demo"
+  ],
+  "exit_code": 1,
+  "stdout": "pscaf doctor: <SANDBOX>/demo (stack: node-ts, from [_.pscaf] metadata)\n  ERROR [missing-key] tsconfig.json is missing \"compilerOptions\" (tsconfig.json)\n  ERROR [file-empty] src/index.ts is empty (src/index.ts)\n",
+  "stderr": "",
+  "commands": [],
+  "dirs": [
+    "demo",
+    "demo/scripts",
+    "demo/src",
+    "demo/tests"
+  ],
+  "files": {
+    "demo/.env.example": {
+      "mode": "0644",
+      "sha256": "b2f8677e6dfd173647f088cbba13b89a74992a86b047978c2f32b5efbc6e0613"
+    },
+    "demo/.gitignore": {
+      "mode": "0644",
+      "sha256": "501655353ec0b4f180af536cb146847fcbe8aba24ef6c1d8d67f4782df0a6b37"
+    },
+    "demo/README.md": {
+      "mode": "0644",
+      "sha256": "ab833e560d87fc0d1a5c4b8a4521dd7885ce2e8fe1113ec1808b4bb5b27ea836"
+    },
+    "demo/mise.toml": {
+      "mode": "0644",
+      "sha256": "83c318b7c9cd9fe7dc87bad28ff325fc09fd9f3758eee809e18bea721b46209e"
+    },
+    "demo/package.json": {
+      "mode": "0644",
+      "sha256": "b1cb7115d83a44483c27bb8d47a24ce9cfa21a516cff16c84436439b1ea7efec"
+    },
+    "demo/tsconfig.json": {
+      "mode": "0644",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "demo/scripts/hello": {
+      "mode": "0755",
+      "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "demo/src/index.ts": {
+      "mode": "0644",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "demo/tests/test_basic.js": {
+      "mode": "0644",
+      "sha256": "1ecd7350c9cf17ba3830f351646886d758181d19d4c02ef4941baf8a2873efef"
+    },
+    "demo/tests/test_basic.ts": {
+      "mode": "0644",
+      "sha256": "1ecd7350c9cf17ba3830f351646886d758181d19d4c02ef4941baf8a2873efef"
+    }
+  }
+}
