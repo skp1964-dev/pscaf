@@ -1,0 +1,2 @@
+# No lintian overrides are currently required. Static Rust dependencies that
+# trigger embedded-library tags are documented here when added.

@@ -1,0 +1,28 @@
+Source: pscaf
+Section: devel
+Priority: optional
+Maintainer: skp1964-dev <294555602+skp1964-dev@users.noreply.github.com>
+Build-Depends:
+ cargo,
+ rustc,
+ debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/skp1964-dev/pscaf
+Vcs-Git: https://github.com/skp1964-dev/pscaf.git
+Vcs-Browser: https://github.com/skp1964-dev/pscaf
+
+Package: pscaf
+Architecture: any
+Recommends: bash-completion
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: project-lifecycle toolkit with a typed stack-plugin ecosystem
+ pscaf scaffolds mise-based projects from a stack catalog, diagnoses and
+ repairs project metadata, and drives deterministic lifecycle tasks. This
+ Rust 2.0 implementation keeps an explicit two-way host/plugin contract.
+ .
+ The development executable is named pscafng so it cannot collide with
+ the operational Python pscaf 0.1.0; the Phase 6 cutover renames it back
+ to pscaf.

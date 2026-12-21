@@ -1,0 +1,72 @@
+.TH PSCAFNG 1 "2026-12-21" "pscaf 2.0.0" "User Commands"
+.SH NAME
+pscafng \- scaffold mise-based projects for many languages
+.SH SYNOPSIS
+.B pscafng
+.RB [ \-h | \-\-help ]
+.RB [ \-\-version ]
+.I command
+.RI [ args ...]
+.SH DESCRIPTION
+.B pscafng
+creates ready-to-use projects from a catalog of stacks. A stack is a
+versioned plugin that contributes templates, tasks, metadata, detection rules
+and diagnostics for one language or framework. This is the Rust 2.0 binary;
+during development it is named
+.B pscafng
+so it cannot collide with the operational Python
+.B pscaf
+0.1.0. The Phase 6 cutover renames it back to
+.BR pscaf .
+.PP
+Generated projects record their stack and options in
+.I mise.toml
+under
+.B [_.pscaf]
+and
+.B [_.pscaf.options]
+(legacy
+.B [_.prj]
+tables are read and migrated by
+.BR "pscafng doctor \-\-fix" ).
+.SH COMMANDS
+.TP
+.BR init " <stack> [<name>]"
+Create a project from a stack in the current directory or a new
+.I name
+directory. See
+.BR "pscafng init \-\-help"
+and
+.BR "pscafng help <stack>"
+for stack options.
+.TP
+.BR doctor " [<path>] [\-\-stack <name>] [\-\-fix]"
+Diagnose project metadata, managed files, tasks and stack invariants;
+.B \-\-fix
+applies safe repairs and migrates legacy metadata.
+.TP
+.B stacks
+List the available stacks with one-line summaries.
+.TP
+.BR help " [<topic>]"
+Show the embedded manual for a topic (same text as
+.BR \-h ).
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show the manual for the command and exit.
+.TP
+.B \-\-version
+Show the version and exit.
+.SH FILES
+.TP
+.I mise.toml
+Project tool pin, lifecycle tasks and
+.B [_.pscaf]
+metadata.
+.TP
+.I .pscaf/manifest.jsonc
+Ownership manifest for managed generated files.
+.SH SEE ALSO
+.BR mise (1),
+.I https://github.com/skp1964-dev/pscaf

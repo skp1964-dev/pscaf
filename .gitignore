@@ -7,6 +7,10 @@ target/
 .env
 .direnv/
 
+# Python bytecode (parity harness)
+__pycache__/
+*.pyc
+
 # IDE
 .vscode/
 .idea/
@@ -14,4 +18,23 @@ target/
 # Local code-intelligence indexes (never commit)
 .codegraph/
 graphify-out/
+
+# Debian build products (never commit)
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/pscaf/
+debian/tmp/
 .gitnexus/
+
+# Debian build products
+/debian/pscaf/
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+/debian/*.debhelper
+/debian/tmp/
+
+# Release staging
+/dist/

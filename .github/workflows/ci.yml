@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: fmt / clippy / test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --locked
+
+      - name: Build (release)
+        run: cargo build --release --locked
+
+      - name: Smoke test
+        run: |
+          ./target/release/pscafng --help > /dev/null
+          ./target/release/pscafng --version > /dev/null
+
+  deb:
+    name: Debian package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential dpkg-dev debhelper devscripts
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      # -d: the Rust toolchain comes from rustup, not the distribution packages,
+      # so the Build-Depends check would reject the apt rustc/cargo versions.
+      - name: Build .deb
+        run: dpkg-buildpackage -us -uc -b -d
+
+      - name: Verify package contents
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/deb"
+          dpkg-deb -x ../pscaf_*_amd64.deb "$RUNNER_TEMP/deb"
+          test -x "$RUNNER_TEMP/deb/usr/bin/pscafng"
+          test ! -e "$RUNNER_TEMP/deb/usr/bin/pscaf"
+          test -f "$RUNNER_TEMP/deb/usr/share/man/man1/pscafng.1.gz"
+          completion="$RUNNER_TEMP/deb/usr/share/bash-completion/completions/pscafng"
+          test -f "$completion"
+          bash -n "$completion"
+          "$RUNNER_TEMP/deb/usr/bin/pscafng" --help > /dev/null
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          mv ../pscaf_*_amd64.deb \
+             ../pscaf_*_amd64.buildinfo \
+             ../pscaf_*_amd64.changes dist/
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: debian-package
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14

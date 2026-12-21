@@ -12,61 +12,263 @@ _.file = ".env"
 _.path = ["scripts", "bin"]
 
 [tasks.install]
-run = "cargo fetch"
-description = "Fetch Cargo dependencies"
+run = "cargo fetch --locked"
+description = "Fetch locked Cargo dependencies"
 
 [tasks.build]
-run = "cargo build"
-description = "Build the crate"
+run = "cargo build --locked"
+description = "Build the package"
 depends = ["install"]
 
 [tasks.build-debug]
-run = "cargo build"
-description = "Build a debug build of the crate"
+run = "cargo build --locked"
+description = "Build a debug build of the package"
 depends = ["install"]
 
 [tasks.build-release]
-run = "cargo build --release"
-description = "Build a release build of the crate"
+run = "cargo build --release --locked"
+description = "Build a release build of the package"
 depends = ["install"]
 
 [tasks.run]
-run = "cargo run"
-description = "Build and run the binary"
+run = "cargo run --locked --bin pscafng --"
+description = "Run the pscafng CLI"
+raw_args = true
 depends = ["build"]
 
 [tasks.test]
-run = "cargo test"
+run = "cargo test --locked"
 description = "Run the Cargo test suite"
 depends = ["build"]
 
 [tasks.lint]
-run = "cargo clippy --all-targets"
-description = "Lint the crate with Clippy"
+run = "cargo clippy --all-targets --locked -- -D warnings"
+description = "Lint the package with Clippy"
 depends = ["build"]
 
 [tasks.fmt]
-run = "cargo fmt"
+run = "cargo fmt --all"
 description = "Format Rust sources with rustfmt"
 depends = ["install"]
 
 [tasks.check]
-run = "cargo check"
-description = "Type-check the crate without building binaries"
+run = "cargo check --locked"
+description = "Type-check the package without building binaries"
 depends = ["install"]
 
+[tasks.diagrams-check]
+run = "./scripts/check-diagrams"
+description = "Validate the embedded PlantUML diagrams in docs/DESIGN.md"
+
 [tasks.package]
-run = "cargo package --allow-dirty"
-description = "Create a Cargo package"
-depends = ["build"]
+run = "dpkg-buildpackage -us -uc -b -d"
+description = "Build the Debian binary package (dpkg-buildpackage builds release itself)"
+depends = ["install"]
+
+[tasks.rebuild-deb]
+run = [{ task = "clean-deb" }, { task = "package" }]
+description = "Clean Debian build products, then build the package from scratch"
+
+[tasks.reinstall-deb]
+run = [{ task = "verify-deb" }, "make deb-apt-install REINSTALL=1"]
+description = "Clean rebuild, verify, then reinstall the Debian package (needs sudo)"
+depends = ["rebuild-deb"]
+
+[tasks.install-local]
+run = "make install"
+description = "Build release, then install the pscafng binary and completion into ~/.local (override PREFIX/BASH_COMPLETION_DIR)"
+depends = ["build-release"]
+
+[tasks.uninstall-local]
+run = "make uninstall"
+description = "Remove the files install-local put down"
+
+[tasks.install-deb]
+run = [{ task = "verify-deb" }, "make deb-apt-install"]
+description = "Build, verify, then install the Debian package (needs sudo)"
+depends = ["package"]
+
+[tasks.uninstall-deb]
+run = "make deb-uninstall"
+description = "Remove the installed Debian package"
+
+[tasks.verify-deb]
+run = """
+set -euo pipefail
+version="$(dpkg-parsechangelog -S Version)"
+architecture="$(dpkg --print-architecture)"
+package="$PWD/../pscaf_${version}_${architecture}.deb"
+[ -f "$package" ] || { printf 'Debian package not found: %s (run: mise run package)\n' "$package" >&2; exit 1; }
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+dpkg-deb -x "$package" "$work/root"
+dpkg-deb -I "$package" | sed -n '1,12p'
+dpkg-deb -c "$package" | awk '{print $6}'
+if command -v lintian >/dev/null; then lintian "$package"; fi
+
+# Isolated smoke test: never touches the operational ~/.local/bin/pscaf.
+mkdir -p "$work/home" "$work/config"
+export PSCAF_HOME="$work/home" XDG_CONFIG_HOME="$work/config"
+binary="$work/root/usr/bin/pscafng"
+"$binary" --help >/dev/null
+test -f "$work/root/usr/share/man/man1/pscafng.1.gz"
+completion="$work/root/usr/share/bash-completion/completions/pscafng"
+test -f "$completion"
+bash -n "$completion"
+printf 'verify-deb: OK (%s)\n' "$package"
+"""
+description = "Inspect and smoke-test the built .deb in a temp dir (no install, no sudo)"
+
+[tasks.clean-deb]
+run = "make deb-clean"
+description = "Remove Debian build products for the current version (also cargo clean)"
+
+# --- Version / tag / release lifecycle (scripts/release.sh) ------------------
+# Pass options after `--`, e.g. mise run bump-patch -- -m "Fix X" --dry-run
+
+[tasks.fmt-check]
+run = "cargo fmt --all -- --check"
+description = "Check Rust formatting without changing files"
+depends = ["install"]
+
+[tasks.version]
+run = "scripts/release.sh show"
+description = "Show the version in every file, the latest tag and remote tag state"
+
+[tasks.version-check]
+run = "scripts/release.sh check"
+description = "Verify Cargo.toml, Cargo.lock and debian/changelog agree"
+raw_args = true
+
+[tasks.bump]
+run = "scripts/release.sh bump"
+description = "Bump all version files + changelog: mise run bump -- <major|minor|patch|revision|X.Y.Z> -m MSG [--dry-run]"
+raw_args = true
+
+[tasks.bump-major]
+run = "scripts/release.sh bump major"
+description = "Bump the major version (-m MSG for the changelog, --dry-run to preview)"
+raw_args = true
+
+[tasks.bump-minor]
+run = "scripts/release.sh bump minor"
+description = "Bump the minor version (-m MSG for the changelog, --dry-run to preview)"
+raw_args = true
+
+[tasks.bump-patch]
+run = "scripts/release.sh bump patch"
+description = "Bump the patch version (-m MSG for the changelog, --dry-run to preview)"
+raw_args = true
+
+[tasks.bump-revision]
+run = "scripts/release.sh bump revision"
+description = "Alias of bump-patch (the native Debian package carries no -N revision)"
+raw_args = true
+
+[tasks.tag]
+run = "scripts/release.sh tag"
+description = "Create the annotated vX.Y.Z tag for the current version (clean tree, versions must agree)"
+raw_args = true
+depends = ["version-check"]
+
+[tasks.tags]
+run = "scripts/release.sh tags"
+description = "List tags with local/pushed state"
+
+[tasks.tag-name]
+run = "scripts/release.sh tag-name"
+description = "Create an arbitrary annotated tag: mise run tag-name -- NAME [REF] -m MSG (not v*)"
+raw_args = true
+
+[tasks.untag]
+run = "scripts/release.sh untag"
+description = "Delete a tag: mise run untag -- NAME [--remote] [--yes]"
+raw_args = true
+
+[tasks.retag]
+run = "scripts/release.sh retag --force"
+description = "Move the current version tag to HEAD locally (see docs/PACKAGING.md before re-pushing)"
+raw_args = true
+
+[tasks.release-check]
+run = "make release-check"
+description = "Local CI gate: fmt, clippy -D warnings, tests and version consistency"
+depends = ["fmt-check", "version-check", "lint", "test"]
+
+[tasks.release-prepare]
+run = [{ task = "package" }, { task = "verify-deb" }]
+description = "Gate, then build and verify the .deb for the current version"
+depends = ["release-check"]
+
+[tasks.release]
+run = "scripts/release.sh release"
+description = "Gate, bump, commit, tag and push: mise run release -- <kind|X.Y.Z> -m MSG [--no-push] [--dry-run] [--yes]"
+raw_args = true
+depends = ["release-check"]
+
+[tasks.release-push]
+run = "scripts/release.sh push"
+description = "Push the branch and the current vX.Y.Z tag (triggers the Release workflow)"
+raw_args = true
+
+[tasks.release-dispatch]
+run = "scripts/release.sh dispatch"
+description = "Run the Release workflow for an existing pushed tag (default: current version)"
+raw_args = true
+
+[tasks.release-watch]
+run = "scripts/release.sh watch"
+description = "Follow the latest Release workflow run"
+
+[tasks.release-status]
+run = "scripts/release.sh status"
+description = "Recent CI and Release runs plus the GitHub release for the current version"
+
+[tasks.release-verify]
+run = "scripts/release.sh verify"
+description = "Post-release check: tag pushed and GitHub release assets present (latest tag)"
+raw_args = true
+
+[tasks.ci-run]
+run = "scripts/release.sh ci"
+description = "Dispatch the CI workflow on the current branch"
+raw_args = true
+
+[tasks.ci-watch]
+run = "scripts/release.sh watch ci.yml"
+description = "Follow the latest CI run"
 
 [tasks.add]
 run = "cargo add"
 description = "Add a dependency to Cargo.toml"
+raw_args = true
 
 [tasks.clean]
-run = "cargo clean && rm -rf build build-dir .flatpak-builder install dist ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
-description = "Remove Cargo build and packaging artifacts"
+run = "cargo clean"
+description = "Remove Cargo build artifacts"
+
+# --- Phase 0 golden fixtures and parity harness -----------------------------
+
+[tasks.parity]
+run = "./scripts/parity --reference-only"
+description = "Verify golden fixtures against the Python reference CLI"
+raw_args = true
+
+[tasks.parity-rust]
+run = "./scripts/parity"
+description = "Compare Rust pscafng with golden fixtures (reference + Rust)"
+raw_args = true
+depends = ["build"]
+
+[tasks.parity-update]
+run = "./scripts/parity --update-golden"
+description = "Re-capture golden fixtures from the Python reference"
+raw_args = true
+
+[tasks.fixtures-seeds]
+run = "./scripts/parity --generate-seeds"
+description = "Regenerate fixture seed projects from the Python reference"
 
 [_.pscaf]
 stack = "cargo"

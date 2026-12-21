@@ -1,0 +1,37 @@
+#!/usr/bin/make -f
+#
+# Native Debian package for pscaf.
+# Requires a Rust toolchain in PATH. If cargo/rustc come from rustup or mise
+# rather than the distribution packages, build with:
+#   dpkg-buildpackage -us -uc -b -d
+#
+# D-17: during development the Cargo binary is `pscafng`. The Phase 6 cutover
+# renames the installed binary, man page and completion to `pscaf`.
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_TERM_COLOR = always
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# Cargo reads Cargo.toml; nothing to configure.
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_test:
+	cargo test --locked
+
+override_dh_auto_install:
+	install -Dm755 target/release/pscafng debian/pscaf/usr/bin/pscafng
+	install -d debian/pscaf/usr/share/bash-completion/completions
+	printf '%s\n' 'source <(COMPLETE=bash /usr/bin/pscafng)' \
+	    > debian/pscaf/usr/share/bash-completion/completions/pscafng
+
+override_dh_auto_clean:
+	rm -rf debian/pscaf
+	cargo clean || true
+
+override_dh_dwz:
+	# Rust binaries have no DWARF that benefits from dwz; skip the slow pass.
