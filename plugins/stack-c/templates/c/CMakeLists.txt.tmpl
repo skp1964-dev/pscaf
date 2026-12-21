@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project({{ name }} C)
+
+add_executable({{ name }} src/main.c)
+
+enable_testing()
+add_test(NAME basic COMMAND {{ name }})
+
+install(TARGETS {{ name }} RUNTIME DESTINATION bin)
+
+set(CPACK_PACKAGE_NAME "{{ name }}")
+set(CPACK_PACKAGE_VERSION "0.1.0")
+include(CPack)

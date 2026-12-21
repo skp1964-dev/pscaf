@@ -1,0 +1,38 @@
+// Bundled first-party stack plugin: mise + python-c-ext CMake stack.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.python-c-ext",
+  "name": "Python C extension",
+  "version": "2.0.0",
+  "description": "mise + python-c-ext CMake stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "cmake", "version": ">=3.16", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "python-c-ext",
+      "summary": "mise + python-c-ext (CMake Python C extension)",
+      "marker": "CMakeLists.txt",
+      "detect": [
+        { "file": "CMakeLists.txt", "priority": 100 }
+      ],
+      "templates": "templates/python-c-ext"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

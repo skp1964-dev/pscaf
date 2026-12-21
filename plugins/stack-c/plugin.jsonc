@@ -1,0 +1,38 @@
+// Bundled first-party stack plugin: mise + c CMake project stack.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.c",
+  "name": "C",
+  "version": "2.0.0",
+  "description": "mise + c CMake project stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "cmake", "version": ">=3.16", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "c",
+      "summary": "mise + c (CMake/CTest/CPack)",
+      "marker": "CMakeLists.txt",
+      "detect": [
+        { "file": "CMakeLists.txt", "priority": 100 }
+      ],
+      "templates": "templates/c"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

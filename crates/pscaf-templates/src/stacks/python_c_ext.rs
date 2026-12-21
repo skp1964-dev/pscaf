@@ -6,6 +6,7 @@ use pscaf_core::{
 };
 
 use crate::manuals::PYTHON_C_EXT_MANUAL;
+use crate::render::{render, Context, RenderError};
 
 fn ext_tasks(name: &str) -> String {
     let run = format!(
@@ -84,106 +85,52 @@ fn summary_project(project: &Project) {
     println!();
 }
 
+const EXT_CMAKE: &str = include_str!(
+    "../../../../plugins/stack-python-c-ext/templates/python-c-ext/CMakeLists.txt.tmpl"
+);
+const EXT_SOURCE: &str =
+    include_str!("../../../../plugins/stack-python-c-ext/templates/python-c-ext/src/ext.c.tmpl");
+const EXT_MISE: &str =
+    include_str!("../../../../plugins/stack-python-c-ext/templates/python-c-ext/mise.toml.tmpl");
+const EXT_GITIGNORE: &str =
+    include_str!("../../../../plugins/stack-python-c-ext/templates/python-c-ext/.gitignore.tmpl");
+const EXT_README: &str =
+    include_str!("../../../../plugins/stack-python-c-ext/templates/python-c-ext/README.md.tmpl");
+const EXT_HELLO: &str = include_str!(
+    "../../../../plugins/stack-python-c-ext/templates/python-c-ext/scripts/hello.tmpl"
+);
+
+fn ext_context(p: &Project, cmake: &str) -> Context {
+    Context::new()
+        .with("name", p.name.clone())
+        .with("cmake", cmake.to_string())
+        .with("tasks", ext_tasks(&p.name))
+}
+
+fn ext_render_error(error: RenderError) -> pscaf_core::Error {
+    pscaf_core::Error::new(format!("python-c-ext template: {error}"))
+}
+
 fn write_project(p: &Project, cmake: &str) -> Result<()> {
-    let name = p.name.clone();
-    let block = ext_tasks(&name);
-
-    write(
-        p.dir.as_path(),
-        "CMakeLists.txt",
-        &format!(
-            r##"cmake_minimum_required(VERSION 3.16)
-project({name} C)
-
-find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
-
-execute_process(
-    COMMAND "${{Python3_EXECUTABLE}}" -c "import sysconfig; print(sysconfig.get_config_var('EXT_SUFFIX'))"
-    OUTPUT_VARIABLE PY_EXT_SUFFIX
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-)
-
-add_library({name} MODULE src/{name}.c)
-target_include_directories({name} PRIVATE ${{Python3_INCLUDE_DIRS}})
-set_target_properties({name} PROPERTIES PREFIX "" SUFFIX "${{PY_EXT_SUFFIX}}")
-
-enable_testing()
-add_test(NAME import COMMAND ${{Python3_EXECUTABLE}} -c "import sys; sys.path.insert(0, 'build'); import {name}; assert {name}.hello() == 42")
-
-install(TARGETS {name} LIBRARY DESTINATION .)
-
-set(CPACK_PACKAGE_NAME "{name}")
-set(CPACK_PACKAGE_VERSION "0.1.0")
-include(CPack)
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        &format!("src/{name}.c"),
-        &format!(
-            r##"#include <Python.h>
-
-static PyObject *py_hello(PyObject *self, PyObject *args) {{
-    return PyLong_FromLong(42);
-}}
-
-static PyMethodDef methods[] = {{
-    {{"hello", py_hello, METH_NOARGS, "Return 42"}},
-    {{NULL, NULL, 0, NULL}}
-}};
-
-static struct PyModuleDef module = {{
-    PyModuleDef_HEAD_INIT,
-    "{name}",
-    NULL,
-    -1,
-    methods
-}};
-
-PyMODINIT_FUNC PyInit_{name}(void) {{
-    return PyModule_Create(&module);
-}}
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        "mise.toml",
-        &format!(
-            r##"# mise configuration for {name}
-[tools]
-cmake = "{cmake}"
-python = "3.15"
-
-{block}
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        ".gitignore",
-        "build/\ninstall/\ndist/\n*.so\n",
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "README.md",
-        &format!("# {name}\n\nPython C extension with CMake.\n"),
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "scripts/hello",
-        "#!/usr/bin/env bash\necho hello\n",
-        Some(0o755),
-    )?;
+    let context = ext_context(p, cmake);
+    let name = &p.name;
+    let files: Vec<(String, &str)> = vec![
+        ("CMakeLists.txt".to_string(), EXT_CMAKE),
+        (format!("src/{name}.c"), EXT_SOURCE),
+        ("mise.toml".to_string(), EXT_MISE),
+        (".gitignore".to_string(), EXT_GITIGNORE),
+        ("README.md".to_string(), EXT_README),
+        ("scripts/hello".to_string(), EXT_HELLO),
+    ];
+    for (rel, template) in &files {
+        let content = render(template, &context).map_err(ext_render_error)?;
+        let mode = if rel == "scripts/hello" {
+            Some(0o755)
+        } else {
+            None
+        };
+        write(p.dir.as_path(), rel, &content, mode)?;
+    }
     std::fs::create_dir_all(p.dir.join("src"))?;
     Ok(())
 }

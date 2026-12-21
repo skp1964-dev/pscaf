@@ -6,6 +6,7 @@ use pscaf_core::{
 };
 
 use crate::manuals::C_MANUAL;
+use crate::render::{render, Context, RenderError};
 
 fn c_tasks(name: &str) -> String {
     let run = format!("./build/{name}");
@@ -75,79 +76,43 @@ fn summary_project(project: &Project) {
     println!();
 }
 
+const C_CMAKE: &str = include_str!("../../../../plugins/stack-c/templates/c/CMakeLists.txt.tmpl");
+const C_MAIN: &str = include_str!("../../../../plugins/stack-c/templates/c/src/main.c.tmpl");
+const C_MISE: &str = include_str!("../../../../plugins/stack-c/templates/c/mise.toml.tmpl");
+const C_GITIGNORE: &str = include_str!("../../../../plugins/stack-c/templates/c/.gitignore.tmpl");
+const C_README: &str = include_str!("../../../../plugins/stack-c/templates/c/README.md.tmpl");
+const C_HELLO: &str = include_str!("../../../../plugins/stack-c/templates/c/scripts/hello.tmpl");
+
+fn c_context(p: &Project, cmake: &str) -> Context {
+    Context::new()
+        .with("name", p.name.clone())
+        .with("cmake", cmake.to_string())
+        .with("tasks", c_tasks(&p.name))
+}
+
+fn c_render_error(error: RenderError) -> pscaf_core::Error {
+    pscaf_core::Error::new(format!("c template: {error}"))
+}
+
 fn write_project(p: &Project, cmake: &str) -> Result<()> {
-    let name = p.name.clone();
-    let block = c_tasks(&name);
-
-    write(
-        p.dir.as_path(),
-        "CMakeLists.txt",
-        &format!(
-            r##"cmake_minimum_required(VERSION 3.16)
-project({name} C)
-
-add_executable({name} src/main.c)
-
-enable_testing()
-add_test(NAME basic COMMAND {name})
-
-install(TARGETS {name} RUNTIME DESTINATION bin)
-
-set(CPACK_PACKAGE_NAME "{name}")
-set(CPACK_PACKAGE_VERSION "0.1.0")
-include(CPack)
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        "src/main.c",
-        &format!(
-            r##"#include <stdio.h>
-
-int main(void) {{
-    printf("Hello from {name}\n");
-    return 0;
-}}
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        "mise.toml",
-        &format!(
-            r##"# mise configuration for {name}
-[tools]
-cmake = "{cmake}"
-
-{block}
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        ".gitignore",
-        "build/\ninstall/\ndist/\n*.o\n",
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "README.md",
-        &format!("# {name}\n\nC project with CMake/CTest/CPack.\n"),
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "scripts/hello",
-        "#!/usr/bin/env bash\necho hello\n",
-        Some(0o755),
-    )?;
+    let context = c_context(p, cmake);
+    let files: &[(&str, &str)] = &[
+        ("CMakeLists.txt", C_CMAKE),
+        ("src/main.c", C_MAIN),
+        ("mise.toml", C_MISE),
+        (".gitignore", C_GITIGNORE),
+        ("README.md", C_README),
+        ("scripts/hello", C_HELLO),
+    ];
+    for (rel, template) in files {
+        let content = render(template, &context).map_err(c_render_error)?;
+        let mode = if *rel == "scripts/hello" {
+            Some(0o755)
+        } else {
+            None
+        };
+        write(p.dir.as_path(), rel, &content, mode)?;
+    }
     std::fs::create_dir_all(p.dir.join("src"))?;
     Ok(())
 }

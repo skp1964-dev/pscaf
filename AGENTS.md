@@ -41,8 +41,8 @@ Working rules for contributors and AI agents in this repository
   generated from template files under `plugins/stack-cargo/`, loaded by
   bundled discovery; `node`/`node-ts` followed under
   `plugins/stack-node/` (conditional JS/TS blocks), then `react` and
-  `react-native` (Expo/CLI variants). Migrating the other 9 stacks is
-  next.
+  `react-native` (Expo/CLI variants), then the CMake trio `c`, `cpp`
+  and `python-c-ext`. Migrating the other 6 stacks is next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the
