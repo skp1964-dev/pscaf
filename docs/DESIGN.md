@@ -1,12 +1,24 @@
 # DESIGN — pscaf 2.0 detailed design
 
-**Status:** Phase 0 design baseline (2026-12-21).
+**Status:** Phase 1 implementation in progress (2026-12-21): Rust
+workspace crates exist and pass all 78 Phase 1 parity cases; this design
+document stays the target architecture.
 **Source of requirements:** [PLAN.md](../PLAN.md) (architecture, phases, verification).
-**Decision record:** [docs/DECISIONS.md](DECISIONS.md) — all D-01..D-16 accepted
-as option A on 2026-12-21.
-**Implementation state:** only the generated Rust "hello" scaffold exists
-(`src/main.rs`); every crate, type, sequence and diagram below describes the
-target design unless explicitly marked as current.
+**Decision record:** [docs/DECISIONS.md](DECISIONS.md) — D-01..D-16 accepted as
+option A on 2026-12-21; D-17 (development executable `pscafng`) accepted the
+same day.
+**Implementation state:** the Rust workspace now has `crates/pscaf-core`
+(project model, metadata writer, lifecycle/finish, packaging writers),
+`crates/pscaf-templates` (embedded manuals plus the 14 first-party stack
+generators) and `crates/pscaf-cli` (clap command tree, manuals, exit
+codes), wired through the `pscafng` binary shim in `src/main.rs`
+(package `pscaf` 2.0.0). Stacks are compiled-in [`Stack`] plugins with
+parser-agnostic `ArgSpec` declarations; the manifest/plugin discovery,
+Plan/apply and doctor layers remain design-only until Phases 2–3. The
+repository workflow (Makefile, mise tasks, CI/release workflows, Debian
+packaging, release script) is implemented as described in §9.3. Every crate,
+type, sequence and other diagram below describes the target design unless
+explicitly marked as current.
 
 This document is the detailed UML 2.x view of the design. It refines `PLAN.md`
 without changing its scope or decisions; if the two disagree, fix the document
@@ -1777,7 +1789,9 @@ The agent layer is compiled only with the Cargo feature `agent` and lives in
 `pscaf-agent`. Baseline `init`, `update`, `doctor`, `release` and
 `package` never depend on it; with the feature disabled the binary contains
 no MCP server or HTTP client. MCP tools are thin wrappers over the same
-capability registry and policy layer described in §4.2.
+capability registry and policy layer described in §4.2. The optional
+interactive console (`pscaf agent console`, D-18) reuses the same registry,
+policy gate and connectors.
 
 ### 7.1 Agent components (class diagram)
 
@@ -1987,6 +2001,67 @@ end
 @enduml
 ```
 
+### 7.3 Interactive agentic console (Phase 5, D-18)
+
+The console is an explicit launch path (`pscaf agent console`), never an
+implicit mode. It renders a terminal UI modeled on coding-agent consoles
+(context header, conversation/command transcript, diff previews and an
+input bar) specialized for pscaf. `ConsoleSession` reads a
+`ProjectContext` snapshot (detected stack, metadata, doctor diagnostics,
+pending updates, version state) and routes both slash commands and natural
+language requests through the same `CapabilityRegistry` used by the CLI
+and MCP. Mutating requests produce a typed `Plan` preview requiring host
+approval; the console itself has no filesystem write port. When no
+`AgentConnector` is configured or reachable, it remains a deterministic
+local console offering slash commands and project inspection with one
+warning line.
+
+```plantuml
+@startuml fig25-agent-console
+!theme plain
+skinparam shadowing false
+autonumber
+
+actor User
+participant "pscafng agent console\n(feature = agent)" as CLI
+participant "ConsoleSession / TUI" as TUI
+participant "ProjectContext\n(read-only snapshot)" as CTX
+participant "CapabilityRegistry\n+ PlanTokenStore" as REG
+participant "AgentConnector\n(optional)" as CONN
+participant "Applier" as AP
+
+User -> CLI : explicit launch (pscaf agent console)
+CLI -> TUI : start session with project root
+TUI -> CTX : collect stack, metadata, doctor, version state
+CTX --> TUI : context summary header
+
+User -> TUI : slash command (/doctor) or natural request
+TUI -> REG : invoke read-only capability or request a plan
+alt mutating request
+  REG --> TUI : Plan preview + single-use plan_token
+  TUI -> User : show diff, request confirmation
+  User -> TUI : confirm
+  TUI -> REG : apply with plan_token
+  REG -> AP : apply(plan)
+  AP --> REG : ApplyReport
+  REG --> TUI : result
+else read-only request
+  REG --> TUI : structured result
+end
+
+opt model-assisted explanation or suggestion
+  TUI -> CONN : structured request with project context
+  alt connector configured and reachable
+    CONN --> TUI : validated suggestion
+    TUI -> User : explanation or proposed plan (no direct writes)
+  else unavailable
+    CONN --> TUI : fallback signal
+    TUI -> User : deterministic output + one warning line
+  end
+end
+@enduml
+```
+
 ---
 
 ## 8. CLI surface, manuals and error model
@@ -2009,7 +2084,7 @@ registry.
 | `version`, `version-check`, `bump`, `tag`, `release-*` | `version.*`, `release.*` | Bump/tag/release only | Phase 2/4 |
 | `deb-*`, `install*`, `uninstall*` | `package.deb`, `install.*` | Yes | Phase 2/4 |
 | `plugin list/info/check/add/update/remove/scaffold` | `plugin.*` | Add/remove/update/scaffold | Phase 3 |
-| `mcp serve`, `agent ...` | `agent.*` (feature-gated) | Plans only after policy | Phase 5 |
+| `mcp serve`, `agent ...`, `agent console` | `agent.*` (feature-gated) | Plans only after policy | Phase 5 |
 
 Global options: `--dry-run` (all mutating commands), `--json` (structured
 reports for machine consumption), `--force` (conflict override where
@@ -2215,6 +2290,133 @@ Packaging rules:
   overwritten; Phase 6 flips the name to `pscaf` and validates the final
   package.
 
+### 9.3 Repository workflow and release engineering (Phase 0 baseline)
+
+The repository workflow follows the `oc-context-studio` pattern, adapted to
+the `pscafng` development executable name (D-17). The modules are current
+repository files; the crate/plugin internals they will package arrive in
+Phases 1–4.
+
+| Module | Path | Role |
+|---|---|---|
+| Task source | `mise.toml` | tool pin (`rust`), `.env`, lifecycle tasks, `[_.pscaf]` metadata |
+| Façade | `Makefile` | `make <target>` delegating to cargo, scripts and packaging |
+| Release lifecycle | `scripts/release.sh` | version sync/check, bump, tags, release, dispatch, verify |
+| Diagram gate | `scripts/check-diagrams` | PlantUML `-checkonly` on every `plantuml` block here |
+| Contract | `docs/CONTRACT.md` | frozen CLI surface, metadata schema, exit codes and normalization rules |
+| Golden fixtures | `fixtures/cases.json`, `fixtures/seeds/`, `fixtures/golden/` | reference-generated trees, stdout/stderr, commands and modes |
+| Parity harness | `scripts/parity` | isolated sandbox runner comparing Python reference and Rust CLI against fixtures |
+| Debian metadata | `debian/` | `control`, `rules`, `changelog`, `copyright`, `pscaf.manpages`, `pscafng.1`, `source/format`, `lintian-overrides` |
+| CI | `.github/workflows/ci.yml` | fmt/clippy/test gate and `.deb` artifact |
+| Release | `.github/workflows/release.yml` | tag/dispatch build, packages, checksums, GitHub release |
+| Operator guide | `docs/PACKAGING.md` | tasks, package layout, versioning and release procedure |
+
+**Key interfaces.**
+
+- **Version contract.** `Cargo.toml` package version, the `pscaf` entry in
+  `Cargo.lock`, the top `debian/changelog` entry and release tag `vX.Y.Z`
+  must agree. `scripts/release.sh check` verifies locally; CI and the
+  Release workflow verify the tag.
+- **Lifecycle script.** `scripts/release.sh <command>` exposes `show`,
+  `check`, `next`, `bump`, `tag`, `tags`, `tag-name`, `untag`, `retag`,
+  `push`, `release`, `dispatch`, `watch`, `status`, `verify` and `ci`, with
+  `--dry-run`, `-m/--message`, `--yes`, `--force`, `--no-push`;
+  `RELEASE_REMOTE` (default `origin`) and `RELEASE_BRANCH` (default
+  `master`) override the git defaults. Mutating subcommands confirm and
+  support dry-run; pushing a tag or dispatching a workflow requires
+  explicit owner approval.
+- **Task façade.** Each capability has a `mise run <task>` and a matching
+  `make <target>` where useful: `build`/`build-release`, `test`, `lint`,
+  `fmt`/`fmt-check`, `diagrams-check`, `package`/`deb-pkg`,
+  `verify-deb`/`--`, `install-deb`/`deb-install`, `rebuild-deb`/
+  `deb-rebuild`, `reinstall-deb`/`deb-reinstall`, `uninstall-deb`/
+  `deb-uninstall`, `clean-deb`/`deb-clean`, `install-local`/`install`,
+  `uninstall-local`/`uninstall`, `version`, `version-check`,
+  `release-check`, `release`, `release-push`, `release-verify`, `ci-run`,
+  `ci-watch`.
+- **Packaged paths (development name).** `/usr/bin/pscafng`,
+  `/usr/share/man/man1/pscafng.1.gz` and
+  `/usr/share/bash-completion/completions/pscafng`, whose content is
+  `source <(COMPLETE=bash /usr/bin/pscafng)` (dynamic completion wired by
+  clap in Phase 1/2). Phase 6 renames all three to `pscaf`.
+- **Release assets.** `verify` expects the GitHub release to carry the
+  binary `.deb`, `.dsc` and native `.tar.xz`, `amd64`/`source`
+  provenance files, the portable `linux-x86_64` tarball, the
+  `-source.tar.gz` archive and `SHA256SUMS.txt`.
+- **Phase 0 contract and fixtures.** `docs/CONTRACT.md` freezes the
+  public CLI, manual topics, doctor output/exit codes and `[_.pscaf]`
+  metadata. `fixtures/cases.json` catalogs 16 reference seeds and 128
+  cases (Phase 1 CLI/init/help/errors, Phase 2 doctor); each golden case
+  stores `result.json` plus normalized tree contents. `scripts/parity`
+  runs either implementation in isolated sandboxes with stubbed tools,
+  compares exit/stdout/stderr/commands/dirs/modes/content, writes
+  `dist/parity-report.json`, and supports `--reference-only`,
+  `--phase`, `--case`, `--update-golden` and `--generate-seeds`.
+  Permitted normalization lives only in `fixtures/parity-exceptions.md`;
+  mise exposes `parity`, `parity-rust`, `parity-update` and
+  `fixtures-seeds`.
+
+```plantuml
+@startuml fig24-release-engineering
+!theme plain
+skinparam shadowing false
+
+actor "Maintainer" as Dev
+
+package "Repository working tree" as Repo {
+  component "mise.toml\ntasks + tool pin" as Mise
+  component "Makefile\nfaçade targets" as Make
+  component "scripts/release.sh\nversion / tag / release lifecycle" as ReleaseScript
+  component "scripts/check-diagrams\nPlantUML -checkonly" as Diagrams
+  component "Cargo.toml + Cargo.lock\nversion 2.0.0" as CargoFiles
+  component "debian/changelog\nversion 2.0.0" as DebChangelog
+  component "debian/\ncontrol, rules, manpage,\ncompletion bootstrap" as DebianMeta
+  component "docs/DESIGN.md\nembedded PlantUML" as DesignDoc
+}
+
+component "cargo\nfmt / clippy / test / build" as Cargo
+component "dpkg-buildpackage\nbinary .deb + native source" as Dpkg
+
+cloud "GitHub remote" as Remote {
+  component "Actions: ci.yml\nquality gate + .deb artifact" as CI
+  component "Actions: release.yml\ntag check, builds, assets" as ReleaseWF
+  component "GitHub Release vX.Y.Z\nbinary .deb, .dsc, .tar.xz,\ntarball, source, SHA256SUMS" as Assets
+}
+
+Dev --> Make : make release-check / deb-pkg / install
+Dev --> Mise : mise run lint / test / verify-deb
+Make --> ReleaseScript : version / tag / release / push
+Make --> Mise : delegates lifecycle targets
+Make --> Dpkg : deb-pkg
+Mise --> Cargo : build, test, lint, fmt
+Mise --> ReleaseScript : version-check, release-check, release
+Mise --> Diagrams : diagrams-check
+Mise --> Dpkg : package / rebuild-deb
+DebianMeta --> Dpkg : packaging input
+Diagrams --> DesignDoc : validates blocks
+ReleaseScript --> CargoFiles : bump / check version
+ReleaseScript --> DebChangelog : bump / check entry
+ReleaseScript --> Remote : git push branch + tag vX.Y.Z\n(triggers release.yml)
+ReleaseScript --> CI : dispatch ci.yml (gh)
+ReleaseScript --> ReleaseWF : dispatch existing tag (gh)
+ReleaseScript --> Assets : verify release assets (gh)
+CI --> Dpkg : fmt / clippy / test + .deb
+ReleaseWF --> Dpkg : release build + source package
+Remote ..> ReleaseWF : tag v* push trigger
+
+note right of ReleaseScript
+  Only mutating entry point for version/tag/push:
+  --dry-run, -m MSG, --yes, --force, --no-push.
+  Pushing a v* tag or dispatching a workflow
+  publishes a GitHub release; requires owner approval.
+end note
+note bottom of DebChangelog
+  Version contract: Cargo.toml = Cargo.lock (pscaf) =
+  debian/changelog = tag vX.Y.Z (checked by release.sh,
+  CI and the Release workflow).
+end note
+@enduml
+```
 ---
 
 ## 10. Cross-cutting concerns
@@ -2309,17 +2511,18 @@ journal entry and reports recovery instructions (or restores on
 | D-15 | `pscaf-legacy` retained one release after cutover | §9.1, FIG-22 |
 | D-16 | Package name `pscaf`; `pscaf2` is only the repository label | §3.1, §8.2 |
 | D-17 | Development executable `pscafng`; renamed `pscaf` at Phase 6 | §1, §8.2, §9.1, §9.2 |
+| D-18 | Explicit feature-gated agentic console; host-approved plans; deterministic fallback | §7.3, FIG-25, §8.1 |
 
 ### 11.2 Phase mapping
 
 | Phase | Design elements delivered |
 |-------|---------------------------|
-| 0 — Decisions, fixtures, safety net | This DESIGN baseline; CLI/metadata contract freeze; golden fixtures + parity harness; PLAN §9 gates. |
+| 0 — Decisions, fixtures, safety net | This DESIGN baseline; normalized repository workflow scaffolding (§9.3); CLI/metadata contract freeze; golden fixtures + parity harness; PLAN §9 gates. |
 | 1 — Rust host skeleton and init parity | `pscaf-plugin-sdk`, `pscaf-manifest`, `pscaf-core` (Project, Plan/apply/journal, capability registry), `pscaf-templates` renderer, `pscaf-cli` init/stacks/help/version; first-party plugin manifests + templates for all 14 stacks. |
 | 2 — Doctor, update, lifecycle core | `pscaf-doctor` checks/fixes/migrations; ownership manifest + `update`/`undo` conflict policy; version/release adapters, workflow/packaging/install generators, contracts and `AGENTS.md`. |
 | 3 — Plugin ecosystem | Manifest v1 validation hardening, dependency resolution, external discovery + trust, hook RPC/SDK/testkit, lockfile, `plugin` commands and standalone plugin scaffold. |
 | 4 — Self-hosting and release engineering | pscaf repository itself generated/maintained by pscafng; release/version/tag/verify, Debian package, install/uninstall smoke, CI wiring. |
-| 5 — Optional agent layer | `pscaf-agent` MCP server (rmcp), tool policy/plan tokens, connectors/presets, offline fallback, feature-gated tests. |
+| 5 — Optional agent layer | `pscaf-agent` MCP server (rmcp), tool policy/plan tokens, connectors/presets, offline fallback, feature-gated tests, interactive `agent console` TUI (FIG-25). |
 | 6 — Cutover and cleanup | Dual-run parity, switch `~/.local/bin/pscaf`, rename executable from `pscafng` back to `pscaf`, keep `pscaf-legacy` one release, retire Python path. |
 
 ### 11.3 Verification mapping (PLAN §9)
@@ -2336,18 +2539,24 @@ journal entry and reports recovery instructions (or restores on
 | Safety | Path traversal/symlink fixtures, atomic rollback, conflict refusal, journal/undo, hook sandbox limits, redaction. |
 | Agent | MCP tool schemas, plan-token policy, mock OpenAI/Anthropic endpoints, `--no-default-features` offline build. |
 | Docs | Manual lines ≤80 columns; `scripts/check-diagrams` validates every PlantUML block in this document. |
+| Release lifecycle | `scripts/release.sh` check/bump dry-run; tag/version agreement in CI and Release; GitHub release asset verification (`verify`). |
 
-### 11.4 Details to freeze in the Phase 0 contract document
+### 11.4 Phase 0 contract and deferred contracts
 
-The following are intentionally marked illustrative until the Phase 0
-CLI/metadata contract is captured from the Python reference and committed
-with golden fixtures: exact JSONC field names/casing for the ownership
-manifest, plugin lockfile and plugin manifest; exact legacy `[_.prj]` field
-mapping; exact JSON output envelope and numeric exit codes; exact JSON-RPC
-framing/field names for `hello`/`ready`/`capability/invoke`; template
-syntax and helper functions; and the normalized diff rules of the parity
-harness. Changing any of them is a contract change requiring version bumps
-and fixture updates.
+The Phase 0 contract is frozen in `docs/CONTRACT.md` with golden fixtures
+and normalization rules in `fixtures/parity-exceptions.md`: CLI forms and
+parser behavior, manual topics and stack-help shortcut, all 14 stack option
+names/defaults/metadata keys, init finish order and messages, packaging
+output, doctor detection/report/fix format and exit codes, `[_.pscaf]`
+metadata (with legacy `[_.prj]` acceptance), and the parity harness
+comparison rules. Changing any frozen item requires a contract update,
+version bump where applicable and regenerated fixtures.
+
+Contracts with no Python reference counterpart remain specified in this
+document and are frozen when implemented with conformance fixtures:
+ownership manifest and plugin manifest/lockfile JSONC (Appendix A, §5) in
+Phase 3, and hook JSON-RPC plus agent/MCP tool schemas (§5.4, §7) in
+Phases 3/5.
 
 ---
 
@@ -2395,6 +2604,8 @@ and fixture updates.
 | FIG-21 | Sequence diagram | MCP plan/apply policy and connector fallback. |
 | FIG-22 | Deployment diagram | Runtime deployment and plugin discovery paths. |
 | FIG-23 | Package/artifact diagram | Debian package and user install layout. |
+| FIG-24 | Component/interaction diagram | Repository workflow, release script, CI/release workflows and Debian packaging. |
+| FIG-25 | Sequence diagram | Interactive agentic console session, plan approval and connector fallback. |
 
 ---
 

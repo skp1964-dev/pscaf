@@ -12,11 +12,14 @@ Working rules for contributors and AI agents in this repository
 
 ## Current status
 
-- The project is at **Phase 0**. On 2026-12-21 the owner accepted all
-  `PLAN.md` §11 decisions (option A, D-01..D-16), recorded in
-  `docs/DECISIONS.md`. Next work is the CLI/metadata contract, golden
-  fixtures and the parity harness; Rust workspace implementation starts in
-  Phase 1.
+- The project is at **Phase 1**. All §11 decisions (D-01..D-18) were
+  accepted 2026-12-21 and recorded in `docs/DECISIONS.md`. Phase 0
+  (contract, 128 golden fixtures, parity harness) is complete and
+  committed (`11d2cb9`). The Rust workspace (`pscaf-core`,
+  `pscaf-templates`, `pscaf-cli`, binary `pscafng`) passes all 78
+  Phase 1 parity cases byte-exact against the goldens. Doctor, the
+  manifest/plugin layer and plan/apply are not implemented yet; the
+  `doctor` command currently exits 1 with "not implemented yet".
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

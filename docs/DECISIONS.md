@@ -40,10 +40,12 @@ decision the same day (D-17) renamed the development executable to
 | D-15 | Legacy Python after cutover | Keep `pscaf-legacy` for one release, then delete | ACCEPTED | 2026-12-21 | Safe rollback window after Phase 6 cutover |
 | D-16 | Crate/binary naming | Crate/package name is `pscaf`; binary naming superseded by D-17 | SUPERSEDED | 2026-12-21 | Package stays `pscaf`; development executable moved to `pscafng` (D-17) |
 | D-17 | Development executable name | Build the Rust executable as `pscafng` during development; rename the executable back to `pscaf` when the Rust version is complete (Phase 6 cutover); package name stays `pscaf` | ACCEPTED | 2026-12-21 | Avoids colliding with the operational Python `pscaf` deployed at `~/.local/bin/pscaf` while both coexist |
+| D-18 | Interactive agentic console | Add an explicit, feature-gated `pscaf agent console` launch in Phase 5, modeled on coding-agent TUIs but specialized for pscaf capabilities; host-approved plans only; deterministic fallback | ACCEPTED | 2026-12-21 | Owner direction: embedded agent layer should offer a specialized interactive console launch option |
+| D-19 | Phase 1 scope split | Phase 1 delivers the CLI, project model, metadata writer and the 14 compiled-in stack generators at byte-exact parity; the JSONC manifest parser/validator, external plugin registry, `Plan`-emitting template engine and the plan/apply journal with dry-run/undo are deferred to Phases 2–3 where they are first exercised | ACCEPTED | 2026-12-21 | Owner confirmed the deferral; it moves two `PLAN.md` §8 Phase 1 bullets, noted there |
 
-No decisions remain pending. D-16 is superseded by D-17 for the binary name;
-its package-name choice stands. A reversal should be recorded with a new
-dated entry that supersedes the earlier one.
+D-16 is superseded by D-17 for the binary name; its package-name choice
+stands. A reversal should be recorded with a new dated entry that
+supersedes the earlier one.
 
 ## Decision record template
 

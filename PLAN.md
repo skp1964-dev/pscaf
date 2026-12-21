@@ -1,7 +1,8 @@
 # PLAN — pscaf 2.0: a Rust project-lifecycle toolkit with a typed plugin ecosystem
 
 **Status:** ACCEPTED — owner accepted all §11 defaults (option A, D-01..D-16)
-on 2026-12-21; Phase 0 in progress.
+on 2026-12-21; Phase 0 contract, fixtures and parity harness captured;
+Phase 1 next.
 **Date:** 2026-12-21
 **Home:** `/home/sysadmin/Projects/02-pscaf` — standalone repository for the
 next-generation Rust `pscaf` (working label `pscaf2`).
@@ -635,7 +636,21 @@ Generic model with plugin adapters that declare version-bearing files:
 - Failure policy: if no agent is reachable, commands fall back to
   deterministic output with a single warning line.
 
-### 7.4 Agent-related non-goals
+### 7.4 Interactive agentic console (owner direction, 2026-12-21)
+
+When the embedded agent layer is built, pscaf also offers an interactive
+agentic console launched explicitly with `pscaf agent console` (working
+name; never auto-launched). Modeled on coding-agent TUIs such as OpenCode
+or GitHub Copilot CLI, it is specialized for pscaf: it presents project
+stack/metadata/doctor/plan context, exposes slash commands mapped to host
+capabilities (`/stacks`, `/doctor`, `/update`, `/version`,
+`/release-check`, `/package`, `/plugins`), and can ask the configured
+connector for explanations or plan proposals. It is feature-gated with the
+agent layer, never writes files directly, requires explicit host plan
+approval for mutations, and degrades to a deterministic local console when
+no model is configured.
+
+### 7.5 Agent-related non-goals
 
 - No autonomous multi-step execution without plan approval.
 - No remote template or plugin fetching at init time.
@@ -665,13 +680,27 @@ The Python implementation remains the reference until Phase 6.
 
 - Expand the current `pscaf init cargo` scaffold into the Rust workspace
   (crates in §4.3), mirroring the future `rust-workspace` stack.
+  (Done 2026-12-21: `crates/pscaf-core`, `crates/pscaf-templates`,
+  `crates/pscaf-cli`; the remaining crates land with their phases.)
 - Implement: manifest parser/validator, plugin registry, template engine,
   `Project`, metadata writer, `init` for all 14 stacks (declarative
   manifests + templates), `stacks`, `help`, `--version`.
+  (Done 2026-12-21 for `Project`, metadata writer, the 14 compiled-in
+  stack generators with parser-agnostic `ArgSpec` declarations, and the
+  CLI surface. The JSONC manifest parser/validator, external plugin
+  registry and `Plan`-emitting template engine are deferred to Phase 3
+  where they are exercised (accepted as D-19); `plugins/stack-*` will
+  then wrap these generators.)
 - Implement plan/apply with dry-run, atomic writes and journal.
+  (Deferred to Phase 2 per accepted D-19: no user-visible mutation
+  command needs `undo` before `update`/`doctor --fix`; `init` writes
+  atomically per file.)
 - **Exit:** byte-identical generated trees vs golden fixtures (except
   documented timestamps/order), `init`/`stacks`/`help` parity, unit +
   integration tests, manual width check.
+  (Exit met 2026-12-21: 78 Phase 1 cases pass for reference and Rust in
+  `./scripts/parity --phase 1`; `cargo test`, `clippy -D warnings` and
+  the 80-column manual check are green.)
 
 ### Phase 2 — Doctor, update and lifecycle core (2–3 weeks)
 
@@ -718,6 +747,9 @@ The Python implementation remains the reference until Phase 6.
   tools; add policy/confirmation.
 - Implement OpenAI/Anthropic-compatible connectors and presets; add
   `pscaf agent doctor|explain|plan-release-notes`.
+- Implement the feature-gated interactive agentic console
+  (`pscaf agent console`, D-18) specialized for pscaf capabilities with
+  host-approved plans and deterministic fallback.
 - Test with mock servers; test offline fallback; document configuration.
 - **Exit:** all baseline tests pass with the feature disabled; MCP tool
   schema tests and connector tests pass; no network in baseline CI.
@@ -954,6 +986,15 @@ but the development executable is named `pscafng`.)*
 - The Cargo package remains `pscaf`.
 - When the Rust version is complete (Phase 6 cutover), the executable is
   renamed back to `pscaf`; no permanent second binary name is introduced.
+
+**D-18 Interactive agentic console** *(ACCEPTED 2026-12-21)*
+- The embedded agent layer includes an explicit interactive console launch
+  (`pscaf agent console`) in Phase 5, modeled on coding-agent TUIs but
+  specialized for pscaf functions (context summary, slash commands mapped
+  to host capabilities, connector-assisted explanations/plans).
+- The console is feature-gated, never writes files directly, requires host
+  plan approval for mutations, and falls back to a deterministic local
+  console when no model is configured.
 
 ---
 
