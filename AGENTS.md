@@ -22,8 +22,8 @@ Working rules for contributors and AI agents in this repository
   diagnostics, fixes and legacy metadata handling. The Plan/apply engine
   with journal and undo lives in `pscaf-core`; `pscaf-manifest` owns the
   JSONC ownership manifest, and `pscafng update` (lazy bootstrap,
-  `--dry-run`, `--force`) and `pscafng undo` build on top of them
-  (D-20). The lifecycle generators are available as opt-in flags
+  `--dry-run`, `--force`, `--prune`, executable-bit repair) and
+  `pscafng undo` build on top of them (D-20). The lifecycle generators are available as opt-in flags
   (`--lifecycle`, `--ci`, `--desktop`, `--completions`, `--autostart`);
   default init output is unchanged, so parity still passes
   (see `docs/CONTRACT.md` §2.6). Phase 3 has started with the plugin

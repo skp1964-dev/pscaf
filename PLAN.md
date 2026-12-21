@@ -720,8 +720,9 @@ The Python implementation remains the reference until Phase 6.
   commands exist with the lazy-manifest policy of D-20. The lifecycle
   generators are available as opt-in init flags (`--lifecycle`, `--ci`,
   `--desktop`, `--completions`, `--autostart`) so default output stays
-  parity-exact; the wider update policy and interactive resolution
-  remain.)
+  parity-exact. The update policy now covers conflict refusal,
+  `--force`, `--dry-run`, `--prune` and executable-bit repair;
+  interactive per-file resolution remains.)
 
 ### Phase 3 — Plugin ecosystem and external plugins (2–3 weeks)
 

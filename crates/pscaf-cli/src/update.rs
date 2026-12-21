@@ -25,6 +25,8 @@ pub struct UpdateArgs {
     pub dry_run: bool,
     pub force: bool,
     pub yes: bool,
+    /// Remove managed files that the template no longer produces.
+    pub prune: bool,
 }
 
 fn resolve_root(path: &str) -> Result<PathBuf, String> {
@@ -38,6 +40,21 @@ fn resolve_root(path: &str) -> Result<PathBuf, String> {
         return Err(format!("not a directory: {}", root.display()));
     }
     Ok(root.canonicalize().unwrap_or(root))
+}
+
+fn execute_bits(path: &std::path::Path) -> u32 {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::metadata(path)
+            .map(|meta| meta.permissions().mode() & 0o111)
+            .unwrap_or(0)
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
+        0
+    }
 }
 
 /// Record intent rather than the umask-dependent mode of the render temp dir.
@@ -234,6 +251,12 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
                         mode: Some(*mode),
                     });
                     changed.push(rel.clone());
+                } else if *mode & 0o111 != 0 && execute_bits(&root.join(rel)) == 0 {
+                    plan.ops.push(PlanOp::Chmod {
+                        path: PathBuf::from(rel),
+                        mode: *mode,
+                    });
+                    changed.push(rel.clone());
                 }
                 manifest.files.insert(
                     rel.clone(),
@@ -261,6 +284,36 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
                 );
             }
             Some(_) => conflicts.push(rel.clone()),
+        }
+    }
+
+    if args.prune {
+        let stale: Vec<String> = manifest
+            .files
+            .keys()
+            .filter(|rel| !expected.contains_key(*rel))
+            .cloned()
+            .collect();
+        for rel in stale {
+            let entry = manifest.files.get(&rel).cloned().expect("from manifest");
+            if matches!(entry.kind, FileKind::Seeded | FileKind::UserOwned) {
+                continue;
+            }
+            let path = root.join(&rel);
+            if !path.exists() {
+                manifest.files.remove(&rel);
+                continue;
+            }
+            let digest = std::fs::read(&path).ok().map(|bytes| sha256(&bytes));
+            if digest.as_deref() == Some(entry.sha256.as_str()) || args.force {
+                plan.ops.push(PlanOp::Remove {
+                    path: PathBuf::from(&rel),
+                });
+                manifest.files.remove(&rel);
+                changed.push(rel);
+            } else {
+                conflicts.push(rel);
+            }
         }
     }
 
@@ -384,6 +437,7 @@ mod tests {
             dry_run: false,
             force: false,
             yes: true,
+            prune: false,
         }
     }
 
@@ -422,5 +476,56 @@ mod tests {
         assert_ne!(std::fs::read_to_string(&readme).unwrap(), "user edit\n");
         assert_eq!(run_undo(&root.display().to_string()), 0);
         assert_eq!(std::fs::read_to_string(&readme).unwrap(), "user edit\n");
+    }
+
+    #[test]
+    fn restores_exec_bits_and_prunes_stale_files() {
+        let temp = Temp::new();
+        let root = temp.path().join("demo");
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(
+            root.join("mise.toml"),
+            "[_.pscaf]\nstack = \"uv\"\nschema = 1\n",
+        )
+        .unwrap();
+
+        // Bootstrap, then materialize the managed tree.
+        assert_eq!(run_update(&args(&root)), 0);
+        assert_eq!(run_update(&args(&root)), 0);
+        let hello = root.join("scripts/hello");
+        assert!(hello.is_file());
+
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&hello, std::fs::Permissions::from_mode(0o644)).unwrap();
+            assert_eq!(run_update(&args(&root)), 0);
+            let mode = std::fs::metadata(&hello).unwrap().permissions().mode();
+            assert_ne!(mode & 0o111, 0, "exec bit restored");
+        }
+
+        // A stale managed entry is pruned on request.
+        let manifest_path = root.join(MANIFEST_PATH);
+        let mut manifest = OwnershipManifest::load(&manifest_path).unwrap().unwrap();
+        std::fs::write(root.join("extra.txt"), "extra\n").unwrap();
+        manifest.files.insert(
+            "extra.txt".to_string(),
+            ManagedFile {
+                kind: FileKind::Managed,
+                sha256: sha256(b"extra\n"),
+                mode: "0644".to_string(),
+                source: None,
+            },
+        );
+        std::fs::write(&manifest_path, manifest.render()).unwrap();
+        let mut prune = args(&root);
+        prune.prune = true;
+        assert_eq!(run_update(&prune), 0);
+        assert!(!root.join("extra.txt").exists());
+        assert!(!OwnershipManifest::load(&manifest_path)
+            .unwrap()
+            .unwrap()
+            .files
+            .contains_key("extra.txt"));
     }
 }
