@@ -1,7 +1,9 @@
 # DESIGN — pscaf 2.0 detailed design
 
-**Status:** Phase 1 implementation in progress (2026-12-21): Rust
-workspace crates exist and pass all 78 Phase 1 parity cases; this design
+**Status:** Phase 2 complete for the verifiable scope (2026-12-21):
+all 128 parity cases pass, the Plan/apply engine, ownership manifest,
+`update`/`undo` and the opt-in lifecycle generators are implemented.
+Phase 3 started with the plugin manifest v1 contract. This design
 document stays the target architecture.
 **Source of requirements:** [PLAN.md](../PLAN.md) (architecture, phases, verification).
 **Decision record:** [docs/DECISIONS.md](DECISIONS.md) — D-01..D-16 accepted as

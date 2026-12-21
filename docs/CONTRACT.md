@@ -247,6 +247,11 @@ parity cases still pass without them.
   bootstraps `.pscaf/manifest.jsonc`.
 - `undo [<path>]`: restores the last `update`/`apply` from the journal in
   `.pscaf/journal/`.
+- `plugin check <path>`: loads a plugin manifest (`plugin.jsonc` or a
+  directory containing it), validates it against the host API/version,
+  checks declared paths stay inside the plugin root, and prints
+  `✅ <id> <version> is valid` (exit 0) or `❌ ...` (exit 1). Unknown
+  capability names are reported as warnings.
 
 These extensions have no reference golden fixtures; their behaviour is
 covered by Rust unit and integration tests instead.

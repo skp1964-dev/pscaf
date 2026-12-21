@@ -10,6 +10,7 @@ use pscaf_core::{ArgKind, ArgValue, InitRequest, Registry, Stack};
 use pscaf_templates::manuals;
 use pscaf_templates::stacks;
 
+mod plugin;
 mod update;
 
 /// The version reported by `--version`.
@@ -94,6 +95,20 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
                 .map(|values| values.cloned().collect())
                 .unwrap_or_default();
             show_help(&topic, registry)
+        }
+        Some(("plugin", sub)) => {
+            match sub.subcommand() {
+                Some(("check", check)) => plugin::run_check(
+                    check
+                        .get_one::<String>("path")
+                        .map(String::as_str)
+                        .unwrap_or("."),
+                ),
+                _ => {
+                    println!("pscaf plugin - manage stack plugins\n\nusage:\n  pscaf plugin check <path>");
+                    0
+                }
+            }
         }
         Some(("update", sub)) => update::run_update(&update::UpdateArgs {
             path: sub
@@ -473,6 +488,17 @@ fn build_command(registry: &Registry) -> Command {
                         .short('y')
                         .long("yes")
                         .action(ArgAction::SetTrue),
+                ),
+        )
+        .subcommand(
+            Command::new("plugin")
+                .disable_help_flag(true)
+                .arg(help_arg())
+                .subcommand(
+                    Command::new("check")
+                        .disable_help_flag(true)
+                        .arg(help_arg())
+                        .arg(Arg::new("path").value_name("path").required(true)),
                 ),
         )
         .subcommand(
