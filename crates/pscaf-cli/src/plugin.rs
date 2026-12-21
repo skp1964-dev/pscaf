@@ -5,8 +5,12 @@
 
 use std::path::{Path, PathBuf};
 
-use pscaf_manifest::{check_paths, validate_manifest, HostInfo, PluginManifest};
-use pscaf_plugin::{discover, HostContext, PluginSet, Severity};
+use pscaf_core::{ApplyOptions, ApplyStatus, Plan, PlanOp};
+use pscaf_manifest::{
+    check_paths, validate_manifest, HostInfo, LockEntry, PluginLockfile, PluginManifest,
+    LOCKFILE_PATH,
+};
+use pscaf_plugin::{discover, discover_unlocked, HostContext, PluginSet, Severity};
 
 fn host_context(path: Option<&str>) -> HostContext {
     let project_root = match path {
@@ -64,6 +68,64 @@ pub fn run_list(path: Option<&str>) -> i32 {
         1
     } else {
         0
+    }
+}
+
+fn display_path(root: &Path, path: &Path) -> String {
+    match path.strip_prefix(root) {
+        Ok(rel) => rel.to_string_lossy().into_owned(),
+        Err(_) => path.display().to_string(),
+    }
+}
+
+/// Run `pscaf plugin lock` and return the exit code.
+pub fn run_lock(path: Option<&str>) -> i32 {
+    let ctx = host_context(path);
+    let set = discover_unlocked(&ctx);
+    print_diagnostics(&set);
+    if has_errors(&set) {
+        eprintln!("pscaf plugin lock: refusing to lock while plugin errors remain");
+        return 1;
+    }
+    let Some(project_root) = ctx.project_root.clone() else {
+        eprintln!("pscaf plugin lock: no project directory");
+        return 1;
+    };
+    let mut entries: Vec<LockEntry> = set
+        .plugins
+        .iter()
+        .map(|plugin| LockEntry {
+            id: plugin.id().to_string(),
+            version: plugin.version().to_string(),
+            source: pscaf_plugin::lock_source(plugin.source),
+            source_path: Some(display_path(&project_root, &plugin.root)),
+            digest: pscaf_plugin::manifest_digest(&plugin.root).unwrap_or_default(),
+        })
+        .collect();
+    entries.sort_by(|a, b| a.id.cmp(&b.id));
+    let lockfile = PluginLockfile {
+        schema_version: PluginLockfile::SCHEMA,
+        entries,
+    };
+    let plan = Plan::new(vec![PlanOp::UpdateMetadata {
+        path: PathBuf::from(LOCKFILE_PATH),
+        content: lockfile.render(),
+    }]);
+    match plan.apply(&project_root, &ApplyOptions::default()) {
+        Ok(report) => match report.status {
+            ApplyStatus::Applied => {
+                println!("Wrote {LOCKFILE_PATH} ({} entries)", lockfile.entries.len());
+                0
+            }
+            _ => {
+                eprintln!("pscaf plugin lock: {}", report.error.unwrap_or_default());
+                1
+            }
+        },
+        Err(error) => {
+            eprintln!("pscaf plugin lock: {error}");
+            1
+        }
     }
 }
 

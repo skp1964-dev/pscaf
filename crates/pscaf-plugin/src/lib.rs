@@ -7,10 +7,28 @@
 //! shadow an earlier one.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use pscaf_manifest::{check_paths, validate_manifest, HostInfo, PluginManifest};
+use pscaf_manifest::{
+    check_paths, validate_manifest, HostInfo, PluginLockfile, PluginManifest, PluginSource,
+    LOCKFILE_PATH,
+};
 use semver::{Version, VersionReq};
+
+/// `sha256:<hex>` digest of a plugin's manifest file, for the lockfile.
+pub fn manifest_digest(root: &Path) -> std::io::Result<String> {
+    let bytes = std::fs::read(root.join("plugin.jsonc"))?;
+    Ok(format!("sha256:{}", pscaf_manifest::sha256(&bytes)))
+}
+
+/// Map a discovery source to the lockfile source enum.
+pub fn lock_source(source: DiscoverySource) -> PluginSource {
+    match source {
+        DiscoverySource::Bundled => PluginSource::Bundled,
+        DiscoverySource::EnvPath | DiscoverySource::UserDir => PluginSource::LocalDir,
+        DiscoverySource::ProjectLocal => PluginSource::ProjectLocal,
+    }
+}
 
 /// Where a plugin was found.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -128,8 +146,18 @@ fn diagnostic(
     }
 }
 
-/// Discover and resolve plugins for a host context.
+/// Discover and resolve plugins, verifying the lockfile when present.
 pub fn discover(ctx: &HostContext) -> PluginSet {
+    discover_with(ctx, true)
+}
+
+/// Discover and resolve plugins without lockfile verification, for
+/// refreshing the lockfile itself.
+pub fn discover_unlocked(ctx: &HostContext) -> PluginSet {
+    discover_with(ctx, false)
+}
+
+fn discover_with(ctx: &HostContext, verify_lock: bool) -> PluginSet {
     let mut plugins: Vec<PluginCandidate> = Vec::new();
     let mut diagnostics: Vec<PluginDiagnostic> = Vec::new();
 
@@ -232,6 +260,57 @@ pub fn discover(ctx: &HostContext) -> PluginSet {
                 manifest,
             });
         }
+    }
+
+    // A lockfile pins each plugin's manifest digest.
+    let lockfile = match ctx
+        .project_root
+        .as_ref()
+        .map(|root| PluginLockfile::load(&root.join(LOCKFILE_PATH)))
+        .filter(|_| verify_lock)
+    {
+        Some(Ok(lockfile)) => lockfile,
+        Some(Err(error)) => {
+            diagnostics.push(diagnostic(
+                None,
+                Severity::Error,
+                "lockfile-invalid",
+                error.to_string(),
+            ));
+            None
+        }
+        None => None,
+    };
+    if let Some(lockfile) = &lockfile {
+        let mut mismatched: BTreeSet<String> = BTreeSet::new();
+        for entry in &lockfile.entries {
+            match plugins.iter().find(|plugin| plugin.id() == entry.id) {
+                None => diagnostics.push(diagnostic(
+                    Some(&entry.id),
+                    Severity::Warning,
+                    "lockfile-missing",
+                    format!("locked plugin '{}' is not installed", entry.id),
+                )),
+                Some(plugin) => {
+                    let digest = manifest_digest(&plugin.root).unwrap_or_default();
+                    if digest != entry.digest {
+                        diagnostics.push(diagnostic(
+                            Some(plugin.id()),
+                            Severity::Error,
+                            "lockfile-mismatch",
+                            format!(
+                                "{} changed since the lockfile (locked {}, found {}); run 'pscaf plugin lock' after reviewing",
+                                plugin.id(),
+                                entry.digest,
+                                digest
+                            ),
+                        ));
+                        mismatched.insert(plugin.id().to_string());
+                    }
+                }
+            }
+        }
+        plugins.retain(|plugin| !mismatched.contains(plugin.id()));
     }
 
     let order = resolve(&plugins, &mut diagnostics);
@@ -381,7 +460,6 @@ fn resolve(plugins: &[PluginCandidate], diagnostics: &mut Vec<PluginDiagnostic>)
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::Path;
 
     struct Temp(PathBuf);
 
@@ -541,6 +619,40 @@ mod tests {
         let set = discover(&context(&project));
         assert!(codes(&set).contains(&"dependency-cycle"));
         assert!(set.order.is_empty());
+    }
+
+    #[test]
+    fn rejects_plugins_that_changed_since_the_lockfile() {
+        use pscaf_manifest::LockEntry;
+
+        let temp = Temp::new();
+        let project = temp.path().join("project");
+        let plugins = project.join(".pscaf/plugins");
+        write_plugin(&plugins, "demo", "dev.pscaf.demo", "1.0.0", &[]);
+        let digest = manifest_digest(&plugins.join("demo")).unwrap();
+        let lockfile = PluginLockfile {
+            schema_version: 1,
+            entries: vec![LockEntry {
+                id: "dev.pscaf.demo".to_string(),
+                version: "1.0.0".to_string(),
+                source: PluginSource::ProjectLocal,
+                source_path: Some(".pscaf/plugins/demo".to_string()),
+                digest,
+            }],
+        };
+        std::fs::write(project.join(LOCKFILE_PATH), lockfile.render()).unwrap();
+        assert_eq!(discover(&context(&project)).plugins.len(), 1);
+
+        let manifest_path = plugins.join("demo/plugin.jsonc");
+        let text = std::fs::read_to_string(&manifest_path)
+            .unwrap()
+            .replace("test plugin", "changed plugin");
+        std::fs::write(&manifest_path, text).unwrap();
+        let set = discover(&context(&project));
+        assert!(set.plugins.is_empty());
+        assert!(codes(&set).contains(&"lockfile-mismatch"));
+        // Refreshing the lockfile ignores the old pin.
+        assert_eq!(discover_unlocked(&context(&project)).plugins.len(), 1);
     }
 
     #[test]

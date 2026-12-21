@@ -7,9 +7,11 @@
 //! unchanged managed file from one the user edited.
 
 pub mod jsonc;
+pub mod lockfile;
 pub mod ownership;
 pub mod plugin;
 
+pub use lockfile::{LockEntry, LockfileError, PluginLockfile, PluginSource, LOCKFILE_PATH};
 pub use ownership::{
     sha256, Error, FileKind, ManagedFile, OwnershipManifest, Result, TemplateRef, MANIFEST_PATH,
 };

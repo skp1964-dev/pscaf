@@ -106,6 +106,9 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
             Some(("list", list)) => {
                 plugin::run_list(list.get_one::<String>("path").map(String::as_str))
             }
+            Some(("lock", lock)) => {
+                plugin::run_lock(lock.get_one::<String>("path").map(String::as_str))
+            }
             Some(("info", info)) => plugin::run_info(
                 info.get_one::<String>("id")
                     .map(String::as_str)
@@ -113,7 +116,7 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
                 info.get_one::<String>("path").map(String::as_str),
             ),
             _ => {
-                println!("pscaf plugin - manage stack plugins\n\nusage:\n  pscaf plugin check <path>\n  pscaf plugin list [--path <project>]\n  pscaf plugin info <id> [--path <project>]");
+                println!("pscaf plugin - manage stack plugins\n\nusage:\n  pscaf plugin check <path>\n  pscaf plugin list [--path <project>]\n  pscaf plugin info <id> [--path <project>]\n  pscaf plugin lock [--path <project>]");
                 0
             }
         },
@@ -509,6 +512,12 @@ fn build_command(registry: &Registry) -> Command {
                 )
                 .subcommand(
                     Command::new("list")
+                        .disable_help_flag(true)
+                        .arg(help_arg())
+                        .arg(Arg::new("path").long("path").value_name("path").num_args(1)),
+                )
+                .subcommand(
+                    Command::new("lock")
                         .disable_help_flag(true)
                         .arg(help_arg())
                         .arg(Arg::new("path").long("path").value_name("path").num_args(1)),
