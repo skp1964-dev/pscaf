@@ -35,6 +35,21 @@ fn cargo_args() -> Vec<ArgSpec> {
     )]
 }
 
+fn detect_cargo(root: &std::path::Path) -> bool {
+    let cargo = root.join("Cargo.toml");
+    if !cargo.is_file() || root.join("Kbuild").exists() {
+        return false;
+    }
+    if root.join("src/main.rs").is_file() {
+        return true;
+    }
+    !root.join("src/lib.rs").is_file()
+}
+
+fn render_cargo(p: &Project) -> Result<()> {
+    write_project(p, &p.rust)
+}
+
 fn generate_cargo(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "Cargo.toml")? else {
         return Ok(1);
@@ -248,4 +263,6 @@ pub static CARGO: Stack = Stack {
     manual: CARGO_MANUAL,
     args: cargo_args,
     generate: generate_cargo,
+    detect: Some(detect_cargo),
+    render: Some(render_cargo),
 };

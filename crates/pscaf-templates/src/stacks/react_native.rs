@@ -42,6 +42,17 @@ fn react_native_args() -> Vec<ArgSpec> {
     ]
 }
 
+fn detect_react_native(root: &std::path::Path) -> bool {
+    if !root.join("package.json").is_file() {
+        return false;
+    }
+    root.join("app.json").exists() || root.join("metro.config.js").exists()
+}
+
+fn render_react_native(p: &Project) -> Result<()> {
+    write_react_native(p, p.expo, p.sdk.as_deref())
+}
+
 fn generate_react_native(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "package.json")? else {
         return Ok(1);
@@ -407,4 +418,6 @@ pub static REACT_NATIVE: Stack = Stack {
     manual: REACT_NATIVE_MANUAL,
     args: react_native_args,
     generate: generate_react_native,
+    detect: Some(detect_react_native),
+    render: Some(render_react_native),
 };

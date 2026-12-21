@@ -31,6 +31,19 @@ fn rust_ffi_args() -> Vec<ArgSpec> {
     )]
 }
 
+fn detect_rust_ffi(root: &std::path::Path) -> bool {
+    let cargo = root.join("Cargo.toml");
+    if !cargo.is_file() || root.join("Kbuild").exists() {
+        return false;
+    }
+    if root.join("src/lib.rs").is_file() {
+        return true;
+    }
+    std::fs::read_to_string(&cargo)
+        .map(|text| text.contains("crate-type"))
+        .unwrap_or(false)
+}
+
 fn generate_rust_ffi(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "Cargo.toml")? else {
         return Ok(1);
@@ -47,6 +60,10 @@ fn generate_rust_ffi(request: &InitRequest) -> Result<i32> {
     }
     summary_project(&project);
     Ok(0)
+}
+
+fn render_rust_ffi(p: &Project) -> Result<()> {
+    write_project(p, &p.rust)
 }
 
 fn summary_project(project: &Project) {
@@ -189,4 +206,6 @@ pub static RUST_FFI: Stack = Stack {
     manual: RUST_FFI_MANUAL,
     args: rust_ffi_args,
     generate: generate_rust_ffi,
+    detect: Some(detect_rust_ffi),
+    render: Some(render_rust_ffi),
 };

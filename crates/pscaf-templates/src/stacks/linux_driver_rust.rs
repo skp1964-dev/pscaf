@@ -128,6 +128,18 @@ fn capitalize(text: &str) -> String {
     }
 }
 
+fn detect_linux_driver_rust(root: &std::path::Path) -> bool {
+    root.join("Kbuild").is_file() && root.join("src/lib.rs").is_file()
+}
+
+fn render_linux_driver_rust(p: &Project) -> Result<()> {
+    let module = p
+        .module_name
+        .clone()
+        .unwrap_or_else(|| sanitize_module(&p.name));
+    write_project(p, &module, p.kernel.as_deref())
+}
+
 fn generate_linux_driver_rust(request: &InitRequest) -> Result<i32> {
     let mut project = match prepare(request, "Makefile")? {
         Some(project) => project,
@@ -324,4 +336,6 @@ pub static LINUX_DRIVER_RUST: Stack = Stack {
     manual: LINUX_DRIVER_RUST_MANUAL,
     args: linux_driver_rust_args,
     generate: generate_linux_driver_rust,
+    detect: Some(detect_linux_driver_rust),
+    render: Some(render_linux_driver_rust),
 };

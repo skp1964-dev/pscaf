@@ -14,7 +14,12 @@ path = "src/main.rs"
 pscaf-cli = { path = "crates/pscaf-cli" }
 
 [workspace]
-members = ["crates/pscaf-core", "crates/pscaf-templates", "crates/pscaf-cli"]
+members = [
+    "crates/pscaf-core",
+    "crates/pscaf-templates",
+    "crates/pscaf-doctor",
+    "crates/pscaf-cli",
+]
 resolver = "2"
 
 [workspace.package]
@@ -25,5 +30,6 @@ repository = "https://github.com/skp1964-dev/pscaf"
 
 [workspace.dependencies]
 clap = "4.5"
-toml = "0.8"
+toml = { version = "0.8", features = ["preserve_order"] }
+serde_json = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

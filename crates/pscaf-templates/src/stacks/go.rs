@@ -65,6 +65,19 @@ fn go_args() -> Vec<ArgSpec> {
     ]
 }
 
+fn detect_go(root: &std::path::Path) -> bool {
+    root.join("go.mod").is_file()
+}
+
+fn render_go(p: &Project) -> Result<()> {
+    let go = p.go.clone();
+    let module = p
+        .go_module
+        .clone()
+        .unwrap_or_else(|| format!("example.com/{}", p.name));
+    write_go(p, &go, &module, p.go_service)
+}
+
 fn generate_go(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "go.mod")? else {
         return Ok(1);
@@ -275,4 +288,6 @@ pub static GO: Stack = Stack {
     manual: GO_MANUAL,
     args: go_args,
     generate: generate_go,
+    detect: Some(detect_go),
+    render: Some(render_go),
 };

@@ -41,6 +41,21 @@ fn python_c_ext_args() -> Vec<ArgSpec> {
     )]
 }
 
+fn detect_python_c_ext(root: &std::path::Path) -> bool {
+    let cmake = root.join("CMakeLists.txt");
+    if !cmake.is_file() {
+        return false;
+    }
+    match std::fs::read_to_string(&cmake) {
+        Ok(text) => text.contains("Python3") || text.contains("Python.h"),
+        Err(_) => false,
+    }
+}
+
+fn render_python_c_ext(p: &Project) -> Result<()> {
+    write_project(p, &p.cmake)
+}
+
 fn generate_python_c_ext(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "CMakeLists.txt")? else {
         return Ok(1);
@@ -180,4 +195,6 @@ pub static PYTHON_C_EXT: Stack = Stack {
     manual: PYTHON_C_EXT_MANUAL,
     args: python_c_ext_args,
     generate: generate_python_c_ext,
+    detect: Some(detect_python_c_ext),
+    render: Some(render_python_c_ext),
 };

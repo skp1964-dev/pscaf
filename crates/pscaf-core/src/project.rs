@@ -25,6 +25,18 @@ pub struct Project {
     pub options: Vec<(String, TomlValue)>,
     /// Local date, `YYYY-MM-DD`.
     pub today: String,
+    /// Stack-specific settings, mirroring the reference implementation's
+    /// attributes on `Project`. Used by generators and by doctor's renderer.
+    pub pm: String,
+    pub expo: bool,
+    pub sdk: Option<String>,
+    pub go: String,
+    pub go_module: Option<String>,
+    pub go_service: bool,
+    pub module_name: Option<String>,
+    pub kernel: Option<String>,
+    pub cmake: String,
+    pub rust: String,
 }
 
 impl Project {
@@ -48,7 +60,81 @@ impl Project {
             stack: None,
             options: Vec::new(),
             today: chrono::Local::now().format("%Y-%m-%d").to_string(),
+            pm: request.text("pm", "npm"),
+            expo: request.flag("expo"),
+            sdk: request.optional_text("sdk"),
+            go: request.text("go", "1.23"),
+            go_module: request.optional_text("module"),
+            go_service: request.flag("service"),
+            module_name: request.optional_text("module_name"),
+            kernel: request.optional_text("kernel"),
+            cmake: request.text("cmake", "3.28"),
+            rust: request.text("rust", "latest"),
         }
+    }
+
+    /// Apply stack options recovered from metadata or project files.
+    ///
+    /// Unknown keys are ignored, like the reference implementation's
+    /// `setattr` loop over a render-time project.
+    pub fn apply_options(&mut self, options: &std::collections::BTreeMap<String, toml::Value>) {
+        use toml::Value;
+        for (key, value) in options {
+            match key.as_str() {
+                "python" => set_string(&mut self.python, value),
+                "node" => set_string(&mut self.node, value),
+                "channels" => {
+                    if let Value::Array(items) = value {
+                        self.channels = items
+                            .iter()
+                            .filter_map(Value::as_str)
+                            .map(str::to_string)
+                            .collect();
+                    }
+                }
+                "pm" => set_string(&mut self.pm, value),
+                "expo" => {
+                    if let Value::Boolean(flag) = value {
+                        self.expo = *flag;
+                    }
+                }
+                "sdk" => {
+                    if let Value::String(text) = value {
+                        self.sdk = Some(text.clone());
+                    }
+                }
+                "go" => set_string(&mut self.go, value),
+                "go_module" => {
+                    if let Value::String(text) = value {
+                        self.go_module = Some(text.clone());
+                    }
+                }
+                "go_service" => {
+                    if let Value::Boolean(flag) = value {
+                        self.go_service = *flag;
+                    }
+                }
+                "module_name" => {
+                    if let Value::String(text) = value {
+                        self.module_name = Some(text.clone());
+                    }
+                }
+                "kernel" => {
+                    if let Value::String(text) = value {
+                        self.kernel = Some(text.clone());
+                    }
+                }
+                "cmake" => set_string(&mut self.cmake, value),
+                "rust" => set_string(&mut self.rust, value),
+                _ => {}
+            }
+        }
+    }
+}
+
+fn set_string(target: &mut String, value: &toml::Value) {
+    if let toml::Value::String(text) = value {
+        *target = text.clone();
     }
 }
 

@@ -39,6 +39,10 @@ fn c_args() -> Vec<ArgSpec> {
     )]
 }
 
+fn detect_c(root: &std::path::Path) -> bool {
+    root.join("CMakeLists.txt").is_file() && root.join("src/main.c").is_file()
+}
+
 fn generate_c(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "CMakeLists.txt")? else {
         return Ok(1);
@@ -55,6 +59,10 @@ fn generate_c(request: &InitRequest) -> Result<i32> {
     }
     summary_project(&project);
     Ok(0)
+}
+
+fn render_c(p: &Project) -> Result<()> {
+    write_project(p, &p.cmake)
 }
 
 fn summary_project(project: &Project) {
@@ -151,4 +159,6 @@ pub static C: Stack = Stack {
     manual: C_MANUAL,
     args: c_args,
     generate: generate_c,
+    detect: Some(detect_c),
+    render: Some(render_c),
 };

@@ -94,6 +94,21 @@ fn sanitize_module(name: &str) -> String {
         .collect()
 }
 
+fn detect_linux_driver_c(root: &std::path::Path) -> bool {
+    if !root.join("Kbuild").is_file() {
+        return false;
+    }
+    !root.join("src/lib.rs").exists()
+}
+
+fn render_linux_driver_c(p: &Project) -> Result<()> {
+    let module = p
+        .module_name
+        .clone()
+        .unwrap_or_else(|| sanitize_module(&p.name));
+    write_project(p, &module, p.kernel.as_deref())
+}
+
 fn generate_linux_driver_c(request: &InitRequest) -> Result<i32> {
     let mut project = match prepare(request, "Makefile")? {
         Some(project) => project,
@@ -275,4 +290,6 @@ pub static LINUX_DRIVER_C: Stack = Stack {
     manual: LINUX_DRIVER_C_MANUAL,
     args: linux_driver_c_args,
     generate: generate_linux_driver_c,
+    detect: Some(detect_linux_driver_c),
+    render: Some(render_linux_driver_c),
 };

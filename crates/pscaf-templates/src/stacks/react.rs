@@ -51,6 +51,10 @@ fn react_args() -> Vec<ArgSpec> {
     ]
 }
 
+fn detect_react(root: &std::path::Path) -> bool {
+    root.join("vite.config.ts").is_file()
+}
+
 fn generate_react(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "vite.config.ts")? else {
         return Ok(1);
@@ -368,4 +372,6 @@ pub static REACT: Stack = Stack {
     manual: REACT_MANUAL,
     args: react_args,
     generate: generate_react,
+    detect: Some(detect_react),
+    render: Some(write_react),
 };

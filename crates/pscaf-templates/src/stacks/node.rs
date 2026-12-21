@@ -40,6 +40,40 @@ fn node_args() -> Vec<ArgSpec> {
     }]
 }
 
+fn detect_node(root: &std::path::Path) -> bool {
+    if !root.join("package.json").is_file() {
+        return false;
+    }
+    if root.join("vite.config.ts").exists() || root.join("app.json").exists() {
+        return false;
+    }
+    if root.join("metro.config.js").exists() {
+        return false;
+    }
+    !root.join("tsconfig.json").exists()
+}
+
+fn detect_node_ts(root: &std::path::Path) -> bool {
+    if !root.join("package.json").is_file() {
+        return false;
+    }
+    if root.join("vite.config.ts").exists() || root.join("app.json").exists() {
+        return false;
+    }
+    if root.join("metro.config.js").exists() {
+        return false;
+    }
+    root.join("tsconfig.json").exists()
+}
+
+fn render_node(p: &Project) -> Result<()> {
+    write_node(p, false)
+}
+
+fn render_node_ts(p: &Project) -> Result<()> {
+    write_node(p, true)
+}
+
 fn generate_node(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "mise.toml")? else {
         return Ok(1);
@@ -327,6 +361,8 @@ pub static NODE: Stack = Stack {
     manual: NODE_MANUAL,
     args: node_args,
     generate: generate_node,
+    detect: Some(detect_node),
+    render: Some(render_node),
 };
 
 /// mise + node (TypeScript).
@@ -336,4 +372,6 @@ pub static NODE_TS: Stack = Stack {
     manual: NODE_TS_MANUAL,
     args: node_args,
     generate: generate_node_ts,
+    detect: Some(detect_node_ts),
+    render: Some(render_node_ts),
 };

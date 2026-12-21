@@ -126,6 +126,14 @@ fn pixi_python_spec(version: &str) -> String {
     }
 }
 
+fn detect_uv(root: &std::path::Path) -> bool {
+    root.join("pyproject.toml").is_file()
+}
+
+fn detect_pixi(root: &std::path::Path) -> bool {
+    root.join("pixi.toml").is_file()
+}
+
 fn generate_uv(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "mise.toml")? else {
         return Ok(1);
@@ -715,6 +723,8 @@ pub static UV: Stack = Stack {
     manual: UV_MANUAL,
     args: python_args,
     generate: generate_uv,
+    detect: Some(detect_uv),
+    render: Some(write_uv),
 };
 
 /// mise + pixi (conda-forge packages, ML stacks).
@@ -724,4 +734,6 @@ pub static PIXI: Stack = Stack {
     manual: PIXI_MANUAL,
     args: pixi_args,
     generate: generate_pixi,
+    detect: Some(detect_pixi),
+    render: Some(write_pixi),
 };

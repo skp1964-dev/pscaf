@@ -1,0 +1,14 @@
+[package]
+name = "pscaf-doctor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Diagnostics and safe repair for pscaf projects"
+
+[dependencies]
+pscaf-core = { path = "../pscaf-core" }
+pscaf-templates = { path = "../pscaf-templates" }
+toml.workspace = true
+serde_json.workspace = true
+chrono.workspace = true

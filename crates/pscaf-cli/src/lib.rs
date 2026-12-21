@@ -77,10 +77,15 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
             }
             0
         }
-        Some(("doctor", _)) => {
-            eprintln!("Error: doctor is not implemented yet");
-            1
-        }
+        Some(("doctor", sub)) => pscaf_doctor::run_doctor(&pscaf_doctor::DoctorArgs {
+            path: sub
+                .get_one::<String>("path")
+                .cloned()
+                .unwrap_or_else(|| ".".to_string()),
+            stack: sub.get_one::<String>("stack").cloned(),
+            fix: sub.get_flag("fix"),
+            yes: sub.get_flag("yes"),
+        }),
         Some(("help", sub)) => {
             let topic: Vec<String> = sub
                 .get_many::<String>("topic")

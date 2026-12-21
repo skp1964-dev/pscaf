@@ -39,6 +39,14 @@ fn cpp_args() -> Vec<ArgSpec> {
     )]
 }
 
+fn detect_cpp(root: &std::path::Path) -> bool {
+    root.join("CMakeLists.txt").is_file() && root.join("src/main.cpp").is_file()
+}
+
+fn render_cpp(p: &Project) -> Result<()> {
+    write_project(p, &p.cmake)
+}
+
 fn generate_cpp(request: &InitRequest) -> Result<i32> {
     let Some(mut project) = prepare(request, "CMakeLists.txt")? else {
         return Ok(1);
@@ -154,4 +162,6 @@ pub static CPP: Stack = Stack {
     manual: CPP_MANUAL,
     args: cpp_args,
     generate: generate_cpp,
+    detect: Some(detect_cpp),
+    render: Some(render_cpp),
 };

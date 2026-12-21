@@ -10,3 +10,4 @@ description = "Command line interface for pscaf"
 clap.workspace = true
 pscaf-core = { path = "../pscaf-core" }
 pscaf-templates = { path = "../pscaf-templates" }
+pscaf-doctor = { path = "../pscaf-doctor" }
