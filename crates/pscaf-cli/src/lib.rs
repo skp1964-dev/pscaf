@@ -138,6 +138,7 @@ fn dispatch(matches: &ArgMatches, registry: &Registry) -> i32 {
             force: sub.get_flag("force"),
             yes: sub.get_flag("yes"),
             prune: sub.get_flag("prune"),
+            interactive: sub.get_flag("interactive"),
         }),
         Some(("undo", sub)) => update::run_undo(
             sub.get_one::<String>("path")
@@ -503,6 +504,12 @@ fn build_command(registry: &Registry) -> Command {
                 )
                 .arg(Arg::new("force").long("force").action(ArgAction::SetTrue))
                 .arg(Arg::new("prune").long("prune").action(ArgAction::SetTrue))
+                .arg(
+                    Arg::new("interactive")
+                        .short('i')
+                        .long("interactive")
+                        .action(ArgAction::SetTrue),
+                )
                 .arg(
                     Arg::new("yes")
                         .short('y')

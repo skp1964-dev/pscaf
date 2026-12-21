@@ -721,8 +721,8 @@ The Python implementation remains the reference until Phase 6.
   generators are available as opt-in init flags (`--lifecycle`, `--ci`,
   `--desktop`, `--completions`, `--autostart`) so default output stays
   parity-exact. The update policy now covers conflict refusal,
-  `--force`, `--dry-run`, `--prune` and executable-bit repair;
-  interactive per-file resolution remains.)
+  `--force`, `--dry-run`, `--prune`, `--interactive` per-file
+  resolution and executable-bit repair.)
 
 ### Phase 3 — Plugin ecosystem and external plugins (2–3 weeks)
 

@@ -27,6 +27,57 @@ pub struct UpdateArgs {
     pub yes: bool,
     /// Remove managed files that the template no longer produces.
     pub prune: bool,
+    /// Ask per conflicting file instead of failing.
+    pub interactive: bool,
+}
+
+/// What to do with one user-modified file during an interactive update.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConflictDecision {
+    Overwrite,
+    Keep,
+    Abort,
+}
+
+/// Source of conflict decisions; tests substitute a scripted one.
+pub trait ConflictResolver {
+    fn resolve(&mut self, path: &str) -> ConflictDecision;
+}
+
+/// Parse one answer; `None` asks again.
+pub fn parse_decision(answer: &str) -> Option<ConflictDecision> {
+    match answer.trim().to_lowercase().as_str() {
+        "" | "k" | "keep" | "n" | "no" => Some(ConflictDecision::Keep),
+        "o" | "overwrite" | "y" | "yes" => Some(ConflictDecision::Overwrite),
+        "a" | "abort" => Some(ConflictDecision::Abort),
+        _ => None,
+    }
+}
+
+/// Ask on stdin; `--yes` or end of input keeps the file.
+pub struct StdinResolver {
+    pub yes: bool,
+}
+
+impl ConflictResolver for StdinResolver {
+    fn resolve(&mut self, path: &str) -> ConflictDecision {
+        if self.yes {
+            return ConflictDecision::Keep;
+        }
+        loop {
+            print!("  CONFLICT {path} [o]verwrite / [k]eep / [a]bort? ");
+            let _ = std::io::Write::flush(&mut std::io::stdout());
+            let mut answer = String::new();
+            match std::io::BufRead::read_line(&mut std::io::stdin().lock(), &mut answer) {
+                Ok(0) | Err(_) => return ConflictDecision::Keep,
+                Ok(_) => {
+                    if let Some(decision) = parse_decision(&answer) {
+                        return decision;
+                    }
+                }
+            }
+        }
+    }
 }
 
 fn resolve_root(path: &str) -> Result<PathBuf, String> {
@@ -66,6 +117,20 @@ fn manifest_mode(mode: u32) -> String {
     }
 }
 
+struct PendingConflict {
+    rel: String,
+    action: PendingAction,
+}
+
+enum PendingAction {
+    Write {
+        content: String,
+        mode: u32,
+        entry: ManagedFile,
+    },
+    Remove,
+}
+
 fn apply_plan(plan: &Plan, root: &std::path::Path, force: bool) -> Result<(), String> {
     match plan.apply(
         root,
@@ -86,7 +151,12 @@ fn apply_plan(plan: &Plan, root: &std::path::Path, force: bool) -> Result<(), St
 
 /// Run `pscaf update` and return the exit code.
 pub fn run_update(args: &UpdateArgs) -> i32 {
-    let _ = args.yes;
+    let mut resolver = StdinResolver { yes: args.yes };
+    run_update_with(args, &mut resolver)
+}
+
+/// Run `pscaf update` with a caller-supplied conflict resolver.
+pub fn run_update_with(args: &UpdateArgs, resolver: &mut dyn ConflictResolver) -> i32 {
     let root = match resolve_root(&args.path) {
         Ok(root) => root,
         Err(error) => {
@@ -197,7 +267,7 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
 
     let mut manifest = previous.clone();
     let mut plan = Plan::default();
-    let mut conflicts = Vec::new();
+    let mut conflicts: Vec<PendingConflict> = Vec::new();
     let mut changed = Vec::new();
 
     for (rel, (content, mode)) in &expected {
@@ -283,7 +353,14 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
                     },
                 );
             }
-            Some(_) => conflicts.push(rel.clone()),
+            Some(_) => conflicts.push(PendingConflict {
+                rel: rel.clone(),
+                action: PendingAction::Write {
+                    content: content.clone(),
+                    mode: *mode,
+                    entry: entry.clone(),
+                },
+            }),
         }
     }
 
@@ -312,9 +389,68 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
                 manifest.files.remove(&rel);
                 changed.push(rel);
             } else {
-                conflicts.push(rel);
+                conflicts.push(PendingConflict {
+                    rel: rel.clone(),
+                    action: PendingAction::Remove,
+                });
             }
         }
+    }
+
+    let mut unresolved: Vec<String> = Vec::new();
+    if !conflicts.is_empty() {
+        if args.interactive {
+            for conflict in conflicts {
+                match resolver.resolve(&conflict.rel) {
+                    ConflictDecision::Overwrite => match conflict.action {
+                        PendingAction::Write {
+                            content,
+                            mode,
+                            entry,
+                        } => {
+                            plan.ops.push(PlanOp::Write {
+                                path: PathBuf::from(&conflict.rel),
+                                content: content.clone(),
+                                mode: Some(mode),
+                            });
+                            changed.push(conflict.rel.clone());
+                            manifest.files.insert(
+                                conflict.rel,
+                                ManagedFile {
+                                    sha256: sha256(content.as_bytes()),
+                                    mode: manifest_mode(mode),
+                                    ..entry
+                                },
+                            );
+                        }
+                        PendingAction::Remove => {
+                            plan.ops.push(PlanOp::Remove {
+                                path: PathBuf::from(&conflict.rel),
+                            });
+                            changed.push(conflict.rel.clone());
+                            manifest.files.remove(&conflict.rel);
+                        }
+                    },
+                    ConflictDecision::Keep => {}
+                    ConflictDecision::Abort => {
+                        println!("Aborted.");
+                        return 1;
+                    }
+                }
+            }
+        } else {
+            unresolved = conflicts
+                .iter()
+                .map(|conflict| conflict.rel.clone())
+                .collect();
+        }
+    }
+    if !unresolved.is_empty() {
+        for rel in &unresolved {
+            println!("  CONFLICT {rel} (modified; use --force to overwrite)");
+        }
+        println!("No files were changed.");
+        return 1;
     }
 
     let manifest_changed = manifest != previous;
@@ -323,14 +459,6 @@ pub fn run_update(args: &UpdateArgs) -> i32 {
             path: PathBuf::from(MANIFEST_PATH),
             content: manifest.render(),
         });
-    }
-
-    if !conflicts.is_empty() {
-        for rel in &conflicts {
-            println!("  CONFLICT {rel} (modified; use --force to overwrite)");
-        }
-        println!("No files were changed.");
-        return 1;
     }
 
     if plan.is_empty() {
@@ -438,6 +566,17 @@ mod tests {
             force: false,
             yes: true,
             prune: false,
+            interactive: false,
+        }
+    }
+
+    struct ScriptedResolver {
+        decisions: std::collections::VecDeque<ConflictDecision>,
+    }
+
+    impl ConflictResolver for ScriptedResolver {
+        fn resolve(&mut self, _path: &str) -> ConflictDecision {
+            self.decisions.pop_front().unwrap_or(ConflictDecision::Keep)
         }
     }
 
@@ -527,5 +666,51 @@ mod tests {
             .unwrap()
             .files
             .contains_key("extra.txt"));
+    }
+
+    #[test]
+    fn parses_conflict_answers() {
+        assert_eq!(parse_decision("o"), Some(ConflictDecision::Overwrite));
+        assert_eq!(parse_decision("KEEP"), Some(ConflictDecision::Keep));
+        assert_eq!(parse_decision("a"), Some(ConflictDecision::Abort));
+        assert_eq!(parse_decision(""), Some(ConflictDecision::Keep));
+        assert_eq!(parse_decision("nope"), None);
+    }
+
+    #[test]
+    fn interactive_resolution_overwrites_keeps_or_aborts() {
+        let temp = Temp::new();
+        let root = temp.path().join("demo");
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(
+            root.join("mise.toml"),
+            "[_.pscaf]\nstack = \"uv\"\nschema = 1\n",
+        )
+        .unwrap();
+        assert_eq!(run_update(&args(&root)), 0);
+        assert_eq!(run_update(&args(&root)), 0);
+        let readme = root.join("README.md");
+        let mut interactive = args(&root);
+        interactive.interactive = true;
+
+        std::fs::write(&readme, "user edit\n").unwrap();
+        let mut resolver = ScriptedResolver {
+            decisions: [ConflictDecision::Overwrite].into(),
+        };
+        assert_eq!(run_update_with(&interactive, &mut resolver), 0);
+        assert_ne!(std::fs::read_to_string(&readme).unwrap(), "user edit\n");
+
+        std::fs::write(&readme, "another edit\n").unwrap();
+        let mut resolver = ScriptedResolver {
+            decisions: [ConflictDecision::Keep].into(),
+        };
+        assert_eq!(run_update_with(&interactive, &mut resolver), 0);
+        assert_eq!(std::fs::read_to_string(&readme).unwrap(), "another edit\n");
+
+        let mut resolver = ScriptedResolver {
+            decisions: [ConflictDecision::Abort].into(),
+        };
+        assert_eq!(run_update_with(&interactive, &mut resolver), 1);
+        assert_eq!(std::fs::read_to_string(&readme).unwrap(), "another edit\n");
     }
 }

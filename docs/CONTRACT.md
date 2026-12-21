@@ -242,12 +242,15 @@ parity cases still pass without them.
 - `init ... --completions`: writes `completions/<name>.bash`.
 - `init ... --autostart`: writes a desktop autostart entry and a systemd
   user unit under `packaging/`.
-- `update [<path>] [--stack <name>] [--dry-run] [--force] [--prune]`:
-  refreshes managed files using the ownership manifest (D-20), repairs
-  lost executable bits and refuses user-modified files without
-  `--force`. `--prune` also removes managed files the template no
-  longer produces (only when unchanged since the manifest, or with
-  `--force`). The first run only bootstraps `.pscaf/manifest.jsonc`.
+- `update [<path>] [--stack <name>] [--dry-run] [--force] [--prune]
+  [--interactive]`: refreshes managed files using the ownership manifest
+  (D-20), repairs lost executable bits and refuses user-modified files
+  without `--force`. `--prune` also removes managed files the template
+  no longer produces (only when unchanged since the manifest, or with
+  `--force`). `--interactive` asks per conflicting file
+  (`[o]verwrite / [k]eep / [a]bort`; end of input keeps; `--yes` keeps
+  without asking). The first run only bootstraps
+  `.pscaf/manifest.jsonc`.
 - `undo [<path>]`: restores the last `update`/`apply` from the journal in
   `.pscaf/journal/`.
 - `plugin check <path>`: loads a plugin manifest (`plugin.jsonc` or a
