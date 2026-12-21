@@ -714,6 +714,12 @@ The Python implementation remains the reference until Phase 6.
 - **Exit:** doctor parity on all fixtures; update idempotent and
   reversible; lifecycle tasks work in generated sample projects; packaging
   verified with lintian where available.
+  (Progress 2026-12-21: doctor parity is done for all 50 Phase 2 fixtures
+  and the Plan/apply engine with journal and `undo` is implemented in
+  `pscaf-core` with tests. The ownership manifest and the `update`/`undo`
+  CLI still need an owner decision on where the manifest is introduced,
+  because writing it from `init` would break the frozen byte-exact
+  parity contract.)
 
 ### Phase 3 — Plugin ecosystem and external plugins (2–3 weeks)
 
