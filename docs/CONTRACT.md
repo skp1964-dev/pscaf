@@ -370,3 +370,8 @@ JSON-RPC. Those shapes remain as specified in `docs/DESIGN.md`
 (Appendix A and §§5, 7) and become frozen with conformance fixtures in
 Phase 3 (plugin contract) and Phase 5 (agent/MCP tool schemas), per their
 phase exit criteria.
+
+Implemented so far in Rust (not yet frozen: no conformance fixture set):
+the plugin manifest v1 validator, discovery and lockfile, and the
+JSON-RPC 2.0 stdio hook client (`hello`/`ready`, `invoke`,
+`shutdown`, per-request timeout from the manifest's `timeoutMs`).

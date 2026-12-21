@@ -16,6 +16,6 @@ pub use ownership::{
     sha256, Error, FileKind, ManagedFile, OwnershipManifest, Result, TemplateRef, MANIFEST_PATH,
 };
 pub use plugin::{
-    check_paths, validate_manifest, HostInfo, PluginError, PluginManifest, KNOWN_CAPABILITIES,
-    MANIFEST_SCHEMA,
+    check_paths, validate_manifest, HookSpec, HostInfo, PluginError, PluginManifest,
+    KNOWN_CAPABILITIES, MANIFEST_SCHEMA,
 };

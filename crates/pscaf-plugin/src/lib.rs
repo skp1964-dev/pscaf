@@ -6,6 +6,8 @@
 //! Duplicate ids are rejected: a project-local plugin cannot silently
 //! shadow an earlier one.
 
+pub mod hooks;
+
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 

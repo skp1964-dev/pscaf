@@ -735,8 +735,11 @@ The Python implementation remains the reference until Phase 6.
   `pscafng plugin check/list/info/lock/scaffold` expose it,
   `.pscaf/plugins.lock.jsonc` pins manifest digests (changed plugins
   are rejected until re-locked), and `plugin scaffold` generates a
-  plugin project that `plugin check` accepts. Bundled plugin discovery
-  and moving the 14 stack generators behind manifests remain.)
+  plugin project that `plugin check` accepts. `pscaf-plugin-sdk`
+  defines the JSON-RPC wire types and `pscaf-plugin::hooks` implements
+  the stdio hook client (hello/ready handshake, invoke, timeouts).
+  Bundled plugin discovery and moving the 14 stack generators behind
+  manifests remain.)
 - Add executable hook protocol (JSON-RPC stdio) + SDK + conformance kit.
 - Implement external discovery, lockfile, compatibility preflight,
   `plugin list/info/check/scaffold`.

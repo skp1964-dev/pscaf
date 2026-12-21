@@ -33,8 +33,11 @@ Working rules for contributors and AI agents in this repository
   as `pscafng plugin check/list/info/lock/scaffold`. The lockfile
   (`.pscaf/plugins.lock.jsonc`) pins manifest digests and discovery
   rejects changed plugins until re-locked; `scaffold` generates a
-  plugin that `check` accepts. Bundled plugin discovery and the
-  migration of the 14 stacks to plugin manifests are next.
+  plugin that `check` accepts. `pscaf-plugin-sdk` holds the JSON-RPC
+  wire types and `pscaf-plugin::hooks` the stdio hook client
+  (hello/ready handshake, capability invoke, timeouts). Bundled plugin
+  discovery and the migration of the 14 stacks to plugin manifests are
+  next.
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

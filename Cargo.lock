@@ -387,7 +387,17 @@ name = "pscaf-plugin"
 version = "2.0.0"
 dependencies = [
  "pscaf-manifest",
+ "pscaf-plugin-sdk",
  "semver",
+ "serde_json",
+]
+
+[[package]]
+name = "pscaf-plugin-sdk"
+version = "2.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
