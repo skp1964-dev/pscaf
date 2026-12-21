@@ -740,8 +740,9 @@ The Python implementation remains the reference until Phase 6.
   defines the JSON-RPC wire types and `pscaf-plugin::hooks` implements
   the stdio hook client (hello/ready handshake, invoke, timeouts).
   `pscaf-plugin-testkit` starts the conformance kit with manifest,
-  Plan-safety/idempotence and handshake helpers; capability goldens,
-  migration matrices and the cross-version host matrix remain.
+  Plan-safety/idempotence, hook-handshake, capability round-trip and
+  host-version matrix helpers; golden fixture data and the migration
+  matrix remain.
   `pscaf-templates` has a deterministic template renderer and bundled
   discovery loads `plugins/stack-cargo/plugin.jsonc` and
   `plugins/stack-node/plugin.jsonc`; the cargo, node/node-ts, react and

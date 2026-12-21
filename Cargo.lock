@@ -408,6 +408,7 @@ dependencies = [
  "pscaf-core",
  "pscaf-manifest",
  "pscaf-plugin",
+ "serde_json",
 ]
 
 [[package]]

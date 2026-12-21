@@ -13,6 +13,7 @@ use std::path::{Component, Path, PathBuf};
 use pscaf_core::{ApplyOptions, ApplyStatus, Plan};
 use pscaf_manifest::{validate_manifest, HookSpec, HostInfo, PluginManifest};
 use pscaf_plugin::hooks::HookClient;
+use serde_json::Value;
 
 /// A self-deleting temporary directory for conformance runs.
 pub struct TempDir {
@@ -180,6 +181,54 @@ pub fn assert_plan_applies_idempotently(plan: &Plan) {
     pscaf_core::undo_last(temp.path(), None).expect("undo first");
 }
 
+/// Check a manifest against several host versions.
+///
+/// Returns `(version, result)` in the given order; the result is the
+/// validation error message when incompatible.
+pub fn manifest_host_matrix(text: &str, versions: &[&str]) -> Vec<(String, Result<(), String>)> {
+    let manifest = PluginManifest::parse(text).expect("manifest parses");
+    versions
+        .iter()
+        .map(|version| {
+            let host = host(version);
+            (
+                version.to_string(),
+                validate_manifest(&manifest, &host)
+                    .map(|_| ())
+                    .map_err(|error| error.to_string()),
+            )
+        })
+        .collect()
+}
+
+/// Invoke a capability and compare the output with `expected`.
+pub fn assert_capability_roundtrip(
+    spec: &HookSpec,
+    root: &Path,
+    capability: &str,
+    input: Value,
+    expected: Value,
+) {
+    let mut client = HookClient::start(spec, root).expect("handshake succeeds");
+    let output = client
+        .invoke(capability, "1.0", input)
+        .expect("capability succeeds");
+    assert_eq!(output, expected);
+    client.shutdown().expect("shutdown succeeds");
+}
+
+/// Invoke a capability and assert it fails, mentioning `expected`.
+pub fn assert_capability_fails(spec: &HookSpec, root: &Path, capability: &str, expected: &str) {
+    let mut client = HookClient::start(spec, root).expect("handshake succeeds");
+    match client.invoke(capability, "1.0", Value::Null) {
+        Ok(output) => panic!("capability unexpectedly succeeded: {output}"),
+        Err(error) => assert!(
+            error.to_string().contains(expected),
+            "expected error containing {expected:?}, got {error}"
+        ),
+    }
+}
+
 /// Assert the hook handshake succeeds and the hook shuts down.
 pub fn assert_handshake_ok(spec: &HookSpec, root: &Path) {
     let client = HookClient::start(spec, root).expect("handshake succeeds");
@@ -278,6 +327,53 @@ mod tests {
             protocol: "1.0".to_string(),
             timeout_ms,
         }
+    }
+
+    const CAPABILITY_HOOK: &str = r#"#!/bin/sh
+read line
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"result":{"protocol":"1.0","pluginId":"dev.pscaf.test","capabilities":["doctor"]}}'
+read line
+read line
+printf '%s\n' '{"jsonrpc":"2.0","id":2,"result":{"ok":true,"output":{"echo":"hi"}}}'
+read line
+printf '%s\n' '{"jsonrpc":"2.0","id":3,"result":{}}'
+"#;
+
+    const FAILING_HOOK: &str = r#"#!/bin/sh
+read line
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"result":{"protocol":"1.0","pluginId":"dev.pscaf.test","capabilities":["doctor"]}}'
+read line
+read line
+printf '%s\n' '{"jsonrpc":"2.0","id":2,"result":{"ok":false}}'
+"#;
+
+    #[test]
+    fn capability_assertions() {
+        let temp = TempDir::new("pscaf-capability-conformance").unwrap();
+        let hook = write_hook(temp.path(), CAPABILITY_HOOK);
+        assert_capability_roundtrip(
+            &spec(&hook, 5000),
+            temp.path(),
+            "doctor",
+            serde_json::json!({ "path": "." }),
+            serde_json::json!({ "echo": "hi" }),
+        );
+        let failing = write_hook(temp.path(), FAILING_HOOK);
+        assert_capability_fails(
+            &spec(&failing, 5000),
+            temp.path(),
+            "doctor",
+            "reported failure",
+        );
+    }
+
+    #[test]
+    fn host_matrix_checks_versions() {
+        let results = manifest_host_matrix(MANIFEST, &["2.0.0", "2.5.0", "3.0.0"]);
+        assert_eq!(results.len(), 3);
+        assert!(results[0].1.is_ok());
+        assert!(results[1].1.is_ok());
+        assert!(results[2].1.is_err());
     }
 
     #[test]
