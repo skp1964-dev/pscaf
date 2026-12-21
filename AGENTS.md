@@ -23,8 +23,10 @@ Working rules for contributors and AI agents in this repository
   with journal and undo lives in `pscaf-core`; `pscaf-manifest` owns the
   JSONC ownership manifest, and `pscafng update` (lazy bootstrap,
   `--dry-run`, `--force`) and `pscafng undo` build on top of them
-  (D-20). The remaining Phase 2 work is the lifecycle generators and
-  the wider update policy.
+  (D-20). The lifecycle generators are available as opt-in flags
+  (`--lifecycle`, `--ci`, `--desktop`, `--completions`, `--autostart`);
+  default init output is unchanged, so parity still passes
+  (see `docs/CONTRACT.md` §2.6).
 - During development the Rust executable is built as `pscafng` (Cargo
   package `pscaf`) so it cannot collide with the frozen reference
   `pscaf` binary; rename the executable back to `pscaf` only at the

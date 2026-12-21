@@ -717,8 +717,11 @@ The Python implementation remains the reference until Phase 6.
   (Progress 2026-12-21: doctor parity is done for all 50 Phase 2 fixtures;
   the Plan/apply engine with journal and `undo` is implemented in
   `pscaf-core` with tests; `pscaf-manifest` and the `update`/`undo`
-  commands exist with the lazy-manifest policy of D-20. Lifecycle
-  generators remain.)
+  commands exist with the lazy-manifest policy of D-20. The lifecycle
+  generators are available as opt-in init flags (`--lifecycle`, `--ci`,
+  `--desktop`, `--completions`, `--autostart`) so default output stays
+  parity-exact; the wider update policy and interactive resolution
+  remain.)
 
 ### Phase 3 — Plugin ecosystem and external plugins (2–3 weeks)
 

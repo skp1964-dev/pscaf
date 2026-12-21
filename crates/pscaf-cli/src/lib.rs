@@ -151,6 +151,11 @@ fn build_request(matches: &ArgMatches, stack: &Stack) -> InitRequest {
         envrc: matches.get_flag("envrc"),
         pkg: matches.get_one::<String>("pkg").cloned(),
         yes: matches.get_flag("yes"),
+        lifecycle: matches.get_flag("lifecycle"),
+        ci: matches.get_flag("ci"),
+        desktop: matches.get_flag("desktop"),
+        completions: matches.get_flag("completions"),
+        autostart: matches.get_flag("autostart"),
         values,
     }
 }
@@ -335,6 +340,36 @@ fn build_command(registry: &Registry) -> Command {
                     .value_name("PKG")
                     .num_args(1)
                     .help("Generate packaging support (deb, future: appimage, flatpak)"),
+            )
+            .arg(
+                Arg::new("lifecycle")
+                    .long("lifecycle")
+                    .action(ArgAction::SetTrue)
+                    .help("Generate lifecycle files (AGENTS.md, Makefile, CI, VERSION, version/release scripts)"),
+            )
+            .arg(
+                Arg::new("ci")
+                    .long("ci")
+                    .action(ArgAction::SetTrue)
+                    .help("Generate a GitHub Actions CI workflow"),
+            )
+            .arg(
+                Arg::new("desktop")
+                    .long("desktop")
+                    .action(ArgAction::SetTrue)
+                    .help("Generate desktop integration files"),
+            )
+            .arg(
+                Arg::new("completions")
+                    .long("completions")
+                    .action(ArgAction::SetTrue)
+                    .help("Generate bash completions"),
+            )
+            .arg(
+                Arg::new("autostart")
+                    .long("autostart")
+                    .action(ArgAction::SetTrue)
+                    .help("Generate autostart and systemd user unit files"),
             )
             .arg(
                 Arg::new("yes")

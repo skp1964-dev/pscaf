@@ -37,6 +37,12 @@ pub struct Project {
     pub kernel: Option<String>,
     pub cmake: String,
     pub rust: String,
+    /// Opt-in lifecycle extras.
+    pub lifecycle: bool,
+    pub ci: bool,
+    pub desktop: bool,
+    pub completions: bool,
+    pub autostart: bool,
 }
 
 impl Project {
@@ -70,6 +76,11 @@ impl Project {
             kernel: request.optional_text("kernel"),
             cmake: request.text("cmake", "3.28"),
             rust: request.text("rust", "latest"),
+            lifecycle: request.lifecycle,
+            ci: request.ci,
+            desktop: request.desktop,
+            completions: request.completions,
+            autostart: request.autostart,
         }
     }
 

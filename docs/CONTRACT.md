@@ -226,6 +226,31 @@ in `fixtures/golden/help/stacks/result.json`.
   fixer removes every `[_.pscaf*]`/`[_.prj*]` section and writes a
   canonical `[_.pscaf]` block.
 
+### 2.6 Rust-only opt-in extensions
+
+The Rust CLI adds commands and flags the reference does not have. They are
+off by default, so every frozen behaviour above is unchanged and all
+parity cases still pass without them.
+
+- `init ... --lifecycle`: writes `AGENTS.md`, `Makefile`, `VERSION`,
+  `scripts/sync-version`, `scripts/release-check`, a GitHub Actions CI
+  workflow and `[tasks.version]`/`[tasks.release-check]` in
+  `mise.toml`.
+- `init ... --ci`: writes only the CI workflow.
+- `init ... --desktop`: writes `packaging/desktop/<name>.desktop` and an
+  SVG icon.
+- `init ... --completions`: writes `completions/<name>.bash`.
+- `init ... --autostart`: writes a desktop autostart entry and a systemd
+  user unit under `packaging/`.
+- `update [<path>] [--stack <name>] [--dry-run] [--force]`: refreshes
+  managed files using the ownership manifest (D-20). The first run only
+  bootstraps `.pscaf/manifest.jsonc`.
+- `undo [<path>]`: restores the last `update`/`apply` from the journal in
+  `.pscaf/journal/`.
+
+These extensions have no reference golden fixtures; their behaviour is
+covered by Rust unit and integration tests instead.
+
 ## 3. Project metadata
 
 - Location: `mise.toml`, under the TOML root table `[_.pscaf]`.

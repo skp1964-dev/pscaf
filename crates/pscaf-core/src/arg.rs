@@ -105,6 +105,16 @@ pub struct InitRequest {
     pub pkg: Option<String>,
     /// Non-interactive mode.
     pub yes: bool,
+    /// Generate the lifecycle set (AGENTS.md, Makefile, CI, VERSION, scripts).
+    pub lifecycle: bool,
+    /// Generate a CI workflow.
+    pub ci: bool,
+    /// Generate desktop integration files.
+    pub desktop: bool,
+    /// Generate shell completions.
+    pub completions: bool,
+    /// Generate autostart/systemd files.
+    pub autostart: bool,
     /// Stack-specific values keyed by [`ArgSpec::id`].
     pub values: BTreeMap<String, ArgValue>,
 }
