@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Validate PlantUML diagrams embedded in docs/DESIGN.md without rendering.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+doc="${1:-$root/docs/DESIGN.md}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+awk -v dir="$tmp" '
+  /^```plantuml[[:space:]]*$/ { inblock = 1; n++; file = sprintf("%s/diagram-%02d.puml", dir, n); next }
+  /^```[[:space:]]*$/ && inblock { inblock = 0; next }
+  inblock { print > file }
+' "$doc"
+
+count=$(find "$tmp" -name 'diagram-*.puml' | wc -l)
+if [ "$count" -eq 0 ]; then
+  echo "No PlantUML diagrams found in $doc" >&2
+  exit 1
+fi
+
+run_plantuml() {
+  local jar="${PLANTUML_JAR:-}"
+  if [ -z "$jar" ]; then
+    if command -v plantuml >/dev/null 2>&1; then
+      plantuml -failfast2 -checkonly "$@"
+      return
+    fi
+    jar="$(find "${HOME}/.vscode/extensions" "${HOME}/.rscode/extensions" \
+      -maxdepth 3 -name plantuml.jar 2>/dev/null | head -n 1 || true)"
+  fi
+  if [ -z "$jar" ] || [ ! -f "$jar" ]; then
+    echo "PlantUML not found: set PLANTUML_JAR or install plantuml" >&2
+    exit 2
+  fi
+  command -v java >/dev/null 2>&1 || { echo "java not found" >&2; exit 2; }
+  java -jar "$jar" -failfast2 -checkonly "$@"
+}
+
+run_plantuml "$tmp"/diagram-*.puml
+echo "Validated $count PlantUML diagrams in $doc"
