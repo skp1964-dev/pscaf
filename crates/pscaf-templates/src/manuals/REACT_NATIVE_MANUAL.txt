@@ -1,0 +1,138 @@
+PSCAF-INIT-REACT-NATIVE(1)  User Commands  PSCAF-INIT-REACT-NATIVE(1)
+
+NAME
+    pscaf init react-native - React Native project with mise (CLI or Expo)
+
+SYNOPSIS
+    pscaf init react-native [<name>] [-n <ver>] [--expo] [--sdk <ver>]
+        [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Creates a React Native project. By default it uses the bare React Native CLI
+    layout; pass --expo for the Expo managed workflow. Templates are written
+    directly, without running react-native init or create-expo-app.
+
+    Generated layout:
+
+      mise.toml           tools (node), env, tasks
+      package.json        metadata, dependencies, scripts
+      tsconfig.json       TypeScript config
+      babel.config.js     Babel preset config
+      CLI: metro.config.js, index.js, App.tsx, app.json
+      Expo: app.json (expo), package.json (expo deps)
+      .env.example        documented local variables
+      .gitignore          Node + editor ignores
+      README.md           quick start
+      scripts/hello       executable sample (on PATH)
+      .envrc              optional direnv hook (--envrc only)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    -n, --node <ver>            Node.js version pinned in mise.toml. Default:
+                                22.
+    --expo                      Use the Expo managed workflow instead of React
+                                Native CLI.
+    --sdk <ver>                 Expo SDK version (only with --expo; default
+                                latest).
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Generate .envrc if it does not already exist.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing package.json.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (node).
+    4. npm install, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run install            npm install
+    mise run start              npm start
+    mise run android            npm run android
+    mise run ios                npm run ios
+    mise run build              npx tsc --noEmit
+    mise run build-debug        npx tsc --noEmit
+    mise run build-release      npx tsc --noEmit
+    mise run run                npx tsc --noEmit
+    mise run test               npm test
+    mise run lint               npm run lint
+    mise run package            npm pack
+    mise run clean              remove node_modules and build artifacts
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "react-native"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        node = "22"
+        expo = false
+        sdk = "latest"  # only with --expo
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - package.json is valid JSON with react-native (and expo for --expo)
+      - app.json is valid JSON with the expected keys
+      - Expo and CLI layouts are checked against the recorded options
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Bare React Native CLI:
+        pscaf init react-native app
+
+    Expo managed workflow:
+        pscaf init react-native app --expo
+
+    Expo with pinned SDK, skipping stack setup:
+        pscaf init react-native app --expo --sdk 52 --no-venv
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    direnv                      optional; activates .envrc on cd
+    npm                         dependency installation
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    mise.toml, package.json, tsconfig.json, babel.config.js, app.json,
+    App.tsx/index.js (CLI), .env.example, .gitignore, README.md, scripts/,
+    optional .envrc.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init react -h, pscaf doctor -h, pscaf stacks,
+    react-native(1), node(1), npm(1), mise(1)
+
+PSCAF-INIT-REACT-NATIVE(1) 0.1.0 2026-12-16 PSCAF-INIT-REACT-NATIVE(1)

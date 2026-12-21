@@ -1,0 +1,76 @@
+PSCAF-DOCTOR(1)                  User Commands                 PSCAF-DOCTOR(1)
+
+NAME
+    pscaf doctor - diagnose and safely repair a pscaf project
+
+SYNOPSIS
+    pscaf doctor [<path>] [--stack <name>] [--fix] [-y]
+
+DESCRIPTION
+    Inspects an existing project directory, detects the stack that created
+    it (from [_.pscaf] metadata in mise.toml, or from project files), and
+    runs stack-specific integrity checks. The stack can be forced with
+    --stack <name>.
+
+    Detection is fault tolerant: a missing or malformed mise.toml does
+    not prevent file-based detection, and [_.pscaf] metadata is still read
+    when the rest of the file has errors.
+
+    Without --fix, doctor only reports issues and exits non-zero when
+    errors are found. With --fix it repairs safe problems: recreates
+    missing generated files without overwriting existing ones, restores
+    missing mise tasks, fixes script permissions and restores or corrects
+    [_.pscaf] metadata. It can edit a valid mise.toml and script permissions.
+    Malformed configs are reported but not rewritten.
+
+OPTIONS
+    <path>                      Project directory. Default: current directory.
+    --stack <name>              Force the stack to diagnose.
+    --fix                       Apply safe repairs, then re-check.
+    -y, --yes                   Non-interactive (accepted for consistency).
+    -h, --help                  Show this manual and exit.
+
+CHECKS
+    Common checks:
+      - mise.toml exists and is valid TOML
+      - [_.pscaf] metadata exists and names the right stack
+      - expected generated files exist
+      - executable scripts keep their executable bit
+      - expected mise tasks are present
+    Stack-specific checks are provided by each stack module (for example
+    Cargo.toml validity and root binary source for cargo packages,
+    virtual Cargo workspaces, package.json scripts for node, CMake targets
+    for C/C++, pyproject.toml for uv, Kbuild and
+    module sources for Linux drivers).
+
+METADATA
+    Projects store their stack in mise.toml under a table mise ignores:
+
+        [_.pscaf]
+        stack = "cargo"
+        schema = 1
+        created = "2026-12-16"
+
+        [_.pscaf.options]
+        rust = "latest"
+
+EXAMPLES
+    Diagnose the project in the current directory:
+        pscaf doctor
+
+    Diagnose another directory as a cargo project:
+        pscaf doctor ./myapp --stack cargo
+
+    Repair safe issues:
+        pscaf doctor --fix
+
+EXIT STATUS
+    0   no errors (warnings may remain)
+    1   errors remain, a repair failed, or the project/stack was not found
+    2   usage error
+    130 interrupted
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf stacks, mise(1)
+
+PSCAF-DOCTOR 0.1.0               2026-12-16                PSCAF-DOCTOR(1)

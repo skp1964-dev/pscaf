@@ -1,0 +1,152 @@
+PSCAF-INIT-PIXI(1)  User Commands  PSCAF-INIT-PIXI(1)
+
+NAME
+    pscaf init pixi - Python project with mise + pixi (conda-forge packages)
+
+SYNOPSIS
+    pscaf init pixi [<name>] [-p <ver>] [-c <list>] [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Creates a Python project whose dependencies come from conda channels through
+    pixi, with mise supplying pixi and ruff. Use this stack when PyPI wheels are
+    not enough: CUDA/cuDNN, MKL, native system libraries, or mixed
+    Python/R/Julia/C++ environments.
+
+    Choose pscaf init uv when the project installs cleanly from PyPI and you
+    prefer the smaller uv workflow.
+
+    Generated layout:
+
+      mise.toml           tools (pixi, ruff), env, PATH, tasks
+      pixi.toml           workspace, dependencies, tasks, features
+      .python-version     interpreter pin
+      .env.example        documented local variables
+      .gitignore          pixi + Python + editor + OS ignores
+      README.md           quick start, task and feature tables
+      src/__init__.py     package root
+      src/main.py         entry point
+      tests/test_basic.py smoke test (also checks CONDA_PREFIX)
+      scripts/hello       executable sample (on PATH)
+      pixi.lock, .pixi/   created by pixi install (skipped by --no-venv)
+      .envrc              optional direnv hook (--envrc only)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    -p, --python <ver>          Python version for the pixi environment.
+                                Default:
+                                3.12. A minor-only pin is written as "3.12.*"
+                                because pixi requires an explicit glob.
+    -c, --channels <list>       Comma-separated conda channels in priority
+                                order.
+                                Default: conda-forge. Example:
+                                conda-forge,pytorch,nvidia.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Generate .envrc if it does not already exist.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing pixi.toml.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (pixi, ruff).
+    4. pixi install, unless --no-venv (first run may download a large
+    environment).
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run install            pixi install
+    mise run build              pixi run build
+    mise run build-debug        pixi run build
+    mise run build-release      pixi run build
+    mise run run                pixi run run
+    mise run test               pixi run test
+    mise run lint               pixi run lint
+    mise run fmt                pixi run fmt
+    mise run package            pixi run package
+    mise run clean              pixi run clean
+
+FEATURES AND LOCKFILE
+    pixi.toml contains commented feature examples (jupyter, ml, cuda). Uncomment
+    a block, then run pixi install -f <feature> and pixi run -f <feature>
+    <task>.
+
+    Commit pixi.lock: it pins every declared platform for CI and other machines.
+    With direnv, .envrc loads both mise tools and pixi shell-hook.
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "pixi"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        python = "3.12"
+        channels = ["conda-forge"]
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - pixi.toml is valid TOML with [workspace] and [dependencies]
+      - src/main.py is present and non-empty
+      - scripts/hello keeps its executable bit
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Current directory, conda-forge, Python 3.12:
+        pscaf init pixi
+
+    Python 3.11 with pytorch channel:
+        pscaf init pixi ml -p 3.11 -c conda-forge,pytorch
+
+    Configuration only, install later:
+        pscaf init pixi . --no-venv
+
+    Unattended, absolute path:
+        pscaf init pixi /srv/ml -y
+
+ENVIRONMENT
+    mise                        installs pixi and ruff, provides env hooks
+    pixi                        conda environment, tasks, pixi.lock
+    direnv                      optional; activates .envrc on cd
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    mise.toml, pixi.toml, .python-version, .env.example, .gitignore, README.md,
+    src/, tests/, scripts/, optional .envrc; pixi.lock/.pixi after pixi install.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init uv -h, pscaf doctor -h, pscaf stacks,
+    pixi(1), mise(1), ruff(1), pytest(1), direnv(1)
+
+PSCAF-INIT-PIXI(1) 0.1.0 2026-12-16 PSCAF-INIT-PIXI(1)

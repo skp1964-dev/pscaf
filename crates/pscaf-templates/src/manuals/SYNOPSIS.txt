@@ -1,0 +1,24 @@
+pscaf - scaffold mise-based projects for many languages
+
+usage:
+  pscaf [-h] [--version] <command> [<args>...]
+
+commands:
+  init <stack>   create a project from a stack
+  doctor         diagnose and safely repair an existing project
+  stacks         list the available stacks
+  help [<topic>] show a manual (same as -h)
+
+examples:
+  pscaf init uv                  # Python project in the current directory
+  pscaf init uv api -p 3.11      # ./api on Python 3.11
+  pscaf init pixi ml -y          # conda-forge project, no prompts
+  pscaf init cargo app           # create a Rust project in ./app
+  pscaf doctor ./app             # inspect before repairing
+  pscaf doctor ./app --fix       # repair supported issues
+  pscaf help cargo               # stack-specific options and tasks
+  pscaf stacks                   # what can I create?
+
+Caution: init in the current directory may overwrite files and stage changes.
+Use a new directory and --nogit to avoid staging.
+Run 'pscaf -h' for the full manual, 'pscaf <command> -h' for a command.

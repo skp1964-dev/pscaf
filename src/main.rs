@@ -1,11 +1,3 @@
 fn main() {
-    println!("Hello from pscaf");
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn it_works() {
-        assert_eq!(2 + 2, 4);
-    }
+    std::process::exit(pscaf_cli::run());
 }

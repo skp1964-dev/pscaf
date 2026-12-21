@@ -1,0 +1,124 @@
+PSCAF-INIT-RUST-FFI(1)  User Commands  PSCAF-INIT-RUST-FFI(1)
+
+NAME
+    pscaf init rust-ffi - Rust FFI crate (cdylib + C header) with mise
+
+SYNOPSIS
+    pscaf init rust-ffi [<name>] [--rust <ver>] [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Scaffolds a Rust crate exposing a C ABI as a cdylib/staticlib, with a
+    generated C header, an example binary and a unit test. Use this stack for
+    Rust libraries called from C, Python, Go or other FFI consumers.
+
+    Generated layout:
+
+      Cargo.toml          package + [lib] cdylib/staticlib
+      src/lib.rs          #[no_mangle] extern C functions and tests
+      include/<name>.h    C header declaring the exported function
+      examples/demo.rs    example binary
+      mise.toml           rust pin and Cargo tasks
+      .gitignore          target/ and install/ ignores
+      README.md           short project notes
+      scripts/hello       executable sample (on PATH)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    --rust <ver>                Rust version pinned in mise.toml. Default:
+                                latest.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Accepted, but this stack does not create
+                                an .envrc file.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing Cargo.toml.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (rust).
+    4. cargo build, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run build              cargo build
+    mise run build-debug        cargo build
+    mise run build-release      cargo build --release
+    mise run run                cargo run --example demo
+    mise run test               cargo test
+    mise run package            cargo package --allow-dirty
+    mise run install            cargo build --release
+    mise run clean              cargo clean + artifact cleanup
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "rust-ffi"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        rust = "latest"
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - Cargo.toml is valid TOML with [lib] crate-type cdylib
+      - include/<name>.h and src/lib.rs expose the FFI symbol
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    New FFI library:
+        pscaf init rust-ffi mylib
+
+    Pinned Rust version:
+        pscaf init rust-ffi mylib --rust 1.82
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init rust-ffi mylib --no-venv
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    direnv                      optional; activates .envrc on cd
+    cargo/rustc                 build, test, package
+    c compiler                  only needed by C consumers
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    Cargo.toml, src/lib.rs, include/<name>.h, examples/demo.rs, mise.toml,
+    .gitignore, README.md, scripts/hello.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init cargo -h, pscaf doctor -h, pscaf stacks,
+    cargo(1), rustc(1), mise(1)
+
+PSCAF-INIT-RUST-FFI(1) 0.1.0 2026-12-16 PSCAF-INIT-RUST-FFI(1)

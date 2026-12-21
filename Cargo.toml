@@ -1,10 +1,29 @@
 [package]
 name = "pscaf"
-version = "0.1.0"
+version = "2.0.0"
 edition = "2021"
+license = "MIT"
+description = "Project-lifecycle toolkit with a typed stack-plugin ecosystem"
+repository = "https://github.com/skp1964-dev/pscaf"
 
 [[bin]]
 name = "pscafng"
 path = "src/main.rs"
 
 [dependencies]
+pscaf-cli = { path = "crates/pscaf-cli" }
+
+[workspace]
+members = ["crates/pscaf-core", "crates/pscaf-templates", "crates/pscaf-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/skp1964-dev/pscaf"
+
+[workspace.dependencies]
+clap = "4.5"
+toml = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

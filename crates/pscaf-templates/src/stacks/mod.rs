@@ -1,0 +1,42 @@
+//! First-party stack plugins.
+//!
+//! Registration order mirrors the reference implementation; every lookup
+//! that is user-visible sorts by stack name instead.
+
+pub mod c;
+pub mod cargo;
+pub mod cpp;
+pub mod go;
+pub mod linux_driver_c;
+pub mod linux_driver_rust;
+pub mod node;
+pub mod python;
+pub mod python_c_ext;
+pub mod react;
+pub mod react_native;
+pub mod rust_ffi;
+
+use pscaf_core::{Registry, Stack};
+
+/// All bundled stacks in registration order.
+pub static STACKS: &[&Stack] = &[
+    &python::UV,
+    &python::PIXI,
+    &node::NODE,
+    &node::NODE_TS,
+    &react::REACT,
+    &react_native::REACT_NATIVE,
+    &go::GO,
+    &linux_driver_c::LINUX_DRIVER_C,
+    &linux_driver_rust::LINUX_DRIVER_RUST,
+    &c::C,
+    &cpp::CPP,
+    &python_c_ext::PYTHON_C_EXT,
+    &rust_ffi::RUST_FFI,
+    &cargo::CARGO,
+];
+
+/// The registry of bundled stacks.
+pub fn registry() -> Registry {
+    Registry::new(STACKS)
+}

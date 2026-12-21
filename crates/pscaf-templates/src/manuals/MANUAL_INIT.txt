@@ -1,0 +1,110 @@
+PSCAF-INIT(1)                    User Commands                   PSCAF-INIT(1)
+
+NAME
+    pscaf init - create a project from a stack
+
+SYNOPSIS
+    pscaf init <stack> [<name>] [options]
+
+    pscaf init                    show the stack synopsis
+    pscaf init -h | --help        show this manual
+    pscaf init <stack> -h         show the manual of one stack
+
+STACKS
+STACKS_TABLE
+
+DESCRIPTION
+    pscaf init writes files for one stack and records [_.pscaf] metadata. It may
+    install tools, run stack setup, approve direnv and initialise Git. See
+    'pscaf -h' for the full pipeline and side effects.
+
+    Stacks share the same argument conventions, so switching stacks does not
+    change how you invoke pscaf. Run 'pscaf init <stack> -h' for options,
+    generated files, tasks and stack-specific doctor checks.
+
+COMMON ARGUMENTS
+    <name>                      Project name and location. Omitted or "."
+                                initialises the current directory; a relative
+                                path creates that subdirectory; an absolute path
+                                is used as-is.
+    --no-venv                   Skip the stack's setup command; mise install
+                                still runs when available.
+    --nogit, --no-git           Skip Git initialisation and git add -A.
+                                Otherwise existing changes may be staged.
+    --envrc                     Generate .envrc for uv, pixi, node, node-ts,
+                                react, react-native, go or cargo. Other stacks
+                                accept this flag but do not generate .envrc.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: never prompt for confirmation.
+                                For scripts and CI.
+    -h, --help                  Show this manual and exit.
+
+STACK ARGUMENTS
+    uv                  -p/--python <ver> (default 3.12)
+    pixi                -p/--python <ver> (default 3.12), -c/--channels <list>
+                        (default conda-forge)
+    node, node-ts       -n/--node <ver> (default 22)
+    react               -n/--node <ver> (default 22), --pm <npm|pnpm|yarn>
+                        (default npm)
+    react-native        -n/--node <ver> (default 22), --expo, --sdk <ver>
+    go                  --go <ver> (default 1.23), --module <path>, --service
+    linux-driver-c      --name <module>, --kernel <path>
+    linux-driver-rust   --name <module>, --kernel <path>
+    c, cpp, python-c-ext
+                        --cmake <ver> (default 3.28)
+    rust-ffi, cargo     --rust <ver> (default latest)
+
+TARGET DIRECTORY
+      omitted or "."            current directory (name = basename)
+      relative path             new subdirectory; must not exist yet
+      absolute path             used as-is
+
+    A non-current target must not exist. In the current directory, an existing
+    stack marker causes an abort, but other files may be overwritten. Use a
+    new directory or back up existing files. pscaf init does not adopt projects.
+    Git stages existing changes by default; pass --nogit to prevent this.
+
+WHAT IT DOES
+    Validate the target directory.
+    Write the stack's files and append [_.pscaf] metadata to mise.toml.
+    If mise is installed, run mise trust and mise install.
+    Run the stack setup command unless --no-venv is set.
+    Attempt direnv allow if direnv is installed, even without --envrc.
+    Unless --nogit is set, initialise Git if needed and run git add -A.
+    Review generated clean tasks: many also delete files in the parent folder.
+
+EXAMPLES
+    Python project in the current directory:
+        pscaf init uv
+
+    New subdirectory on Python 3.11:
+        pscaf init uv api -p 3.11
+
+    conda-forge project with pytorch, no prompts:
+        pscaf init pixi ml -c conda-forge,pytorch -y
+
+    Basic Rust project:
+        pscaf init cargo myapp
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init cpp . --no-venv
+
+    Add a direnv hook (.envrc):
+        pscaf init go api --envrc
+
+    Which stacks exist?:
+        pscaf stacks
+
+EXIT STATUS
+    0             project created (tool warnings do not change this)
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error (unknown stack, bad option)
+    130           interrupted (Ctrl-C)
+
+SEE ALSO
+    pscaf -h, pscaf init <stack> -h, pscaf doctor -h, pscaf stacks -h,
+    mise(1), direnv(1)
+
+PSCAF-INIT 0.1.0                  2026-12-16                  PSCAF-INIT(1)

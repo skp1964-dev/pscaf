@@ -1,0 +1,135 @@
+PSCAF-INIT-GO(1)  User Commands  PSCAF-INIT-GO(1)
+
+NAME
+    pscaf init go - Go project with mise (Go modules)
+
+SYNOPSIS
+    pscaf init go [<name>] [--go <ver>] [--module <path>] [--service]
+        [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Creates a Go project whose tools are pinned by mise and whose dependencies
+    are managed with Go modules. Flat main.go layout by default; use --service
+    for cmd/<name>/ + internal/.
+
+    Generated layout:
+
+      mise.toml           tools (go, golangci-lint), env, tasks
+      go.mod              module definition
+      main.go             entry point (or cmd/<name>/main.go with --service)
+      internal/.gitkeep   service internal directory (--service only)
+      .env.example        documented local variables
+      .gitignore          Go + editor ignores
+      README.md           quick start
+      Makefile            convenience targets
+      .golangci.yml       linter config
+      scripts/hello       executable sample (on PATH)
+      .envrc              optional direnv hook (--envrc only)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    --go <ver>                  Go version pinned in mise.toml and go.mod.
+                                Default: 1.23.
+    --module <path>             Go module path. Default: example.com/<name>.
+    --service                   Generate cmd/<name>/main.go and internal/
+                                layout.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Generate .envrc if it does not already exist.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing go.mod.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (go, golangci-lint).
+    4. go mod tidy, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run install            go mod tidy
+    mise run build              go build ./...
+    mise run build-debug        go build ./...
+    mise run build-release      go build ./...
+    mise run run                go run . (or ./cmd/<name>)
+    mise run test               go test ./...
+    mise run lint               golangci-lint run
+    mise run fmt                gofmt -w .
+    mise run tidy               go mod tidy
+    mise run package            go build ./...
+    mise run clean              remove build artifacts
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "go"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        go = "1.23"
+        go_module = "example.com/<name>"
+        go_service = false
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - go.mod contains a module directive
+      - main.go (or cmd/<name>/main.go for --service) contains func main
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Current directory:
+        pscaf init go
+
+    New service ./api:
+        pscaf init go api --service
+
+    Custom module path, skipping stack setup:
+        pscaf init go lib --module example.org/me/lib --no-venv
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    direnv                      optional; activates .envrc on cd
+    go                          build, test, module tooling
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    mise.toml, go.mod, main.go (or cmd/<name>/main.go + internal/),
+    .env.example, .gitignore, README.md, Makefile, .golangci.yml, scripts/,
+    optional .envrc.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf doctor -h, pscaf stacks,
+    go(1), golangci-lint(1), mise(1)
+
+PSCAF-INIT-GO(1) 0.1.0 2026-12-16 PSCAF-INIT-GO(1)

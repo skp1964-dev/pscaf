@@ -1,0 +1,127 @@
+PSCAF-INIT-LINUX-DRIVER-RUST(1)  User Commands  PSCAF-INIT-LINUX-DRIVER-RUST(1)
+
+NAME
+    pscaf init linux-driver-rust - out-of-tree Linux kernel module (Rust)
+
+SYNOPSIS
+    pscaf init linux-driver-rust [<name>] [--name <module>] [--kernel <path>]
+        [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Scaffolds an out-of-tree Linux kernel module written in Rust, with a
+    Makefile, Kbuild, Cargo.toml, sample module source and load/unload scripts.
+    Requires a kernel built with CONFIG_RUST=y and a compatible Rust toolchain.
+
+    Generated layout:
+
+      Makefile            external module build, load and unload targets
+      Kbuild              obj-m := <module>.o with <module>-y := src/lib.o
+      src/lib.rs          kernel module source using kernel::prelude
+      Cargo.toml          crate metadata for the module
+      mise.toml           rust pin and tasks
+      .gitignore          kernel + Cargo build artifacts
+      README.md           build notes
+      scripts/load, scripts/unload  insmod/rmmod helpers
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    --name <module>             Kernel module name. Default: project name
+                                (sanitized to [A-Za-z0-9_]).
+    --kernel <path>             Kernel build tree (KDIR) override instead of
+                                /lib/modules/$(uname -r)/build.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Accepted, but this stack does not create
+                                an .envrc file.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing Makefile.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (rust).
+    4. No environment build step (kernel module build is explicit).
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Build and clean tasks use || true and can hide failures. Run make directly
+    to check for errors. Load and unload tasks only print hints.
+
+TASKS
+    mise run build              make || true
+    mise run build-debug        make || true
+    mise run build-release      make || true
+    mise run run                load hint
+    mise run load               load hint
+    mise run unload             unload hint
+    mise run test               true
+    mise run package            make || true
+    mise run install            print manual install guidance
+    mise run clean              make clean || true
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "linux-driver-rust"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        module_name = "<module>"
+        kernel = "/path/to/kernel"  # only with --kernel
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - Kbuild contains obj-m and Cargo.toml has [package]
+      - src/lib.rs contains module!
+      - scripts/load and scripts/unload are executable
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Default module name:
+        pscaf init linux-driver-rust mymod
+
+    Custom module name and kernel tree:
+        pscaf init linux-driver-rust drv --name my_mod --kernel /path/to/linux
+
+ENVIRONMENT
+    mise                        installs rust, provides tasks
+    make                        host build tool
+    kernel                      must be built with CONFIG_RUST=y
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    Makefile, Kbuild, src/lib.rs, Cargo.toml, mise.toml, .gitignore, README.md,
+    scripts/load, scripts/unload.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init linux-driver-c -h, pscaf doctor -h,
+    pscaf stacks, make(1), cargo(1), rustc(1)
+
+PSCAF-INIT-LINUX-DRIVER-RUST(1) 0.1.0 2026-12-16 PSCAF-INIT-LINUX-DRIVER-RUST(1)

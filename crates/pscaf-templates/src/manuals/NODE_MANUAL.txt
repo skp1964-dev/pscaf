@@ -1,0 +1,130 @@
+PSCAF-INIT-NODE(1)  User Commands  PSCAF-INIT-NODE(1)
+
+NAME
+    pscaf init node - Node.js project with mise (JavaScript)
+
+SYNOPSIS
+    pscaf init node [<name>] [-n <ver>] [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Creates a JavaScript project whose tools are pinned by mise and whose
+    dependencies come from npm. Use this stack for Node services, CLIs and
+    libraries written in JavaScript.
+
+    Generated layout:
+
+      mise.toml           tools (node), env, tasks
+      package.json        metadata, dependencies, scripts
+      .env.example        documented local variables
+      .gitignore          Node + editor + OS ignores
+      README.md           quick start and task table
+      src/index.js        entry point (loads .env via dotenv)
+      tests/test_basic.js smoke test (node:test)
+      scripts/hello       executable sample (on PATH)
+      .envrc              optional direnv hook (--envrc only)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    -n, --node <ver>            Node.js version pinned in mise.toml. Default:
+                                22.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Generate .envrc if it does not already exist.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing mise.toml.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (node).
+    4. npm install, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run install            npm install
+    mise run build              npm run build
+    mise run build-debug        npm run build
+    mise run build-release      npm run build
+    mise run run                npm start
+    mise run test               npm test
+    mise run lint               npm run lint
+    mise run fmt                npm run format
+    mise run package            npm pack
+    mise run clean              remove node_modules and build artifacts
+
+ADDING DEPENDENCIES
+    npm install <pkg> adds a runtime dependency; npm install -D <pkg> adds a
+    development dependency.
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "node"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        node = "22"
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - package.json is valid JSON with scripts and matching name
+      - src/index.js is present and non-empty
+      - scripts/hello keeps its executable bit
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Current directory, Node 22:
+        pscaf init node
+
+    New project ./api on Node 20:
+        pscaf init node api -n 20
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init node . --no-venv
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    direnv                      optional; activates .envrc on cd
+    npm                         dependency installation
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    mise.toml, package.json, .env.example, .gitignore, README.md, src/, tests/,
+    scripts/, optional .envrc.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init node-ts -h, pscaf doctor -h,
+    pscaf stacks, node(1), npm(1), mise(1), direnv(1)
+
+PSCAF-INIT-NODE(1) 0.1.0 2026-12-16 PSCAF-INIT-NODE(1)

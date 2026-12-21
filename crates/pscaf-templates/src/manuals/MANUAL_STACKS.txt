@@ -1,0 +1,47 @@
+PSCAF-STACKS(1)                  User Commands                 PSCAF-STACKS(1)
+
+NAME
+    pscaf stacks - list the available project stacks
+
+SYNOPSIS
+    pscaf stacks
+
+    pscaf stacks -h | --help      show this manual
+
+DESCRIPTION
+    Prints one line per registered stack: the stack name, then a short
+    description. The name is what you pass to 'pscaf init':
+
+    pscaf init <name> [<project>] [options]
+
+    Stacks are registered by the modules in pscaf/stacks/. Adding a module
+    adds a line here, a subcommand under 'pscaf init' and doctor support
+    through its optional detect/render/diagnose hooks.
+
+    Every generated project stores its stack under [_.pscaf] in mise.toml, which
+    'pscaf doctor' uses for fault-tolerant stack detection.
+
+OUTPUT
+    Two columns, sorted by stack name:
+
+      <name>       <summary>
+
+    Column 1 is the argument for 'pscaf init'; column 2 describes the ecosystem.
+
+EXAMPLES
+    List the stacks:
+        pscaf stacks
+
+    Then read the manual of one:
+        pscaf init uv -h
+
+    Diagnose a project:
+        pscaf doctor .
+
+EXIT STATUS
+    0             always, unless interrupted
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf doctor -h
+
+PSCAF-STACKS 0.1.0                2026-12-16                 PSCAF-STACKS(1)

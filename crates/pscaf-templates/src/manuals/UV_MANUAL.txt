@@ -1,0 +1,144 @@
+PSCAF-INIT-UV(1)  User Commands  PSCAF-INIT-UV(1)
+
+NAME
+    pscaf init uv - Python project with mise + uv (PyPI packages)
+
+SYNOPSIS
+    pscaf init uv [<name>] [-p <ver>] [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Creates a standard Python project whose tools are pinned by mise and whose
+    dependencies come from PyPI through uv. Use this stack for libraries, CLIs,
+    services and anything that installs cleanly from wheels or sdist.
+
+    Choose pscaf init pixi instead when you need conda-forge binaries such as
+    CUDA/cuDNN, MKL, system libraries, R, Julia, or mixed-language environments.
+
+    Generated layout:
+
+      mise.toml           tools (python, uv, ruff), env, tasks
+      pyproject.toml      metadata, dependencies, ruff + pytest config
+      .python-version     interpreter pin
+      .env.example        documented local variables
+      .gitignore          Python + editor + OS ignores
+      README.md           quick start and task table
+      src/__init__.py     package root
+      src/main.py         entry point
+      tests/test_basic.py smoke test
+      scripts/hello       executable sample (on PATH)
+      uv.lock, .venv/     created by uv sync (skipped by --no-venv)
+      .envrc              optional direnv hook (--envrc only)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    -p, --python <ver>          Python version pinned in mise.toml,
+                                pyproject.toml and .python-version. Default:
+                                3.12.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Generate .envrc if it does not already exist.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing mise.toml.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (python, uv, ruff).
+    4. uv sync, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run install            uv sync
+    mise run build              uv build
+    mise run build-debug        uv build
+    mise run build-release      uv build
+    mise run run                uv run python -m src.main
+    mise run test               pytest
+    mise run lint               ruff check src tests
+    mise run fmt                ruff format src tests
+    mise run typecheck          mypy src
+    mise run package            uv build
+    mise run add <pkg>          uv add <pkg>
+    mise run add-dev <pkg>      uv add --dev <pkg>
+    mise run clean              remove build artifacts
+
+ADDING DEPENDENCIES
+    mise run add pandas adds a runtime dependency; mise run add-dev pytest adds
+    a development dependency. Both forward extra arguments to uv.
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "uv"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        python = "3.12"
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - pyproject.toml is valid TOML with [project] and [tool.uv]
+      - src/main.py is present and non-empty
+      - scripts/hello keeps its executable bit
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Current directory, Python 3.12:
+        pscaf init uv
+
+    New project ./api on Python 3.11:
+        pscaf init uv api -p 3.11
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init uv . --no-venv
+
+    Absolute path, unattended:
+        pscaf init uv /srv/projects/api -y
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    uv                          dependency resolution, .venv, uv.lock
+    direnv                      optional; activates .envrc on cd
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    mise.toml, pyproject.toml, .python-version, .env.example, .gitignore,
+    README.md, src/, tests/, scripts/, optional .envrc; uv.lock/.venv after
+    first sync.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init pixi -h, pscaf doctor -h, pscaf stacks,
+    uv(1), mise(1), ruff(1), pytest(1), direnv(1)
+
+PSCAF-INIT-UV(1) 0.1.0 2026-12-16 PSCAF-INIT-UV(1)

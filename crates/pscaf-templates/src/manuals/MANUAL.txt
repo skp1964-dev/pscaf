@@ -1,0 +1,162 @@
+PSCAF(1)                         User Commands                        PSCAF(1)
+
+NAME
+    pscaf - scaffold mise-based projects for many languages
+
+SYNOPSIS
+    pscaf [-h | --help] [--version] <command> [<args>...]
+
+    pscaf                         show the usage synopsis
+    pscaf -h | --help             show this manual
+    pscaf help                    show this manual (alias)
+    pscaf help <topic>            show the manual of one topic
+    pscaf init                    show the stack synopsis
+    pscaf <command> -h            show the manual of <command>
+
+DESCRIPTION
+    pscaf creates a ready-to-use project in one command. A project type is
+    called a stack: a module that knows which files a language or framework
+    needs.
+    Supported stacks: uv, pixi, node, node-ts, react, react-native, go,
+    linux-driver-c, linux-driver-rust, c, cpp, python-c-ext, rust-ffi, cargo.
+    Stacks generate a mise.toml, [_.pscaf] metadata, project files and tasks.
+    Tool versions, example files and optional .envrc support vary by stack.
+    Read 'pscaf init <stack> -h' before creating a project.
+
+    Generated projects record their stack and options in mise.toml under
+    [_.pscaf] and [_.pscaf.options], a table mise never reads. pscaf doctor uses
+    this metadata, project markers and stack-specific logic to diagnose and
+    repair existing projects.
+
+    After writing files, pscaf runs mise trust and mise install when mise is
+    available. Unless --no-venv is set, it also runs the stack's setup command.
+    It attempts direnv allow if direnv is installed, even without --envrc.
+    By default, it runs git add -A; use --nogit to skip Git operations.
+
+    Tool installation and trust can change state outside the project. If mise
+    is missing, tool installation is skipped, but the setup command can still
+    fail. No PSCAF_* environment variables are read.
+
+COMMANDS
+    init <stack>                Create a project from a stack. See
+                                'pscaf init -h' for the stack list and
+                                'pscaf init <stack> -h' for one stack.
+    doctor [<path>]             Diagnose an existing project and optionally
+                                repair safe issues with --fix; --stack <name>
+                                forces the stack. See 'pscaf doctor -h'.
+    stacks                      List the available stacks with their one-line
+                                summaries.
+    help [<topic>]              Show a manual (same text as -h). Topics: init,
+                                doctor, stacks, each stack name, 'init <stack>'
+                                and 'stacks <stack>'.
+
+STACKS
+    uv                  mise + uv (PyPI packages, standard Python)
+    pixi                mise + pixi (conda-forge packages, ML stacks)
+    node                mise + node (JavaScript)
+    node-ts             mise + node (TypeScript)
+    react               mise + react (Vite + React + TypeScript)
+    react-native        mise + react-native (CLI or Expo)
+    go                  mise + go (Go modules)
+    linux-driver-c      mise + out-of-tree Linux kernel module (C)
+    linux-driver-rust   mise + out-of-tree Linux kernel module (Rust)
+    c                   mise + C (CMake/CTest/CPack)
+    cpp                 mise + C++ (CMake/CTest/CPack)
+    python-c-ext        mise + Python C extension (CMake)
+    rust-ffi            mise + Rust FFI crate (cdylib + C header)
+    cargo               mise + cargo (basic Rust project)
+
+OPTIONS
+    -h, --help                  Show this manual and exit.
+    --version                   Show the version and exit.
+
+TARGET DIRECTORY
+    The first positional argument of every init stack is <name>. Omitted or "."
+    initialises the current directory (name = basename); a relative path creates
+    a new subdirectory; an absolute path is used as-is.
+
+    A non-current target must not already exist. For the current directory,
+    pscaf refuses the stack's marker file, but may overwrite other files such as
+    README.md, .gitignore, mise.toml or sources. It is not an adoption command.
+    Use a new directory, or inspect and back up existing files first.
+
+    By default, git add -A stages changes in the target, including existing
+    changes in a repository. Use --nogit to leave Git alone.
+
+    Interactive runs confirm before creating a subdirectory. -y/--yes skips that
+    prompt for scripts and CI.
+
+WHAT IT DOES
+    Resolve the target directory and validate it (see above).
+    Write the stack's files; supported existing .envrc files are left untouched.
+    Append [_.pscaf] project metadata to mise.toml.
+    If mise is installed, run mise trust and mise install.
+    Run the stack's setup command unless --no-venv is set.
+    If direnv is installed, attempt direnv allow.
+    Unless --nogit is set, initialise Git if needed and run git add -A.
+
+    Failed mise install or setup commands cause an error. Missing setup tools
+    can also cause an error. Generated files may remain after a failure.
+
+    Inspect generated tasks before running them. Many clean tasks remove
+    .deb, .changes and .buildinfo files from the parent directory.
+
+EXAMPLES
+    Python project in the current directory:
+        pscaf init uv
+
+    Create ./api pinned to Python 3.11:
+        pscaf init uv api -p 3.11
+
+    conda-forge project with an extra channel, no prompts:
+        pscaf init pixi ml -c conda-forge,pytorch -y
+
+    Basic Rust project:
+        pscaf init cargo myapp
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init uv . --no-venv
+
+    Diagnose and repair a project:
+        pscaf doctor myapp --fix
+
+    Absolute path, used as-is:
+        pscaf init cpp /srv/projects/tool
+
+    Discover what is available:
+        pscaf stacks
+
+ENVIRONMENT
+    mise                tool installation, tasks, environment hooks
+    uv / pixi           environment creation for Python stacks
+    node / npm          tool install and dependency install for Node stacks
+    go / cargo / cmake  build systems for their stacks
+    direnv              automatic activation of .envrc on cd
+
+EXIT STATUS
+    0             success, or a synopsis/manual was printed
+    1             aborted, install/setup failed, or doctor found errors
+    2             command-line usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    ~/dotfiles/tools/pscaf/cli.py             command tree and dispatch
+    ~/dotfiles/tools/pscaf/common.py          shared scaffolding helpers
+    ~/dotfiles/tools/pscaf/doctor.py          diagnostics and safe repair
+    ~/dotfiles/tools/pscaf/manual.py          embedded manuals (this text)
+    ~/dotfiles/tools/pscaf/stacks/            one module per stack
+    ~/dotfiles/tools/pscaf/tests/             test suite
+
+SEE ALSO
+    pscaf init -h, pscaf init <stack> -h, pscaf doctor -h, pscaf stacks -h,
+    mise(1), direnv(1)
+
+EXTENDING
+    A new stack is one module in pscaf/stacks/: define add_args(parser) to
+    declare stack-specific flags and generate(args) to write files, then
+    register(Stack(...)) with optional detect/render/diagnose hooks for
+    pscaf doctor. prepare() and finish() in pscaf/common.py implement target
+    directory rules, prompts, mise install, environment creation, direnv
+    allow, git init and [_.pscaf] metadata.
+
+PSCAF 0.1.0                       2026-12-16                          PSCAF(1)

@@ -1,0 +1,123 @@
+PSCAF-INIT-CPP(1)  User Commands  PSCAF-INIT-CPP(1)
+
+NAME
+    pscaf init cpp - C++ project with CMake, CTest and CPack
+
+SYNOPSIS
+    pscaf init cpp [<name>] [--cmake <ver>] [--no-venv] [--nogit] [-y]
+
+DESCRIPTION
+    Scaffolds a C++17 project built with CMake, tested with CTest and packaged
+    with CPack. CMake is pinned by mise; the generated target and smoke test are
+    ready to build.
+
+    Generated layout:
+
+      CMakeLists.txt      project, C++17 executable, CTest and CPack config
+      src/main.cpp        hello-world entry point
+      mise.toml           cmake pin and lifecycle tasks
+      .gitignore          build/install/dist ignores
+      README.md           short project notes
+      scripts/hello       executable sample (on PATH)
+
+ARGUMENTS
+    <name>                      Project name and location. Omitted or ".":
+                                current directory. Relative path: new
+                                subdirectory. Absolute path: used as-is.
+
+OPTIONS
+    --cmake <ver>               CMake version pinned in mise.toml. Default:
+                                3.28.
+    --no-venv                   Skip stack setup; mise install still runs.
+    --nogit, --no-git           Skip Git init and git add -A. Otherwise,
+                                existing changes in the target may be staged.
+    --envrc                     Accepted, but this stack does not create
+                                an .envrc file.
+    --pkg <deb|appimage|flatpak>
+                                Generate packaging files and update the
+                                package task; inspect generated templates.
+    -y, --yes                   Non-interactive: do not ask before creating a
+                                subdirectory.
+    -h, --help                  Show this manual and exit.
+
+WHAT IT DOES
+    1. Refuse an existing non-current directory or an existing CMakeLists.txt.
+    2. Write the files listed above and record [_.pscaf] metadata.
+    3. mise trust && mise install (cmake).
+    4. cmake -S . -B build, unless --no-venv.
+    5. direnv allow, when direnv is installed.
+
+SAFETY
+    In the current directory, only the marker is checked; other files may be
+    overwritten. Use a new directory or back up files first. Git may stage
+    existing changes unless --nogit is set.
+    Inspect the generated clean task before running it: it can remove .deb,
+    .changes and .buildinfo files from the parent directory.
+
+TASKS
+    mise run configure          cmake -S . -B build
+    mise run build              configure + cmake --build
+    mise run build-debug        Debug configure + build
+    mise run build-release      Release configure + build
+    mise run run                ./build/<name>
+    mise run test               ctest --test-dir build
+    mise run package            cpack
+    mise run install            cmake --install build --prefix ./install
+    mise run clean              remove build, install and packaging artifacts
+
+PROJECT METADATA
+    Each generated mise.toml records the stack and options under
+    [_.pscaf], a table mise never reads:
+
+        [_.pscaf]
+        stack = "cpp"
+        schema = 1
+        created = "YYYY-MM-DD"
+
+        [_.pscaf.options]
+        cmake = "3.28"
+
+    pscaf doctor uses this metadata (with fault-tolerant fallback to
+    project files) to diagnose and repair the project.
+
+DOCTOR
+    Run 'pscaf doctor' in the project directory. Stack-specific checks:
+      - mise.toml validity, [_.pscaf] metadata and expected files/tasks
+      - CMakeLists.txt contains project( and add_executable
+      - src/main.cpp contains int main
+
+    'pscaf doctor --fix' safely repairs missing generated files,
+    missing mise tasks and metadata, and fixes script permissions. It edits
+    valid mise.toml but does not replace existing files or malformed configs.
+
+EXAMPLES
+    Current directory:
+        pscaf init cpp
+
+    New project ./tool with CMake 3.30:
+        pscaf init cpp tool --cmake 3.30
+
+    Skip stack setup (mise install and Git still run):
+        pscaf init cpp tool --no-venv
+
+ENVIRONMENT
+    mise                        tool installation, tasks, env hooks
+    direnv                      optional; activates .envrc on cd
+    cmake                       configure, build, test and package
+    ctest/cpack                 bundled with CMake
+
+EXIT STATUS
+    0             project created; warnings may remain
+    1             aborted, mise install failed, or stack setup failed
+    2             usage error
+    130           interrupted (Ctrl-C)
+
+FILES
+    CMakeLists.txt, src/main.cpp, mise.toml, .gitignore, README.md,
+    scripts/hello.
+
+SEE ALSO
+    pscaf -h, pscaf init -h, pscaf init c -h, pscaf doctor -h, pscaf stacks,
+    cmake(1), ctest(1), cpack(1), mise(1)
+
+PSCAF-INIT-CPP(1) 0.1.0 2026-12-16 PSCAF-INIT-CPP(1)
