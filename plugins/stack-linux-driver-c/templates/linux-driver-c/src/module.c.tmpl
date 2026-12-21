@@ -1,0 +1,21 @@
+#include <linux/module.h>
+#include <linux/kernel.h>
+#include <linux/init.h>
+
+static int __init {{ mod }}_init(void)
+{
+    pr_info("{{ mod }}: loaded\n");
+    return 0;
+}
+
+static void __exit {{ mod }}_exit(void)
+{
+    pr_info("{{ mod }}: unloaded\n");
+}
+
+module_init({{ mod }}_init);
+module_exit({{ mod }}_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_AUTHOR("");
+MODULE_DESCRIPTION("{{ mod }} kernel module");

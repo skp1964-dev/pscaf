@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-2.0
+
+//! {{ mod }} kernel module.
+
+use kernel::prelude::*;
+
+module! {
+    type: {{ type_name }}Module,
+    name: "{{ mod }}",
+    author: "",
+    description: "{{ mod }} kernel module",
+    license: "GPL",
+}
+
+struct {{ type_name }}Module;
+
+impl kernel::Module for {{ type_name }}Module {
+    fn init(_module: &'static ThisModule) -> Result<Self> {
+        pr_info!("{{ mod }}: loaded\n");
+        Ok(Self)
+    }
+}
+
+impl Drop for {{ type_name }}Module {
+    fn drop(&mut self) {
+        pr_info!("{{ mod }}: unloaded\n");
+    }
+}

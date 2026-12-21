@@ -1,0 +1,11 @@
+# {{ name }}
+
+Out-of-tree Linux kernel module ({{ mod }}) in C.
+
+## Build
+
+```bash
+make
+sudo insmod {{ mod }}.ko
+sudo rmmod {{ mod }}
+```

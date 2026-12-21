@@ -1,0 +1,35 @@
+// Bundled first-party stack plugin: out-of-tree Linux kernel module stack (C).
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.linux-driver-c",
+  "name": "Linux kernel module (C)",
+  "version": "2.0.0",
+  "description": "out-of-tree Linux kernel module stack (C)",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": { "plugins": [], "tools": [] },
+  "stacks": [
+    {
+      "name": "linux-driver-c",
+      "summary": "mise + linux-driver-c (out-of-tree kernel module, C)",
+      "marker": "Makefile",
+      "detect": [
+        { "file": "Kbuild", "priority": 100 }
+      ],
+      "templates": "templates/linux-driver-c"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

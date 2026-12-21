@@ -1,0 +1,38 @@
+// Bundled first-party stack plugin: mise + go module project stack.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.go",
+  "name": "Go",
+  "version": "2.0.0",
+  "description": "mise + go module project stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "go", "version": ">=1.21", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "go",
+      "summary": "mise + go (Go modules)",
+      "marker": "go.mod",
+      "detect": [
+        { "file": "go.mod", "priority": 100 }
+      ],
+      "templates": "templates/go"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

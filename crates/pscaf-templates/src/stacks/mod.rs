@@ -76,5 +76,25 @@ pub fn bundled_plugins() -> &'static [(&'static str, &'static str)] {
             "stack-python-c-ext",
             include_str!("../../../../plugins/stack-python-c-ext/plugin.jsonc"),
         ),
+        (
+            "stack-go",
+            include_str!("../../../../plugins/stack-go/plugin.jsonc"),
+        ),
+        (
+            "stack-linux-driver-c",
+            include_str!("../../../../plugins/stack-linux-driver-c/plugin.jsonc"),
+        ),
+        (
+            "stack-linux-driver-rust",
+            include_str!("../../../../plugins/stack-linux-driver-rust/plugin.jsonc"),
+        ),
+        (
+            "stack-rust-ffi",
+            include_str!("../../../../plugins/stack-rust-ffi/plugin.jsonc"),
+        ),
+        (
+            "stack-python",
+            include_str!("../../../../plugins/stack-python/plugin.jsonc"),
+        ),
     ]
 }

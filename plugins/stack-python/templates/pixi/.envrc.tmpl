@@ -1,0 +1,8 @@
+# direnv configuration for {{ name }}
+# Loads the mise tools and the pixi environment when entering this folder.
+if command -v mise &> /dev/null; then
+    eval "$(mise hook-env)"
+fi
+if command -v pixi &> /dev/null; then
+    eval "$(pixi shell-hook 2>/dev/null)"
+fi

@@ -6,6 +6,7 @@ use pscaf_core::{
 };
 
 use crate::manuals::RUST_FFI_MANUAL;
+use crate::render::{render, Context, RenderError};
 
 fn ffi_tasks() -> String {
     mise_tasks(&[
@@ -76,123 +77,60 @@ fn summary_project(project: &Project) {
     println!();
 }
 
-fn write_project(p: &Project, rust: &str) -> Result<()> {
-    let name = p.name.clone();
-    // Rust crate names cannot use hyphens in identifiers; use underscores.
-    let crate_name = name.replace('-', "_");
+const FFI_CARGO: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/Cargo.toml.tmpl");
+const FFI_LIB: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/src/lib.rs.tmpl");
+const FFI_HEADER: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/include/header.h.tmpl");
+const FFI_DEMO: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/examples/demo.rs.tmpl");
+const FFI_MISE: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/mise.toml.tmpl");
+const FFI_GITIGNORE: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/.gitignore.tmpl");
+const FFI_README: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/README.md.tmpl");
+const FFI_HELLO: &str =
+    include_str!("../../../../plugins/stack-rust-ffi/templates/rust-ffi/scripts/hello.tmpl");
+
+fn ffi_context(p: &Project, rust: &str) -> Context {
+    let crate_name = p.name.replace('-', "_");
     let guard = crate_name.to_uppercase();
-    let block = ffi_tasks();
-
-    write(
-        p.dir.as_path(),
-        "Cargo.toml",
-        &format!(
-            r##"[package]
-name = "{name}"
-version = "0.1.0"
-edition = "2021"
-
-[lib]
-name = "{crate_name}"
-crate-type = ["cdylib", "staticlib"]
-
-[dependencies]
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        "src/lib.rs",
-        &format!(
-            r##"#[no_mangle]
-pub extern "C" fn {crate_name}_add(a: i32, b: i32) -> i32 {{
-    a + b
-}}
-
-#[cfg(test)]
-mod tests {{
-    use super::*;
-    #[test]
-    fn it_adds() {{
-        assert_eq!({crate_name}_add(2, 3), 5);
-    }}
-}}
-"##
-        ),
-        None,
-    )?;
-
-    write(
-        p.dir.as_path(),
-        &format!("include/{name}.h"),
-        &format!(
-            r##"#ifndef {guard}_H
-#define {guard}_H
-
-#include <stdint.h>
-
-int32_t {crate_name}_add(int32_t a, int32_t b);
-
-#endif
-"##
-        ),
-        None,
-    )?;
-
-    // The first demo would import the crate by name; overwrite it with the
-    // simpler version, like the reference does.
-    write(
-        p.dir.as_path(),
-        "examples/demo.rs",
-        &format!(
-            r##"fn main() {{
-    println!("2 + 3 = {{}}", {crate_name}_add(2, 3));
-}}
-
-use {crate_name}::{crate_name}_add;
-"##
-        ),
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "examples/demo.rs",
-        "fn main() {
-    println!(\"Rust FFI demo\");
+    Context::new()
+        .with("name", p.name.clone())
+        .with("crate", crate_name)
+        .with("guard", guard)
+        .with("rust", rust.to_string())
+        .with("tasks", ffi_tasks())
 }
-",
-        None,
-    )?;
 
-    write(
-        p.dir.as_path(),
-        "mise.toml",
-        &format!(
-            r##"# mise configuration for {name}
-[tools]
-rust = "{rust}"
+fn ffi_render_error(error: RenderError) -> pscaf_core::Error {
+    pscaf_core::Error::new(format!("rust-ffi template: {error}"))
+}
 
-{block}
-"##
-        ),
-        None,
-    )?;
-
-    write(p.dir.as_path(), ".gitignore", "target/\ninstall/\n", None)?;
-    write(
-        p.dir.as_path(),
-        "README.md",
-        &format!("# {name}\n\nRust FFI crate.\n"),
-        None,
-    )?;
-    write(
-        p.dir.as_path(),
-        "scripts/hello",
-        "#!/usr/bin/env bash\necho hello\n",
-        Some(0o755),
-    )?;
+fn write_project(p: &Project, rust: &str) -> Result<()> {
+    let context = ffi_context(p, rust);
+    let name = &p.name;
+    let files: Vec<(String, &str)> = vec![
+        ("Cargo.toml".to_string(), FFI_CARGO),
+        ("src/lib.rs".to_string(), FFI_LIB),
+        (format!("include/{name}.h"), FFI_HEADER),
+        ("examples/demo.rs".to_string(), FFI_DEMO),
+        ("mise.toml".to_string(), FFI_MISE),
+        (".gitignore".to_string(), FFI_GITIGNORE),
+        ("README.md".to_string(), FFI_README),
+        ("scripts/hello".to_string(), FFI_HELLO),
+    ];
+    for (rel, template) in &files {
+        let content = render(template, &context).map_err(ffi_render_error)?;
+        let mode = if rel == "scripts/hello" {
+            Some(0o755)
+        } else {
+            None
+        };
+        write(p.dir.as_path(), rel, &content, mode)?;
+    }
     std::fs::create_dir_all(p.dir.join("src"))?;
     std::fs::create_dir_all(p.dir.join("include"))?;
     std::fs::create_dir_all(p.dir.join("examples"))?;

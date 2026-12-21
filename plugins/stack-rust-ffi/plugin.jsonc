@@ -1,0 +1,38 @@
+// Bundled first-party stack plugin: mise + rust-ffi cdylib stack.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.rust-ffi",
+  "name": "Rust FFI",
+  "version": "2.0.0",
+  "description": "mise + rust-ffi cdylib stack",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "cargo", "version": ">=1.75", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "rust-ffi",
+      "summary": "mise + rust-ffi (Rust cdylib + C header)",
+      "marker": "Cargo.toml",
+      "detect": [
+        { "file": "Cargo.toml", "priority": 100 }
+      ],
+      "templates": "templates/rust-ffi"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}

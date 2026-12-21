@@ -1,0 +1,47 @@
+// Bundled first-party stack plugin: mise + uv and mise + pixi Python project stacks.
+{
+  "schemaVersion": 1,
+  "apiVersion": "1.0",
+  "id": "dev.pscaf.stack.python",
+  "name": "Python",
+  "version": "2.0.0",
+  "description": "mise + uv and mise + pixi Python project stacks",
+  "host": { "version": ">=2.0.0, <3.0.0" },
+  "provides": [
+    { "capability": "init", "version": "1.0" },
+    { "capability": "detect", "version": "1.2" },
+    { "capability": "doctor", "version": "1.0" }
+  ],
+  "requires": {
+    "plugins": [],
+    "tools": [{ "name": "python", "version": ">=3.10", "source": "mise" }]
+  },
+  "stacks": [
+    {
+      "name": "uv",
+      "summary": "mise + uv (PyPI packages, standard Python)",
+      "marker": "mise.toml",
+      "detect": [
+        { "file": "pyproject.toml", "priority": 100 }
+      ],
+      "templates": "templates/uv"
+    },
+    {
+      "name": "pixi",
+      "summary": "mise + pixi (conda-forge packages, ML stacks)",
+      "marker": "mise.toml",
+      "detect": [
+        { "file": "pixi.toml", "priority": 100 }
+      ],
+      "templates": "templates/uv"
+    }
+  ],
+  "contributions": {
+    "files": [],
+    "tasks": [],
+    "workflows": [],
+    "packaging": [],
+    "agentTools": []
+  },
+  "metadata": { "license": "MIT", "maintainers": [] }
+}
