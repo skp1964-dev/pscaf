@@ -41,14 +41,21 @@ pub fn finish(project: &Project, env_cmd: &[&str]) -> Result<bool> {
         println!("ℹ️  direnv not installed — the environment won't auto-load on cd");
     }
 
+    // Debian packaging is written by default; appimage/flatpak add on top.
+    let pkg = match project.pkg.as_deref() {
+        Some("none") => None,
+        other => other.or(Some("deb")),
+    };
+    if pkg.is_some() {
+        write_debian(project)?;
+    }
     match project.pkg.as_deref() {
-        Some("deb") => write_debian(project)?,
         Some("appimage") => write_appimage(project)?,
         Some("flatpak") => write_flatpak(project)?,
         _ => {}
     }
 
-    update_package_task(project)?;
+    update_package_task(project, pkg)?;
     write_lifecycle(project)?;
 
     if project.git {
@@ -127,26 +134,29 @@ pub fn summary_with(
     }
 }
 
-/// Write the opt-in lifecycle extras (never part of default init output).
+/// Write the lifecycle scaffolding.
+///
+/// The version bookkeeping files and helper scripts are part of the
+/// default init output; `--lifecycle` adds the agent and CI extras on
+/// top.
 fn write_lifecycle(project: &Project) -> Result<()> {
+    write(project.dir.as_path(), "VERSION", "0.1.0\n", None)?;
+    write(
+        project.dir.as_path(),
+        "scripts/sync-version",
+        SYNC_VERSION,
+        Some(0o755),
+    )?;
+    write(
+        project.dir.as_path(),
+        "scripts/release-check",
+        RELEASE_CHECK,
+        Some(0o755),
+    )?;
     if project.lifecycle {
         write_agents(project)?;
         write_makefile(project)?;
-        write(project.dir.as_path(), "VERSION", "0.1.0\n", None)?;
-        write(
-            project.dir.as_path(),
-            "scripts/sync-version",
-            SYNC_VERSION,
-            Some(0o755),
-        )?;
-        write(
-            project.dir.as_path(),
-            "scripts/release-check",
-            RELEASE_CHECK,
-            Some(0o755),
-        )?;
         write_ci(project)?;
-        add_lifecycle_tasks(project)?;
     }
     if project.ci {
         write_ci(project)?;
@@ -351,32 +361,7 @@ WantedBy=default.target
     )
 }
 
-fn add_lifecycle_tasks(project: &Project) -> Result<()> {
-    let path = project.dir.join("mise.toml");
-    if !path.exists() {
-        return Ok(());
-    }
-    let text = std::fs::read_to_string(&path)?;
-    if text.contains("[tasks.version]") {
-        return Ok(());
-    }
-    let block = "[tasks.version]\nrun = \"bash scripts/sync-version\"\ndescription = \"Sync VERSION into project manifests\"\n\n[tasks.release-check]\nrun = \"bash scripts/release-check\"\ndescription = \"Check that the tree is ready for a release\"\n";
-    let insert_at = text
-        .find("\n[_.pscaf]")
-        .or_else(|| text.find("\n[_.prj]"))
-        .map(|index| index + 1);
-    let new_text = match insert_at {
-        Some(index) => {
-            let (before, after) = text.split_at(index);
-            format!("{}\n\n{block}\n{}", before.trim_end(), after)
-        }
-        None => format!("{}\n\n{block}", text.trim_end()),
-    };
-    std::fs::write(path, new_text)?;
-    Ok(())
-}
-
-const SYNC_VERSION: &str = r##"#!/usr/bin/env bash
+pub const SYNC_VERSION: &str = r##"#!/usr/bin/env bash
 # Sync VERSION into the project manifests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -401,7 +386,7 @@ fi
 echo "version $version synced"
 "##;
 
-const RELEASE_CHECK: &str = r##"#!/usr/bin/env bash
+pub const RELEASE_CHECK: &str = r##"#!/usr/bin/env bash
 # Check that the tree is ready for a release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -490,8 +475,8 @@ License: MIT
     Ok(())
 }
 
-fn update_package_task(project: &Project) -> Result<()> {
-    let Some(pkg) = project.pkg.as_deref() else {
+fn update_package_task(project: &Project, pkg: Option<&str>) -> Result<()> {
+    let Some(pkg) = pkg else {
         return Ok(());
     };
     let cmd = match pkg {
@@ -782,7 +767,7 @@ mod tests {
     }
 
     #[test]
-    fn writes_opt_in_lifecycle_files() {
+    fn writes_lifecycle_files() {
         let temp = Temp::new();
         std::fs::write(
             temp.path().join("mise.toml"),
@@ -806,10 +791,6 @@ mod tests {
         ] {
             assert!(temp.path().join(rel).is_file(), "{rel}");
         }
-        let mise = std::fs::read_to_string(temp.path().join("mise.toml")).unwrap();
-        assert!(mise.contains("[tasks.version]"));
-        assert!(mise.contains("[tasks.release-check]"));
-        assert!(mise.find("[tasks.version]").unwrap() < mise.find("[_.pscaf]").unwrap());
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
@@ -822,11 +803,16 @@ mod tests {
     }
 
     #[test]
-    fn writes_nothing_by_default() {
+    fn writes_version_files_by_default() {
         let temp = Temp::new();
         let mut project = Project::new(temp.path().to_path_buf(), &InitRequest::default());
         project.stack = Some("uv".to_string());
         write_lifecycle(&project).unwrap();
-        assert_eq!(std::fs::read_dir(temp.path()).unwrap().count(), 0);
+        for rel in ["VERSION", "scripts/sync-version", "scripts/release-check"] {
+            assert!(temp.path().join(rel).is_file(), "{rel}");
+        }
+        assert!(!temp.path().join("AGENTS.md").exists());
+        assert!(!temp.path().join("Makefile").exists());
+        assert!(!temp.path().join(".github/workflows/ci.yml").exists());
     }
 }

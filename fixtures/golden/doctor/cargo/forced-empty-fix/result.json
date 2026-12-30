@@ -35,7 +35,7 @@
     },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "d7c3afe2e991bba77efef010135f0205beea883450fae79071066527231994ac"
+      "sha256": "8ead723bc8dba9feb4d6bf8c43286828e4e6ef2584405803daec4a0ff87691cd"
     },
     "demo/scripts/hello": {
       "mode": "0755",

@@ -42,7 +42,7 @@ OPTIONS
     --nogit, --no-git           Skip Git init and git add -A. Otherwise,
                                 existing changes in the target may be staged.
     --envrc                     Generate .envrc if it does not already exist.
-    --pkg <deb|appimage|flatpak>
+    --pkg <deb|appimage|flatpak|none>
                                 Generate packaging files and update the
                                 package task; inspect generated templates.
     -y, --yes                   Non-interactive: do not ask before creating a
@@ -77,6 +77,10 @@ TASKS
     mise run add <pkg>          uv add <pkg>
     mise run add-dev <pkg>      uv add --dev <pkg>
     mise run clean              remove build artifacts
+    mise run git-init           git init
+    mise run github-release     gh release create $VERSION
+    mise run version            bash scripts/sync-version
+    mise run release-check      bash scripts/release-check
 
 ADDING DEPENDENCIES
     mise run add pandas adds a runtime dependency; mise run add-dev pytest adds

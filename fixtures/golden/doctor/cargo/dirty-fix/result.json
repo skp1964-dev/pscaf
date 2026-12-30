@@ -11,6 +11,8 @@
   "commands": [],
   "dirs": [
     "demo",
+    "demo/debian",
+    "demo/debian/source",
     "demo/scripts",
     "demo/src"
   ],
@@ -31,13 +33,49 @@
       "mode": "0644",
       "sha256": "9078cab35d813e17efc90673eab4b3b1d0549f98bfdbe3657ddbf9f83923ad6c"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "67e124077be6318e7d9483b2b032fb910c806e867cf454734d2476086dd26be2"
+      "sha256": "c96e73cf502d55ab75ae0ce44625d5c76d38888382bf12e5a9e0fcf049edc026"
+    },
+    "demo/debian/changelog": {
+      "mode": "0644",
+      "sha256": "37f5cc00868fc8f2d870c719214b375955d40f463de8d0a708063a0ac62dae92"
+    },
+    "demo/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "demo/debian/control": {
+      "mode": "0644",
+      "sha256": "b22c24b6a21e0d00c197e0dac0cb605af845853721b2ea56272eb11026bfd503"
+    },
+    "demo/debian/copyright": {
+      "mode": "0644",
+      "sha256": "d072abcad584e882c8767be5f5edf203a21466a0e9b05c1f0c4c1832d6926eb2"
+    },
+    "demo/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "demo/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "demo/scripts/hello": {
       "mode": "0755",
       "sha256": "16422e055a05557f36db3191563dc28385e283c4a4474e4be80c587874fb12fc"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "demo/src/main.rs": {
       "mode": "0644",

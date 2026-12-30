@@ -16,6 +16,8 @@
     "direnv allow"
   ],
   "dirs": [
+    "debian",
+    "debian/source",
     "scripts",
     "src",
     "tests"
@@ -37,17 +39,53 @@
       "mode": "0644",
       "sha256": "b18c7c6c2b55ad48bf7e739aa8c81785cb144a2799fbce801d77860988ed591c"
     },
+    "VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "mise.toml": {
       "mode": "0644",
-      "sha256": "21baec1155d4de7c2346b5bd69da6ad4642f5ab91a3452b37cadb74f97fbf3fe"
+      "sha256": "54ff5ea77ba46fe433f407afc2617b729afa20542c6b1b9e6b3d3e07bd8fe777"
     },
     "pyproject.toml": {
       "mode": "0644",
       "sha256": "613cd71f2b0099f93d8b0263a5635fbceeecc3eea6a23d83501d86754a431abd"
     },
+    "debian/changelog": {
+      "mode": "0644",
+      "sha256": "d0f3fd3449ec5e4bb286b6c14046810d3d97079dfceb908f261826175eefd700"
+    },
+    "debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "debian/control": {
+      "mode": "0644",
+      "sha256": "ba7eb4232067baf778dab45fbc36982613dcc357e2dda4a603698f96325f3330"
+    },
+    "debian/copyright": {
+      "mode": "0644",
+      "sha256": "1c1b38e5fd4d71074f1448d07466d9ea6c9ce5cbfbb6004f101c582c449525a0"
+    },
+    "debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "scripts/hello": {
       "mode": "0755",
       "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "src/__init__.py": {
       "mode": "0644",

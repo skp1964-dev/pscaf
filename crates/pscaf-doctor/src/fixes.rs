@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use pscaf_core::{pscaf_metadata_block, TomlValue};
+use pscaf_core::{pscaf_metadata_block, TomlValue, RELEASE_CHECK, SYNC_VERSION};
 
 use crate::checks::{to_toml_value, Options};
 use crate::context::DoctorContext;
@@ -72,6 +72,35 @@ pub fn fix_chmod(root: PathBuf, rel: String, mode: u32) -> impl Fn() -> bool {
             return false;
         }
         chmod(&path, mode_of(&path) | (mode & 0o111)).is_ok()
+    }
+}
+
+/// Append a TOML table to an existing file when its header is absent.
+pub fn fix_append_text(root: PathBuf, rel: String, table: String) -> impl Fn() -> bool {
+    move || {
+        let path = root.join(&rel);
+        if !path.is_file() {
+            return false;
+        }
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            return false;
+        };
+        let Some(header) = table.lines().next() else {
+            return false;
+        };
+        if text.lines().any(|line| line.trim() == header) {
+            return false;
+        }
+        let base = text.trim_end_matches('\n');
+        let mut out = String::from(base);
+        if !out.is_empty() {
+            out.push_str("\n\n");
+        }
+        out.push_str(&table);
+        if !out.ends_with('\n') {
+            out.push('\n');
+        }
+        std::fs::write(&path, out).is_ok()
     }
 }
 
@@ -238,6 +267,61 @@ fn insert_tasks(text: &str, missing: &[(String, toml::Value)]) -> String {
     out
 }
 
+/// Best-effort version seed for a missing VERSION file.
+fn manifest_version(root: &Path) -> String {
+    for name in ["pyproject.toml", "pixi.toml", "Cargo.toml"] {
+        let Ok(text) = std::fs::read_to_string(root.join(name)) else {
+            continue;
+        };
+        for line in text.lines() {
+            let stripped = line.trim();
+            if let Some((key, rest)) = stripped.split_once('=') {
+                if key.trim() == "version" {
+                    let value = rest.trim().trim_end_matches(',').trim_matches('"');
+                    if !value.is_empty() {
+                        return value.to_string();
+                    }
+                }
+            }
+        }
+    }
+    if let Ok(text) = std::fs::read_to_string(root.join("package.json")) {
+        for line in text.lines() {
+            let stripped = line.trim();
+            if let Some((key, rest)) = stripped.split_once(':') {
+                if key.trim() == "\"version\"" {
+                    let value = rest.trim().trim_end_matches(',').trim_matches('"');
+                    if !value.is_empty() {
+                        return value.to_string();
+                    }
+                }
+            }
+        }
+    }
+    "0.1.0".to_string()
+}
+
+/// Write the scripts and VERSION file the lifecycle tasks invoke.
+fn ensure_lifecycle_files(root: &Path) {
+    let scripts = root.join("scripts");
+    for (name, content) in [
+        ("sync-version", SYNC_VERSION),
+        ("release-check", RELEASE_CHECK),
+    ] {
+        let path = scripts.join(name);
+        if !path.exists() {
+            let _ = std::fs::create_dir_all(&scripts);
+            if std::fs::write(&path, content).is_ok() {
+                let _ = chmod(&path, 0o755);
+            }
+        }
+    }
+    let version = root.join("VERSION");
+    if !version.exists() {
+        let _ = std::fs::write(&version, format!("{}\n", manifest_version(root)));
+    }
+}
+
 /// Add the missing mise task tables.
 pub fn fix_add_tasks(
     ctx: &DoctorContext,
@@ -268,6 +352,10 @@ pub fn fix_add_tasks(
         if missing.is_empty() {
             return false;
         }
-        std::fs::write(&path, insert_tasks(&text, &missing)).is_ok()
+        if std::fs::write(&path, insert_tasks(&text, &missing)).is_ok() {
+            ensure_lifecycle_files(&ctx.root);
+            return true;
+        }
+        false
     }
 }

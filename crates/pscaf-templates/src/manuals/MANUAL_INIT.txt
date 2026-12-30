@@ -34,7 +34,7 @@ COMMON ARGUMENTS
     --envrc                     Generate .envrc for uv, pixi, node, node-ts,
                                 react, react-native, go or cargo. Other stacks
                                 accept this flag but do not generate .envrc.
-    --pkg <deb|appimage|flatpak>
+    --pkg <deb|appimage|flatpak|none>
                                 Generate packaging files and update the
                                 package task; inspect generated templates.
     -y, --yes                   Non-interactive: never prompt for confirmation.

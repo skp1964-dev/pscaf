@@ -1,0 +1,12 @@
+Source: app
+Section: utils
+Priority: optional
+Maintainer: Unknown <unknown@example.com>
+Build-Depends: debhelper (>= 12)
+Standards-Version: 4.6.0
+
+Package: app
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: app
+ app packaged with pscaf.

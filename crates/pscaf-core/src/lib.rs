@@ -18,7 +18,7 @@ pub mod toml_value;
 
 pub use arg::{ArgKind, ArgSpec, ArgValue, InitRequest};
 pub use error::{Error, Result};
-pub use lifecycle::{finish, summary, summary_with};
+pub use lifecycle::{finish, summary, summary_with, RELEASE_CHECK, SYNC_VERSION};
 pub use metadata::{pscaf_metadata_block, write_pscaf_metadata};
 pub use plan::{
     undo_last, ApplyOptions, ApplyReport, ApplyStatus, Conflict, ConflictReason, Plan, PlanOp,

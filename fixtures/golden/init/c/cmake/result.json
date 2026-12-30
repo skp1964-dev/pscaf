@@ -20,6 +20,8 @@
   ],
   "dirs": [
     "app",
+    "app/debian",
+    "app/debian/source",
     "app/scripts",
     "app/src"
   ],
@@ -36,13 +38,49 @@
       "mode": "0644",
       "sha256": "7c3d54aeb8f1d9f3174e9332ebee424ca98872b3895612e842873e5221974bdc"
     },
+    "app/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "app/mise.toml": {
       "mode": "0644",
-      "sha256": "19058524c8a6e833bbae8b9fca89cdd5f6eac8fabf64d1d60e467d1181eaf775"
+      "sha256": "c0dcbfd7b9f82b53f13eaa97c7f6d74dfd6219a993b943949991cb96f3a47da5"
+    },
+    "app/debian/changelog": {
+      "mode": "0644",
+      "sha256": "84d7737fbf4e6e1959383129cc800536cb5382baa142a495097f816590d1dfb1"
+    },
+    "app/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "app/debian/control": {
+      "mode": "0644",
+      "sha256": "f391a90f15bb04bd1a539d1f987a66ffa98783451456f0950ab03c53f43d01b2"
+    },
+    "app/debian/copyright": {
+      "mode": "0644",
+      "sha256": "03baf90b9fd105420613e5202c0bb17f021362f5d14b10eee049fa1b5c5e5bb6"
+    },
+    "app/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "app/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "app/scripts/hello": {
       "mode": "0755",
       "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "app/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "app/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "app/src/main.c": {
       "mode": "0644",

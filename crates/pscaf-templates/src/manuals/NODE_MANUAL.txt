@@ -35,7 +35,7 @@ OPTIONS
     --nogit, --no-git           Skip Git init and git add -A. Otherwise,
                                 existing changes in the target may be staged.
     --envrc                     Generate .envrc if it does not already exist.
-    --pkg <deb|appimage|flatpak>
+    --pkg <deb|appimage|flatpak|none>
                                 Generate packaging files and update the
                                 package task; inspect generated templates.
     -y, --yes                   Non-interactive: do not ask before creating a
@@ -67,6 +67,10 @@ TASKS
     mise run fmt                npm run format
     mise run package            npm pack
     mise run clean              remove node_modules and build artifacts
+    mise run git-init           git init
+    mise run github-release     gh release create $VERSION
+    mise run version            bash scripts/sync-version
+    mise run release-check      bash scripts/release-check
 
 ADDING DEPENDENCIES
     npm install <pkg> adds a runtime dependency; npm install -D <pkg> adds a

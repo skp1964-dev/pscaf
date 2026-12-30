@@ -20,6 +20,8 @@
   ],
   "dirs": [
     "demo",
+    "demo/debian",
+    "demo/debian/source",
     "demo/packaging",
     "demo/packaging/appimage",
     "demo/scripts",
@@ -39,13 +41,41 @@
       "mode": "0644",
       "sha256": "2635509f47b6df6ac5b1e1b642c0853c9f287b865c5f99cdc6fffb8955c88168"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "0b836ec2486428977e5f730133b33cec0424b3d91807c3d02d1a5cbc7f05ea8e"
+      "sha256": "e9564dba766540f79f43ec7a9d3cecc94969b86912410a0b126883325eaf655c"
     },
     "demo/package.json": {
       "mode": "0644",
       "sha256": "6a11f08fe66560f1168be513134b2ede8de0be3dbd66b77ab54a6b8031359673"
+    },
+    "demo/debian/changelog": {
+      "mode": "0644",
+      "sha256": "37f5cc00868fc8f2d870c719214b375955d40f463de8d0a708063a0ac62dae92"
+    },
+    "demo/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "demo/debian/control": {
+      "mode": "0644",
+      "sha256": "b22c24b6a21e0d00c197e0dac0cb605af845853721b2ea56272eb11026bfd503"
+    },
+    "demo/debian/copyright": {
+      "mode": "0644",
+      "sha256": "d072abcad584e882c8767be5f5edf203a21466a0e9b05c1f0c4c1832d6926eb2"
+    },
+    "demo/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "demo/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "demo/packaging/appimage/AppRun": {
       "mode": "0755",
@@ -66,6 +96,14 @@
     "demo/scripts/hello": {
       "mode": "0755",
       "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "demo/src/index.js": {
       "mode": "0644",

@@ -43,10 +43,18 @@ decision the same day (D-17) renamed the development executable to
 | D-18 | Interactive agentic console | Add an explicit, feature-gated `pscaf agent console` launch in Phase 5, modeled on coding-agent TUIs but specialized for pscaf capabilities; host-approved plans only; deterministic fallback | ACCEPTED | 2026-12-21 | Owner direction: embedded agent layer should offer a specialized interactive console launch option |
 | D-20 | Ownership manifest introduction | `init` stays byte-identical to the reference (no manifest); the first `update` bootstraps `.pscaf/manifest.jsonc` from the current tree (matching files managed, differing files seeded and never overwritten); `update`/`undo` are new commands on top of the journaled Plan engine | ACCEPTED | 2026-12-21 | Owner chose the lazy manifest so the frozen parity contract stays intact; `update` is the natural owner of the manifest |
 | D-19 | Phase 1 scope split | Phase 1 delivers the CLI, project model, metadata writer and the 14 compiled-in stack generators at byte-exact parity; the JSONC manifest parser/validator, external plugin registry, `Plan`-emitting template engine and the plan/apply journal with dry-run/undo are deferred to Phases 2–3 where they are first exercised | ACCEPTED | 2026-12-21 | Owner confirmed the deferral; it moves two `PLAN.md` §8 Phase 1 bullets, noted there |
+| D-21 | Default packaging and lifecycle scaffolding | `init` writes Debian packaging, `VERSION`, `scripts/sync-version`, `scripts/release-check` and the `git-init`/`github-release`/`version`/`release-check` mise tasks by default for every stack; `--pkg none` opts out, `appimage`/`flatpak` add on top of deb; `doctor` reports missing lifecycle tasks (`tasks-missing`) and missing `[tool.uv]` (`uv-config-missing`) as fixable and restores the scripts/VERSION they invoke | ACCEPTED | 2026-12-30 | Owner request: packaging and release scaffolding were opt-in and easy to miss; supersedes the Debian part of D-08 (desktop/completions/autostart remain opt-in) |
 
 D-16 is superseded by D-17 for the binary name; its package-name choice
 stands. A reversal should be recorded with a new dated entry that
 supersedes the earlier one.
+
+On 2026-12-30 the owner accepted D-21 and, as part of it, explicitly
+approved updating the Python reference (`~/dotfiles/tools/pscaf`) in
+lockstep with pscaf2 — a standing exception to S-02/D-13 — and
+re-capturing all 128 golden fixtures from the updated reference. Both
+implementations were verified byte-exact afterwards (128 cases, 256
+runs).
 
 ## Decision record template
 

@@ -42,9 +42,13 @@
       "mode": "0644",
       "sha256": "9078cab35d813e17efc90673eab4b3b1d0549f98bfdbe3657ddbf9f83923ad6c"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "0bdef4288aa55cd2de70ae965b6441c78a8603de198ab5b55deb95486a422533"
+      "sha256": "0871d9b36f8fdfacf96100ae5cd87920756e14cf38f3af395ae174c8db82e649"
     },
     "demo/debian/changelog": {
       "mode": "0644",
@@ -73,6 +77,14 @@
     "demo/scripts/hello": {
       "mode": "0755",
       "sha256": "16422e055a05557f36db3191563dc28385e283c4a4474e4be80c587874fb12fc"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "demo/src/main.rs": {
       "mode": "0644",

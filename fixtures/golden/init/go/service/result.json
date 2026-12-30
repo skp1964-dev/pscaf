@@ -25,6 +25,8 @@
     "svc",
     "svc/cmd",
     "svc/cmd/svc",
+    "svc/debian",
+    "svc/debian/source",
     "svc/internal",
     "svc/scripts"
   ],
@@ -49,17 +51,45 @@
       "mode": "0644",
       "sha256": "9c8d0d6ddac0a02e7857953f773064d718cc6385f800ab96651a2efb89c6d246"
     },
+    "svc/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "svc/go.mod": {
       "mode": "0644",
       "sha256": "098e3c6bdca0e1ce5dd473ef30d273470afa69cdf9fd79f4b91bc8eb6d86ee7a"
     },
     "svc/mise.toml": {
       "mode": "0644",
-      "sha256": "6dc8c5216ec055dc3c90d5953e6871233338ab801e68823108ae40e7406a9c5a"
+      "sha256": "20878b71224e460297fa36c0fadf8c6fdc04d10e301c704cc9c6f387e41a2245"
     },
     "svc/cmd/svc/main.go": {
       "mode": "0644",
       "sha256": "94bed15ab339fea6b8150a8a8bba97365e9dd736d248755a545a14afd598757a"
+    },
+    "svc/debian/changelog": {
+      "mode": "0644",
+      "sha256": "577d4a16d4fac73282eed534ecba413189613accad4c752d55093a5f9388611b"
+    },
+    "svc/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "svc/debian/control": {
+      "mode": "0644",
+      "sha256": "f5f2a66a6c1d6aeeb976dd01eea7115845fccf450ce0c1ab70f5082dbd3a5589"
+    },
+    "svc/debian/copyright": {
+      "mode": "0644",
+      "sha256": "32ab14abbdd815e585f1e7425a5724a754c2f813c54494708f4fa5179c40d487"
+    },
+    "svc/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "svc/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "svc/internal/.gitkeep": {
       "mode": "0644",
@@ -68,6 +98,14 @@
     "svc/scripts/hello": {
       "mode": "0755",
       "sha256": "236377e81b6bd0c7214fdf72ffc12277fc7385ce2881960d5f8f15ceda426f84"
+    },
+    "svc/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "svc/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     }
   }
 }

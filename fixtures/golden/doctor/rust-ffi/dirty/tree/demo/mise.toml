@@ -25,7 +25,7 @@ description = "Run the FFI library tests"
 depends = ["build"]
 
 [tasks.package]
-run = "cargo package --allow-dirty"
+run = "dpkg-buildpackage -us -uc -b"
 description = "Create a Cargo package"
 depends = ["build"]
 
@@ -37,6 +37,22 @@ depends = ["build-release"]
 [tasks.clean]
 run = "cargo clean && rm -rf build build-dir .flatpak-builder install ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
 description = "Remove Cargo build and packaging artifacts"
+
+[tasks.git-init]
+run = "git init"
+description = "Initialize a new git repository"
+
+[tasks.github-release]
+run = "gh release create $VERSION --notes \"Release $VERSION\""
+description = "Create a GitHub release"
+
+[tasks.version]
+run = "bash scripts/sync-version"
+description = "Sync VERSION into project manifests"
+
+[tasks.release-check]
+run = "bash scripts/release-check"
+description = "Check that the tree is ready for a release"
 
 [_.pscaf]
 stack = "rust-ffi"

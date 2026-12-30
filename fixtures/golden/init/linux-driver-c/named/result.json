@@ -21,6 +21,8 @@
   ],
   "dirs": [
     "demo",
+    "demo/debian",
+    "demo/debian/source",
     "demo/scripts",
     "demo/src"
   ],
@@ -41,17 +43,53 @@
       "mode": "0644",
       "sha256": "21493c2625bf8ead4887aa8946a8eae508b22c9f8a7f2d8d07c56e6d20f6b669"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "9c53f6944b8dd2cb9fa9915cfe2b3c5a75ee8ffbafcb170ddb634000b0e1751a"
+      "sha256": "004b4741ec4ca094affaa64dcc10a1c8eed77be22957170135a6e2d3c384c1be"
     },
     "demo/my_mod.c": {
       "mode": "0644",
       "sha256": "c621d6df6e98de960a8a076a02540f3d8dac78d706cf0238713b3e740450b9df"
     },
+    "demo/debian/changelog": {
+      "mode": "0644",
+      "sha256": "37f5cc00868fc8f2d870c719214b375955d40f463de8d0a708063a0ac62dae92"
+    },
+    "demo/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "demo/debian/control": {
+      "mode": "0644",
+      "sha256": "b22c24b6a21e0d00c197e0dac0cb605af845853721b2ea56272eb11026bfd503"
+    },
+    "demo/debian/copyright": {
+      "mode": "0644",
+      "sha256": "d072abcad584e882c8767be5f5edf203a21466a0e9b05c1f0c4c1832d6926eb2"
+    },
+    "demo/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "demo/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "demo/scripts/load": {
       "mode": "0755",
       "sha256": "5c3783039f9b10e4607678f2ddf05e96f32bb0e10ffc12d2e7186bf660fe5efd"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "demo/scripts/unload": {
       "mode": "0755",

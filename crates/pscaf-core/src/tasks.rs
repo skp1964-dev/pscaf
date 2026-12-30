@@ -43,10 +43,48 @@ impl Task {
     }
 }
 
+/// The default lifecycle tasks appended to every stack's task list.
+pub const LIFECYCLE_TASKS: &[(&str, Task)] = &[
+    (
+        "git-init",
+        Task::described("git init", "Initialize a new git repository"),
+    ),
+    (
+        "github-release",
+        Task::described(
+            "gh release create $VERSION --notes \"Release $VERSION\"",
+            "Create a GitHub release",
+        ),
+    ),
+    (
+        "version",
+        Task::described(
+            "bash scripts/sync-version",
+            "Sync VERSION into project manifests",
+        ),
+    ),
+    (
+        "release-check",
+        Task::described(
+            "bash scripts/release-check",
+            "Check that the tree is ready for a release",
+        ),
+    ),
+];
+
 /// Render ordered mise task tables with descriptions and dependencies.
+///
+/// The default lifecycle tasks are appended unless the stack already
+/// defines tasks of the same name.
 pub fn mise_tasks(tasks: &[(&str, Task)]) -> String {
+    let mut all: Vec<(&str, Task)> = tasks.to_vec();
+    for (name, task) in LIFECYCLE_TASKS {
+        if !all.iter().any(|(existing, _)| *existing == *name) {
+            all.push((*name, task.clone()));
+        }
+    }
     let mut blocks = Vec::new();
-    for (name, task) in tasks {
+    for (name, task) in &all {
         let mut lines = vec![format!("[tasks.{name}]")];
         lines.push(format!("run = {}", TomlValue::from(task.run).render()));
         if let Some(description) = task.description {

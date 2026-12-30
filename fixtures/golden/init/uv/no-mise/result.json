@@ -17,6 +17,8 @@
   ],
   "dirs": [
     "demo",
+    "demo/debian",
+    "demo/debian/source",
     "demo/scripts",
     "demo/src",
     "demo/tests"
@@ -38,17 +40,53 @@
       "mode": "0644",
       "sha256": "f1d801892320239340b6ad16f6d19a5803bd7d12b455250e5795ee0385b8ac53"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "8ef5c52b3d9b78b2b1a05e339a2e1bca655a747dab969ab9f3d54afd06b13a4c"
+      "sha256": "dbe9c23e285e33ccd70a718cf31d0daedbdad7df9f9e57ac9479c6e4c0b790cc"
     },
     "demo/pyproject.toml": {
       "mode": "0644",
       "sha256": "a2b60b2bfa62d55497ef76e4110c55e93ff256887669362365cbfc1012c38cc2"
     },
+    "demo/debian/changelog": {
+      "mode": "0644",
+      "sha256": "37f5cc00868fc8f2d870c719214b375955d40f463de8d0a708063a0ac62dae92"
+    },
+    "demo/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "demo/debian/control": {
+      "mode": "0644",
+      "sha256": "b22c24b6a21e0d00c197e0dac0cb605af845853721b2ea56272eb11026bfd503"
+    },
+    "demo/debian/copyright": {
+      "mode": "0644",
+      "sha256": "d072abcad584e882c8767be5f5edf203a21466a0e9b05c1f0c4c1832d6926eb2"
+    },
+    "demo/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "demo/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "demo/scripts/hello": {
       "mode": "0755",
       "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "demo/src/__init__.py": {
       "mode": "0644",

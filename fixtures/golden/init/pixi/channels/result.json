@@ -23,6 +23,8 @@
   ],
   "dirs": [
     "ml",
+    "ml/debian",
+    "ml/debian/source",
     "ml/scripts",
     "ml/src",
     "ml/tests"
@@ -48,17 +50,53 @@
       "mode": "0644",
       "sha256": "ad939aadb4aae2699de94f2efbf4f102141f7f7a4d2a1c561bdb369a8f7c952e"
     },
+    "ml/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "ml/mise.toml": {
       "mode": "0644",
-      "sha256": "68d79103a955a9262d762ec2512096aa22e4f80d1fc95f4befdc11fc43e8b9b4"
+      "sha256": "3b0cd10030e210baa2b6e2e44dfa98c01cea8b446e5ef1dd2f61b515d01786fb"
     },
     "ml/pixi.toml": {
       "mode": "0644",
       "sha256": "d668be44749939f70188ecc9c24ff1cb83cd6bf6ec2c5e39844c57dfa26b3389"
     },
+    "ml/debian/changelog": {
+      "mode": "0644",
+      "sha256": "c35179873603127b8f4f5a115bbf05299d6048838f7a96ef26507730b503e92b"
+    },
+    "ml/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "ml/debian/control": {
+      "mode": "0644",
+      "sha256": "0b4359870ff59db1779a2140969eccbca6937a1be43453d23f9ca1e2b1991d6b"
+    },
+    "ml/debian/copyright": {
+      "mode": "0644",
+      "sha256": "ac4d17f68daec848f4a696e53b5ecf06ca98777324dc3bb10248605c9a11f179"
+    },
+    "ml/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "ml/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "ml/scripts/hello": {
       "mode": "0755",
       "sha256": "cbc634b2010949dd607c8ac9d7414714296cb3c92a00326b429d8240370dfb81"
+    },
+    "ml/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "ml/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "ml/src/__init__.py": {
       "mode": "0644",

@@ -21,6 +21,8 @@
   ],
   "dirs": [
     "app",
+    "app/debian",
+    "app/debian/source",
     "app/scripts",
     "app/src",
     "app/tests"
@@ -46,17 +48,53 @@
       "mode": "0644",
       "sha256": "9bee3fa601876470493832ecce8271ce771156e8dfae5d41771091f45a5a0482"
     },
+    "app/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "app/mise.toml": {
       "mode": "0644",
-      "sha256": "2041d32e83ce6d6899b6565c1b66b4d7a84fb3260332a60e51618a84c47d6111"
+      "sha256": "2096d96eb38aabe38d6db483b8b5611bdc2705a6d8836b1feebc1c1be7805916"
     },
     "app/pyproject.toml": {
       "mode": "0644",
       "sha256": "750352c2f0db9c51f31e2f050a1a56ee36449c6768557ae47c2f3467b735782f"
     },
+    "app/debian/changelog": {
+      "mode": "0644",
+      "sha256": "84d7737fbf4e6e1959383129cc800536cb5382baa142a495097f816590d1dfb1"
+    },
+    "app/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "app/debian/control": {
+      "mode": "0644",
+      "sha256": "f391a90f15bb04bd1a539d1f987a66ffa98783451456f0950ab03c53f43d01b2"
+    },
+    "app/debian/copyright": {
+      "mode": "0644",
+      "sha256": "03baf90b9fd105420613e5202c0bb17f021362f5d14b10eee049fa1b5c5e5bb6"
+    },
+    "app/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "app/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "app/scripts/hello": {
       "mode": "0755",
       "sha256": "ad61e5e995c3e62b7287a576910750f24a6dc1a846b11e29f5757b9ef492c3e1"
+    },
+    "app/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "app/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "app/src/__init__.py": {
       "mode": "0644",

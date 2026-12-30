@@ -33,7 +33,7 @@ description = "Run the CTest suite (imports the extension)"
 depends = ["build"]
 
 [tasks.package]
-run = "cpack --config build/CPackConfig.cmake"
+run = "dpkg-buildpackage -us -uc -b"
 description = "Create a package with CPack"
 depends = ["build"]
 
@@ -45,6 +45,22 @@ depends = ["build"]
 [tasks.clean]
 run = "rm -rf build build-dir .flatpak-builder build install dist ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
 description = "Remove build, install and packaging artifacts"
+
+[tasks.git-init]
+run = "git init"
+description = "Initialize a new git repository"
+
+[tasks.github-release]
+run = "gh release create $VERSION --notes \"Release $VERSION\""
+description = "Create a GitHub release"
+
+[tasks.version]
+run = "bash scripts/sync-version"
+description = "Sync VERSION into project manifests"
+
+[tasks.release-check]
+run = "bash scripts/release-check"
+description = "Check that the tree is ready for a release"
 
 [_.pscaf]
 stack = "python-c-ext"

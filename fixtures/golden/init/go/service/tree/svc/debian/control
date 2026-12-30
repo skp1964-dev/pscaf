@@ -1,0 +1,12 @@
+Source: svc
+Section: utils
+Priority: optional
+Maintainer: Unknown <unknown@example.com>
+Build-Depends: debhelper (>= 12)
+Standards-Version: 4.6.0
+
+Package: svc
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: svc
+ svc packaged with pscaf.

@@ -35,7 +35,7 @@ OPTIONS
     --nogit, --no-git           Skip Git init and git add -A. Otherwise,
                                 existing changes in the target may be staged.
     --envrc                     Generate .envrc if it does not already exist.
-    --pkg <deb|appimage|flatpak>
+    --pkg <deb|appimage|flatpak|none>
                                 Generate packaging files and update the
                                 package task; inspect generated templates.
     -y, --yes                   Non-interactive: do not ask before creating a
@@ -69,6 +69,10 @@ TASKS
     mise run package            cargo package --allow-dirty
     mise run add <pkg>          cargo add <pkg>
     mise run clean              cargo clean + cleanup
+    mise run git-init           git init
+    mise run github-release     gh release create $VERSION
+    mise run version            bash scripts/sync-version
+    mise run release-check      bash scripts/release-check
 
 PROJECT METADATA
     Each generated mise.toml records the stack and options under

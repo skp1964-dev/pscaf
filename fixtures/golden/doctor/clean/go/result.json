@@ -10,6 +10,8 @@
   "commands": [],
   "dirs": [
     "demo",
+    "demo/debian",
+    "demo/debian/source",
     "demo/scripts"
   ],
   "files": {
@@ -33,6 +35,10 @@
       "mode": "0644",
       "sha256": "40baa483b9d55934d75ac3310e237399da9fe41fdc3d589701d0b21d10f8b0ef"
     },
+    "demo/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "demo/go.mod": {
       "mode": "0644",
       "sha256": "8494911f98b71323092a2e264d2ad15e42528ae505a19e8b92bd81861317cdd3"
@@ -43,11 +49,43 @@
     },
     "demo/mise.toml": {
       "mode": "0644",
-      "sha256": "c7ff8755bf97a3ee4861bf645d43c8d64c49185b6d4e484703a4fd6f62db1f2c"
+      "sha256": "4f498742f0b7b051508cfcc975840bdb6ddd9c24df6fc6a39220252d15ae5086"
+    },
+    "demo/debian/changelog": {
+      "mode": "0644",
+      "sha256": "37f5cc00868fc8f2d870c719214b375955d40f463de8d0a708063a0ac62dae92"
+    },
+    "demo/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "demo/debian/control": {
+      "mode": "0644",
+      "sha256": "b22c24b6a21e0d00c197e0dac0cb605af845853721b2ea56272eb11026bfd503"
+    },
+    "demo/debian/copyright": {
+      "mode": "0644",
+      "sha256": "d072abcad584e882c8767be5f5edf203a21466a0e9b05c1f0c4c1832d6926eb2"
+    },
+    "demo/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "demo/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "demo/scripts/hello": {
       "mode": "0755",
       "sha256": "236377e81b6bd0c7214fdf72ffc12277fc7385ce2881960d5f8f15ceda426f84"
+    },
+    "demo/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "demo/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     }
   }
 }

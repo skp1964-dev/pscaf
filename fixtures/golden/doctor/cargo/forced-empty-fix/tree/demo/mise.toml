@@ -68,6 +68,22 @@ description = "Add a dependency to Cargo.toml"
 run = "cargo clean && rm -rf build build-dir .flatpak-builder install dist ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
 description = "Remove Cargo build and packaging artifacts"
 
+[tasks.git-init]
+run = "git init"
+description = "Initialize a new git repository"
+
+[tasks.github-release]
+run = "gh release create $VERSION --notes \"Release $VERSION\""
+description = "Create a GitHub release"
+
+[tasks.version]
+run = "bash scripts/sync-version"
+description = "Sync VERSION into project manifests"
+
+[tasks.release-check]
+run = "bash scripts/release-check"
+description = "Check that the tree is ready for a release"
+
 [_.pscaf]
 stack = "cargo"
 schema = 1

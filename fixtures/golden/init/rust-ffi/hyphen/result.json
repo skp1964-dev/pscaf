@@ -18,6 +18,8 @@
   ],
   "dirs": [
     "my-lib",
+    "my-lib/debian",
+    "my-lib/debian/source",
     "my-lib/examples",
     "my-lib/include",
     "my-lib/scripts",
@@ -36,9 +38,37 @@
       "mode": "0644",
       "sha256": "b1012fc273e8e0ff6003d40c741723bcba7e884ed09f0d5ad12b442549a1e1f9"
     },
+    "my-lib/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "my-lib/mise.toml": {
       "mode": "0644",
-      "sha256": "93794ed30ddebc3ccb1a806536a83b2f47c23b0a4a8bbc11ea511189e1f1f55c"
+      "sha256": "973aa65b79627a62642300b845894331a54cc8b048a6dd1a80d2227ab477ad26"
+    },
+    "my-lib/debian/changelog": {
+      "mode": "0644",
+      "sha256": "73cab655c35acaf886f7026c66274da2373e8f309fafd4fa7a288ad4275fd80a"
+    },
+    "my-lib/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "my-lib/debian/control": {
+      "mode": "0644",
+      "sha256": "b5b43cb7311bb0105fe31a8885ec27ec02b60471574da2d0663038641d9dafe7"
+    },
+    "my-lib/debian/copyright": {
+      "mode": "0644",
+      "sha256": "f1bafabf6d85ca637fbe7c4d037d0827d37062495bf919ab1ad1734a27f20d50"
+    },
+    "my-lib/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "my-lib/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
     },
     "my-lib/examples/demo.rs": {
       "mode": "0644",
@@ -51,6 +81,14 @@
     "my-lib/scripts/hello": {
       "mode": "0755",
       "sha256": "e98b6634f8eaeb8d6f6ccc1437b6816587c1b573c27050e8f2fb24cb2d03eb59"
+    },
+    "my-lib/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "my-lib/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "my-lib/src/lib.rs": {
       "mode": "0644",

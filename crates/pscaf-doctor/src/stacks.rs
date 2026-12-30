@@ -57,7 +57,12 @@ fn diagnose_uv(ctx: &DoctorContext) -> Vec<Issue> {
         if !has_uv {
             issues.push(
                 Issue::warning("uv-config-missing", "pyproject.toml is missing [tool.uv]")
-                    .at("pyproject.toml"),
+                    .at("pyproject.toml")
+                    .repaired_by(crate::fixes::fix_append_text(
+                        ctx.root.clone(),
+                        "pyproject.toml".to_string(),
+                        "[tool.uv]\ndev-dependencies = []\n".to_string(),
+                    )),
             );
         }
     }

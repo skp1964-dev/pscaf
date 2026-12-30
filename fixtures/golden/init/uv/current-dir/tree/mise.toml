@@ -61,7 +61,7 @@ description = "Type-check sources with mypy"
 depends = ["install"]
 
 [tasks.package]
-run = "uv build"
+run = "dpkg-buildpackage -us -uc -b"
 description = "Build distribution packages with uv"
 depends = ["build"]
 
@@ -76,6 +76,22 @@ description = "Add a development dependency with uv"
 [tasks.clean]
 run = "rm -rf build build-dir .flatpak-builder dist build *.egg-info ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
 description = "Remove build, dist and packaging artifacts"
+
+[tasks.git-init]
+run = "git init"
+description = "Initialize a new git repository"
+
+[tasks.github-release]
+run = "gh release create $VERSION --notes \"Release $VERSION\""
+description = "Create a GitHub release"
+
+[tasks.version]
+run = "bash scripts/sync-version"
+description = "Sync VERSION into project manifests"
+
+[tasks.release-check]
+run = "bash scripts/release-check"
+description = "Check that the tree is ready for a release"
 
 [_.pscaf]
 stack = "uv"

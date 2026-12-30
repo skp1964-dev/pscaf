@@ -374,7 +374,7 @@ fn build_command(registry: &Registry) -> Command {
                     .long("pkg")
                     .value_name("PKG")
                     .num_args(1)
-                    .help("Generate packaging support (deb, future: appimage, flatpak)"),
+                    .help("Packaging flavour (default: deb): deb, appimage, flatpak, none"),
             )
             .arg(
                 Arg::new("lifecycle")

@@ -21,6 +21,8 @@
   ],
   "dirs": [
     "app",
+    "app/debian",
+    "app/debian/source",
     "app/scripts",
     "app/src",
     "app/tests"
@@ -42,17 +44,53 @@
       "mode": "0644",
       "sha256": "597b65fbb07b2c502a4aab22c5e66a5becd5cb563e01a8bca102688b73e46d20"
     },
+    "app/VERSION": {
+      "mode": "0644",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
     "app/mise.toml": {
       "mode": "0644",
-      "sha256": "1f72dcb17fe20f8d4832e7c0c4e49fcfd67f43abb161235a6c6859e6807fb784"
+      "sha256": "8ff1579ae03ac9b28e42ab4642f5e47484190ac689afe7a5a038104d84407bc8"
     },
     "app/package.json": {
       "mode": "0644",
       "sha256": "d6540d9607f3d3cad60c8f9288b0597ac3fb0d9cc82bafe4c0b7c62762e34635"
     },
+    "app/debian/changelog": {
+      "mode": "0644",
+      "sha256": "84d7737fbf4e6e1959383129cc800536cb5382baa142a495097f816590d1dfb1"
+    },
+    "app/debian/compat": {
+      "mode": "0644",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    "app/debian/control": {
+      "mode": "0644",
+      "sha256": "f391a90f15bb04bd1a539d1f987a66ffa98783451456f0950ab03c53f43d01b2"
+    },
+    "app/debian/copyright": {
+      "mode": "0644",
+      "sha256": "03baf90b9fd105420613e5202c0bb17f021362f5d14b10eee049fa1b5c5e5bb6"
+    },
+    "app/debian/rules": {
+      "mode": "0644",
+      "sha256": "9e4a977c95a3ead6971b95b0eed5be68108815d5bfb27dac9f7f5f100f6db1aa"
+    },
+    "app/debian/source/format": {
+      "mode": "0644",
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
     "app/scripts/hello": {
       "mode": "0755",
       "sha256": "74140993378002f720cfae76026639f25715d2d557120a8492aa2d30da60f24b"
+    },
+    "app/scripts/release-check": {
+      "mode": "0755",
+      "sha256": "bd24e2f61b6f9d2e36e38a0dd648cf3ae40fdf6a94c7bb86c1092c7986e8a1ae"
+    },
+    "app/scripts/sync-version": {
+      "mode": "0755",
+      "sha256": "4bcf646549006b4fc23ff67a1fe3e65ab63d39409d19973c1346568d2c91f3ab"
     },
     "app/src/index.js": {
       "mode": "0644",

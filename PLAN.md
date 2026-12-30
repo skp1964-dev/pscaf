@@ -7,7 +7,8 @@ Phase 1 next.
 **Home:** `/home/sysadmin/Projects/02-pscaf` — standalone repository for the
 next-generation Rust `pscaf` (working label `pscaf2`).
 **Reference implementation:** `~/dotfiles/tools/pscaf` (Python `pscaf 0.1.0`,
-left operational and unchanged while `pscaf2` is developed here).
+left operational; updated in lockstep only for owner-approved changes
+such as D-21).
 **Reference project:** `~/Projects/oc-context-studio` (lifecycle capabilities
 being back-ported).
 **Supersedes:** the stack-expansion plan kept in
@@ -717,10 +718,12 @@ The Python implementation remains the reference until Phase 6.
   (Progress 2026-12-21: doctor parity is done for all 50 Phase 2 fixtures;
   the Plan/apply engine with journal and `undo` is implemented in
   `pscaf-core` with tests; `pscaf-manifest` and the `update`/`undo`
-  commands exist with the lazy-manifest policy of D-20. The lifecycle
-  generators are available as opt-in init flags (`--lifecycle`, `--ci`,
-  `--desktop`, `--completions`, `--autostart`) so default output stays
-  parity-exact. The update policy now covers conflict refusal,
+  commands exist with the lazy-manifest policy of D-20. The agent/CI
+  lifecycle extras remain opt-in init flags (`--lifecycle`, `--ci`,
+  `--desktop`, `--completions`, `--autostart`); since D-21 (2026-12-30)
+  Debian packaging, the version scaffolding and the lifecycle mise tasks
+  are part of the default init output, with the Python reference updated
+  in lockstep and the golden fixtures re-captured. The update policy now covers conflict refusal,
   `--force`, `--dry-run`, `--prune`, `--interactive` per-file
   resolution and executable-bit repair.)
 
@@ -1028,6 +1031,24 @@ but the development executable is named `pscafng`.)*
 - The console is feature-gated, never writes files directly, requires host
   plan approval for mutations, and falls back to a deterministic local
   console when no model is configured.
+
+**D-21 Default packaging and lifecycle scaffolding** *(ACCEPTED 2026-12-30)*
+- `pscaf init <stack>` writes Debian packaging, `VERSION`,
+  `scripts/sync-version`, `scripts/release-check` and the `git-init`,
+  `github-release`, `version` and `release-check` mise tasks by default
+  for every stack.
+- `--pkg none` opts out of packaging; `appimage`/`flatpak` add on top of
+  the Debian packaging; the `package` task is updated accordingly.
+- `pscaf doctor` reports missing lifecycle tasks (`tasks-missing`) and a
+  missing `[tool.uv]` (`uv-config-missing`) as fixable issues; the
+  tasks-missing repair also restores the scripts and a VERSION file
+  seeded from the project manifest when they are absent.
+- `--lifecycle` keeps gating the agent/CI extras (AGENTS.md, Makefile,
+  CI workflows).
+- Supersedes the Debian part of D-08; desktop/completions/autostart stay
+  opt-in. The Python reference was updated in lockstep (owner-approved
+  exception to D-13/S-02) and all 128 golden fixtures were re-captured
+  from it; parity verified byte-exact (128 cases, 256 runs).
 
 ---
 

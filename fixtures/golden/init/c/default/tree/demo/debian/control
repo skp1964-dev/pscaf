@@ -1,0 +1,12 @@
+Source: demo
+Section: utils
+Priority: optional
+Maintainer: Unknown <unknown@example.com>
+Build-Depends: debhelper (>= 12)
+Standards-Version: 4.6.0
+
+Package: demo
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: demo
+ demo packaged with pscaf.

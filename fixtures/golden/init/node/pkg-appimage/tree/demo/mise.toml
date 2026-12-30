@@ -59,6 +59,22 @@ depends = ["build"]
 run = "rm -rf build build-dir .flatpak-builder node_modules dist coverage *.tgz ../*.deb ../*.changes ../*.buildinfo debian/.debhelper debian/files debian/*.substvars"
 description = "Remove node_modules, dist and packaging artifacts"
 
+[tasks.git-init]
+run = "git init"
+description = "Initialize a new git repository"
+
+[tasks.github-release]
+run = "gh release create $VERSION --notes \"Release $VERSION\""
+description = "Create a GitHub release"
+
+[tasks.version]
+run = "bash scripts/sync-version"
+description = "Sync VERSION into project manifests"
+
+[tasks.release-check]
+run = "bash scripts/release-check"
+description = "Check that the tree is ready for a release"
+
 [_.pscaf]
 stack = "node"
 schema = 1
