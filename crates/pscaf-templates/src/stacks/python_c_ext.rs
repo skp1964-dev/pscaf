@@ -1,5 +1,7 @@
 //! mise + python-c-ext project stack (CMake Python C extension).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -136,12 +138,12 @@ fn write_project(p: &Project, cmake: &str) -> Result<()> {
 }
 
 /// mise + python-c-ext (CMake Python C extension).
-pub static PYTHON_C_EXT: Stack = Stack {
-    name: "python-c-ext",
-    summary: "mise + python-c-ext (CMake Python C extension)",
-    manual: PYTHON_C_EXT_MANUAL,
-    args: python_c_ext_args,
-    generate: generate_python_c_ext,
-    detect: Some(detect_python_c_ext),
-    render: Some(render_python_c_ext),
-};
+pub static PYTHON_C_EXT: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "python-c-ext".to_string(),
+    summary: "mise + python-c-ext (CMake Python C extension)".to_string(),
+    manual: PYTHON_C_EXT_MANUAL.to_string(),
+    args: Box::new(python_c_ext_args),
+    generate: Box::new(generate_python_c_ext),
+    detect: Some(Box::new(detect_python_c_ext)),
+    render: Some(Box::new(render_python_c_ext)),
+});

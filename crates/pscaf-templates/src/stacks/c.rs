@@ -1,5 +1,7 @@
 //! mise + c project stack (CMake/CTest/CPack).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -118,12 +120,12 @@ fn write_project(p: &Project, cmake: &str) -> Result<()> {
 }
 
 /// mise + c (CMake/CTest/CPack).
-pub static C: Stack = Stack {
-    name: "c",
-    summary: "mise + c (CMake/CTest/CPack)",
-    manual: C_MANUAL,
-    args: c_args,
-    generate: generate_c,
-    detect: Some(detect_c),
-    render: Some(render_c),
-};
+pub static C: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "c".to_string(),
+    summary: "mise + c (CMake/CTest/CPack)".to_string(),
+    manual: C_MANUAL.to_string(),
+    args: Box::new(c_args),
+    generate: Box::new(generate_c),
+    detect: Some(Box::new(detect_c)),
+    render: Some(Box::new(render_c)),
+});

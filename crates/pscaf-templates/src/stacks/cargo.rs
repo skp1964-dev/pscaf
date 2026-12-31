@@ -1,5 +1,7 @@
 //! mise + cargo project stack (basic Rust binary).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -160,12 +162,12 @@ fn write_project(p: &Project, rust: &str) -> Result<()> {
 }
 
 /// mise + cargo (basic Rust project).
-pub static CARGO: Stack = Stack {
-    name: "cargo",
-    summary: "mise + cargo (basic Rust project)",
-    manual: CARGO_MANUAL,
-    args: cargo_args,
-    generate: generate_cargo,
-    detect: Some(detect_cargo),
-    render: Some(render_cargo),
-};
+pub static CARGO: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "cargo".to_string(),
+    summary: "mise + cargo (basic Rust project)".to_string(),
+    manual: CARGO_MANUAL.to_string(),
+    args: Box::new(cargo_args),
+    generate: Box::new(generate_cargo),
+    detect: Some(Box::new(detect_cargo)),
+    render: Some(Box::new(render_cargo)),
+});

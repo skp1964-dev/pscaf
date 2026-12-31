@@ -94,3 +94,37 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 14
+
+  parity:
+    name: Golden-fixture parity
+    runs-on: ubuntu-24.04
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Run parity harness (Python reference + Rust)
+        run: ./scripts/parity
+
+  conformance:
+    name: Plugin contract matrix
+    runs-on: ubuntu-24.04
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Run plugin conformance tests
+        run: cargo test -p pscaf-plugin-testkit -p pscaf-plugin -p pscaf-manifest --locked

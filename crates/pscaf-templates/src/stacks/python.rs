@@ -1,5 +1,7 @@
 //! mise + uv and mise + pixi Python project stacks.
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, summary, write, ArgSpec, InitRequest, Project,
     Result, Stack, Task, TomlValue,
@@ -314,23 +316,23 @@ fn write_pixi(p: &Project) -> Result<()> {
 }
 
 /// mise + uv (PyPI packages, standard Python).
-pub static UV: Stack = Stack {
-    name: "uv",
-    summary: "mise + uv (PyPI packages, standard Python)",
-    manual: UV_MANUAL,
-    args: python_args,
-    generate: generate_uv,
-    detect: Some(detect_uv),
-    render: Some(write_uv),
-};
+pub static UV: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "uv".to_string(),
+    summary: "mise + uv (PyPI packages, standard Python)".to_string(),
+    manual: UV_MANUAL.to_string(),
+    args: Box::new(python_args),
+    generate: Box::new(generate_uv),
+    detect: Some(Box::new(detect_uv)),
+    render: Some(Box::new(write_uv)),
+});
 
 /// mise + pixi (conda-forge packages, ML stacks).
-pub static PIXI: Stack = Stack {
-    name: "pixi",
-    summary: "mise + pixi (conda-forge packages, ML stacks)",
-    manual: PIXI_MANUAL,
-    args: pixi_args,
-    generate: generate_pixi,
-    detect: Some(detect_pixi),
-    render: Some(write_pixi),
-};
+pub static PIXI: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "pixi".to_string(),
+    summary: "mise + pixi (conda-forge packages, ML stacks)".to_string(),
+    manual: PIXI_MANUAL.to_string(),
+    args: Box::new(pixi_args),
+    generate: Box::new(generate_pixi),
+    detect: Some(Box::new(detect_pixi)),
+    render: Some(Box::new(write_pixi)),
+});

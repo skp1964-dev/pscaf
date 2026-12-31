@@ -17,28 +17,32 @@ pub mod react_native;
 pub mod rust_ffi;
 
 use pscaf_core::{Registry, Stack};
+use std::sync::LazyLock;
 
-/// All bundled stacks in registration order.
-pub static STACKS: &[&Stack] = &[
-    &python::UV,
-    &python::PIXI,
-    &node::NODE,
-    &node::NODE_TS,
-    &react::REACT,
-    &react_native::REACT_NATIVE,
-    &go::GO,
-    &linux_driver_c::LINUX_DRIVER_C,
-    &linux_driver_rust::LINUX_DRIVER_RUST,
-    &c::C,
-    &cpp::CPP,
-    &python_c_ext::PYTHON_C_EXT,
-    &rust_ffi::RUST_FFI,
-    &cargo::CARGO,
-];
+/// All bundled stacks in registration order (referenced by their `LazyLock`).
+pub static STACKS: LazyLock<Vec<&'static Stack>> = LazyLock::new(|| {
+    vec![
+        &*python::UV,
+        &*python::PIXI,
+        &*node::NODE,
+        &*node::NODE_TS,
+        &*react::REACT,
+        &*react_native::REACT_NATIVE,
+        &*go::GO,
+        &*linux_driver_c::LINUX_DRIVER_C,
+        &*linux_driver_rust::LINUX_DRIVER_RUST,
+        &*c::C,
+        &*cpp::CPP,
+        &*python_c_ext::PYTHON_C_EXT,
+        &*rust_ffi::RUST_FFI,
+        &*cargo::CARGO,
+    ]
+});
 
 /// The registry of bundled stacks.
 pub fn registry() -> Registry {
-    Registry::new(STACKS)
+    // `&'static Stack` is `Copy`, so cloning the vec just copies references.
+    Registry::new((*STACKS).clone())
 }
 
 /// Compiled-in plugin manifests as (logical root, JSONC text).
@@ -120,16 +124,16 @@ mod tests {
                     "stack {} is declared twice",
                     stack.name
                 );
-                let known = STACKS
+                let known = (&*STACKS)
                     .iter()
                     .find(|candidate| candidate.name == stack.name)
                     .unwrap_or_else(|| panic!("manifest declares unknown stack {}", stack.name));
                 assert_eq!(known.summary, stack.summary, "{} summary", stack.name);
             }
         }
-        for stack in STACKS {
+        for stack in &*STACKS {
             assert!(
-                declared.contains(stack.name),
+                declared.contains(&stack.name),
                 "stack {} has no bundled plugin manifest",
                 stack.name
             );

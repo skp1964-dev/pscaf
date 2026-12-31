@@ -1,5 +1,7 @@
 //! mise + react project stack (Vite + React + TypeScript).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, summary_with, write, ArgSpec, InitRequest, Project,
     Result, Stack, Task, TomlValue,
@@ -174,12 +176,12 @@ fn write_react(p: &Project) -> Result<()> {
 }
 
 /// mise + react (Vite + React + TypeScript).
-pub static REACT: Stack = Stack {
-    name: "react",
-    summary: "mise + react (Vite + React + TypeScript)",
-    manual: REACT_MANUAL,
-    args: react_args,
-    generate: generate_react,
-    detect: Some(detect_react),
-    render: Some(write_react),
-};
+pub static REACT: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "react".to_string(),
+    summary: "mise + react (Vite + React + TypeScript)".to_string(),
+    manual: REACT_MANUAL.to_string(),
+    args: Box::new(react_args),
+    generate: Box::new(generate_react),
+    detect: Some(Box::new(detect_react)),
+    render: Some(Box::new(write_react)),
+});

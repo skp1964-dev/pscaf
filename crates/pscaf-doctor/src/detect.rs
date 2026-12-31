@@ -40,7 +40,7 @@ pub fn detect_stack(registry: &Registry, root: &Path, requested: Option<&str>) -
     }
     let mut candidates = Vec::new();
     for stack in registry.sorted() {
-        if stack.detect.map(|detect| detect(root)).unwrap_or(false) {
+        if stack.detects(root) {
             candidates.push(stack.name.to_string());
         }
     }

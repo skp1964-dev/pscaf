@@ -1,5 +1,7 @@
 //! mise + rust-ffi project stack (Rust cdylib + C header).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -138,12 +140,12 @@ fn write_project(p: &Project, rust: &str) -> Result<()> {
 }
 
 /// mise + rust-ffi (Rust cdylib + C header).
-pub static RUST_FFI: Stack = Stack {
-    name: "rust-ffi",
-    summary: "mise + rust-ffi (Rust cdylib + C header)",
-    manual: RUST_FFI_MANUAL,
-    args: rust_ffi_args,
-    generate: generate_rust_ffi,
-    detect: Some(detect_rust_ffi),
-    render: Some(render_rust_ffi),
-};
+pub static RUST_FFI: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "rust-ffi".to_string(),
+    summary: "mise + rust-ffi (Rust cdylib + C header)".to_string(),
+    manual: RUST_FFI_MANUAL.to_string(),
+    args: Box::new(rust_ffi_args),
+    generate: Box::new(generate_rust_ffi),
+    detect: Some(Box::new(detect_rust_ffi)),
+    render: Some(Box::new(render_rust_ffi)),
+});

@@ -1,5 +1,7 @@
 //! mise + go project stack (Go modules).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, summary_with, write, ArgSpec, InitRequest, Project,
     Result, Stack, Task, TomlValue,
@@ -187,12 +189,12 @@ fn write_go(p: &Project, go: &str, module: &str, service: bool) -> Result<()> {
 }
 
 /// mise + go (Go modules).
-pub static GO: Stack = Stack {
-    name: "go",
-    summary: "mise + go (Go modules)",
-    manual: GO_MANUAL,
-    args: go_args,
-    generate: generate_go,
-    detect: Some(detect_go),
-    render: Some(render_go),
-};
+pub static GO: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "go".to_string(),
+    summary: "mise + go (Go modules)".to_string(),
+    manual: GO_MANUAL.to_string(),
+    args: Box::new(go_args),
+    generate: Box::new(generate_go),
+    detect: Some(Box::new(detect_go)),
+    render: Some(Box::new(render_go)),
+});

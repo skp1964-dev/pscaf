@@ -1,5 +1,7 @@
 //! Out-of-tree Linux kernel module stack (C).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -220,12 +222,12 @@ fn write_project(p: &Project, module: &str, kernel: Option<&str>) -> Result<()> 
 }
 
 /// mise + linux-driver-c (out-of-tree kernel module, C).
-pub static LINUX_DRIVER_C: Stack = Stack {
-    name: "linux-driver-c",
-    summary: "mise + linux-driver-c (out-of-tree kernel module, C)",
-    manual: LINUX_DRIVER_C_MANUAL,
-    args: linux_driver_c_args,
-    generate: generate_linux_driver_c,
-    detect: Some(detect_linux_driver_c),
-    render: Some(render_linux_driver_c),
-};
+pub static LINUX_DRIVER_C: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "linux-driver-c".to_string(),
+    summary: "mise + linux-driver-c (out-of-tree kernel module, C)".to_string(),
+    manual: LINUX_DRIVER_C_MANUAL.to_string(),
+    args: Box::new(linux_driver_c_args),
+    generate: Box::new(generate_linux_driver_c),
+    detect: Some(Box::new(detect_linux_driver_c)),
+    render: Some(Box::new(render_linux_driver_c)),
+});

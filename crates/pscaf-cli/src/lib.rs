@@ -17,11 +17,11 @@ mod update;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Where a `-h`/`--help` token appeared, for manual selection.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 enum HelpLevel {
     Top,
     Init,
-    Stack(&'static str),
+    Stack(String),
     Doctor,
     Stacks,
     Help,
@@ -205,7 +205,7 @@ fn first_help_level(argv: &[String], registry: &Registry) -> Option<HelpLevel> {
             "stacks" if matches!(level, HelpLevel::Top) => level = HelpLevel::Stacks,
             "help" if matches!(level, HelpLevel::Top) => level = HelpLevel::Help,
             name if matches!(level, HelpLevel::Init) && registry.contains(name) => {
-                level = HelpLevel::Stack(registry.get(name).expect("stack exists").name);
+                level = HelpLevel::Stack(registry.get(name).expect("stack exists").name.clone());
             }
             _ => {}
         }
@@ -218,7 +218,7 @@ fn print_manual(level: HelpLevel, registry: &Registry) {
         HelpLevel::Top | HelpLevel::Help => println!("{}", manuals::MANUAL),
         HelpLevel::Init => println!("{}", init_manual(registry)),
         HelpLevel::Stack(name) => {
-            let stack = registry.get(name).expect("stack exists");
+            let stack = registry.get(&name).expect("stack exists");
             println!("{}", stack.manual);
         }
         HelpLevel::Doctor => println!("{}", manuals::DOCTOR_MANUAL),
@@ -335,7 +335,7 @@ fn build_command(registry: &Registry) -> Command {
 
     let mut stack_commands = Vec::new();
     for stack in registry.sorted() {
-        let mut command = Command::new(stack.name)
+        let mut command = Command::new(stack.name.as_str())
             .disable_help_flag(true)
             .disable_help_subcommand(true)
             .arg(help_arg());
@@ -420,8 +420,8 @@ fn build_command(registry: &Registry) -> Command {
     let stack_names = registry
         .sorted()
         .iter()
-        .map(|stack| stack.name)
-        .collect::<Vec<_>>();
+        .map(|stack| stack.name.as_str())
+        .collect::<Vec<&str>>();
     let doctor = Command::new("doctor")
         .disable_help_flag(true)
         .disable_help_subcommand(true)
@@ -459,6 +459,7 @@ fn build_command(registry: &Registry) -> Command {
         .arg(
             Arg::new("version")
                 .long("version")
+                .short('v')
                 .action(ArgAction::SetTrue),
         )
         .subcommand(init)

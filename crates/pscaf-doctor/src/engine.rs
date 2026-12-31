@@ -59,7 +59,7 @@ pub fn run_doctor(args: &DoctorArgs) -> i32 {
         return 1;
     };
 
-    let mut ctx = build_context(&root, stack.name, &detected.source, requested.is_some());
+    let mut ctx = build_context(&root, &stack.name, &detected.source, requested.is_some());
     let diagnose = |ctx: &DoctorContext| -> Vec<Issue> { stacks::diagnose(ctx) };
     let issues = diagnose(&ctx);
 
@@ -103,7 +103,7 @@ pub fn run_doctor(args: &DoctorArgs) -> i32 {
     println!("Fixed {fixed} issue(s)");
 
     // Re-run diagnostics to report what remains.
-    ctx = build_context(&root, stack.name, &detected.source, requested.is_some());
+    ctx = build_context(&root, &stack.name, &detected.source, requested.is_some());
     let remaining = diagnose(&ctx);
     if remaining.is_empty() {
         println!("✅ No issues found");

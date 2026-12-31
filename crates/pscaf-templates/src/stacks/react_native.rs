@@ -1,5 +1,7 @@
 //! mise + react-native project stack (CLI or Expo).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, summary_with, write, ArgSpec, InitRequest, Project,
     Result, Stack, Task, TomlValue,
@@ -205,12 +207,12 @@ fn write_react_native(p: &Project, expo: bool, sdk: Option<&str>) -> Result<()> 
 }
 
 /// mise + react-native (CLI by default, Expo via --expo).
-pub static REACT_NATIVE: Stack = Stack {
-    name: "react-native",
-    summary: "mise + react-native (CLI by default, Expo via --expo)",
-    manual: REACT_NATIVE_MANUAL,
-    args: react_native_args,
-    generate: generate_react_native,
-    detect: Some(detect_react_native),
-    render: Some(render_react_native),
-};
+pub static REACT_NATIVE: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "react-native".to_string(),
+    summary: "mise + react-native (CLI by default, Expo via --expo)".to_string(),
+    manual: REACT_NATIVE_MANUAL.to_string(),
+    args: Box::new(react_native_args),
+    generate: Box::new(generate_react_native),
+    detect: Some(Box::new(detect_react_native)),
+    render: Some(Box::new(render_react_native)),
+});

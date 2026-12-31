@@ -181,7 +181,7 @@ pub fn run_update_with(args: &UpdateArgs, resolver: &mut dyn ConflictResolver) -
         }
         return 1;
     };
-    let ctx = build_context(&root, stack.name, &detected.source, args.stack.is_some());
+    let ctx = build_context(&root, &stack.name, &detected.source, args.stack.is_some());
     let (expected, _options, render_error) = render_files(&ctx);
     if let Some(error) = render_error {
         eprintln!(

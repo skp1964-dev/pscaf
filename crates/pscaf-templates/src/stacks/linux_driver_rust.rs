@@ -1,5 +1,7 @@
 //! Out-of-tree Linux kernel module stack (Rust).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, write, ArgSpec, InitRequest, Project, Result, Stack,
     Task, TomlValue,
@@ -248,12 +250,12 @@ fn write_project(p: &Project, module: &str, kernel: Option<&str>) -> Result<()> 
 }
 
 /// mise + linux-driver-rust (out-of-tree kernel module, Rust).
-pub static LINUX_DRIVER_RUST: Stack = Stack {
-    name: "linux-driver-rust",
-    summary: "mise + linux-driver-rust (out-of-tree kernel module, Rust)",
-    manual: LINUX_DRIVER_RUST_MANUAL,
-    args: linux_driver_rust_args,
-    generate: generate_linux_driver_rust,
-    detect: Some(detect_linux_driver_rust),
-    render: Some(render_linux_driver_rust),
-};
+pub static LINUX_DRIVER_RUST: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "linux-driver-rust".to_string(),
+    summary: "mise + linux-driver-rust (out-of-tree kernel module, Rust)".to_string(),
+    manual: LINUX_DRIVER_RUST_MANUAL.to_string(),
+    args: Box::new(linux_driver_rust_args),
+    generate: Box::new(generate_linux_driver_rust),
+    detect: Some(Box::new(detect_linux_driver_rust)),
+    render: Some(Box::new(render_linux_driver_rust)),
+});

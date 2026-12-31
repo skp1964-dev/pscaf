@@ -1,5 +1,7 @@
 //! mise + node project stacks (JavaScript and TypeScript).
 
+use std::sync::LazyLock;
+
 use pscaf_core::{
     finish, mark_project, mise_tasks, prepare, summary_with, write, ArgSpec, InitRequest, Project,
     Result, Stack, Task, TomlValue,
@@ -185,23 +187,23 @@ fn write_node(p: &Project, typescript: bool) -> Result<()> {
 }
 
 /// mise + node (JavaScript).
-pub static NODE: Stack = Stack {
-    name: "node",
-    summary: "mise + node (JavaScript)",
-    manual: NODE_MANUAL,
-    args: node_args,
-    generate: generate_node,
-    detect: Some(detect_node),
-    render: Some(render_node),
-};
+pub static NODE: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "node".to_string(),
+    summary: "mise + node (JavaScript)".to_string(),
+    manual: NODE_MANUAL.to_string(),
+    args: Box::new(node_args),
+    generate: Box::new(generate_node),
+    detect: Some(Box::new(detect_node)),
+    render: Some(Box::new(render_node)),
+});
 
 /// mise + node (TypeScript).
-pub static NODE_TS: Stack = Stack {
-    name: "node-ts",
-    summary: "mise + node (TypeScript)",
-    manual: NODE_TS_MANUAL,
-    args: node_args,
-    generate: generate_node_ts,
-    detect: Some(detect_node_ts),
-    render: Some(render_node_ts),
-};
+pub static NODE_TS: LazyLock<Stack> = LazyLock::new(|| Stack {
+    name: "node-ts".to_string(),
+    summary: "mise + node (TypeScript)".to_string(),
+    manual: NODE_TS_MANUAL.to_string(),
+    args: Box::new(node_args),
+    generate: Box::new(generate_node_ts),
+    detect: Some(Box::new(detect_node_ts)),
+    render: Some(Box::new(render_node_ts)),
+});
