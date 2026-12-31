@@ -223,14 +223,14 @@ A pscaf stack plugin providing the {stack} stack.
 
 ## Validate
 
-    pscafng plugin check .
+    pscaf plugin check .
 
 ## Use it in a project
 
 Copy this directory to <project>/.pscaf/plugins/{name}, then:
 
-    pscafng plugin list
-    pscafng plugin lock
+    pscaf plugin list
+    pscaf plugin lock
 "##
             ),
             None,
@@ -239,7 +239,7 @@ Copy this directory to <project>/.pscaf/plugins/{name}, then:
     match result {
         Ok(()) => {
             println!("✅ Plugin scaffolded at {}", target.display());
-            println!("   Validate: pscafng plugin check {}", target.display());
+            println!("   Validate: pscaf plugin check {}", target.display());
             0
         }
         Err(error) => {

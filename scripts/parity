@@ -36,7 +36,7 @@ CASES_FILE = FIXTURES / "cases.json"
 GOLDEN_DIR = FIXTURES / "golden"
 SEEDS_DIR = FIXTURES / "seeds"
 DEFAULT_REFERENCE_HOME = Path.home() / "dotfiles" / "tools"
-DEFAULT_RUST_BIN = ROOT / "target" / "debug" / "pscafng"
+DEFAULT_RUST_BIN = ROOT / "target" / "debug" / "pscaf"
 
 # Commands stubbed when an environment profile has tools.  The stub records
 # its argv in $PSCAF_PARITY_LOG and exits 0; no tool is actually executed.
@@ -82,7 +82,9 @@ def normalize_text(text: str, mode: str, stream: str = "file",
         "<TIMESTAMP>",
         text,
     )
-    # Development binary name is normalized to the reference command name.
+    # Historical: development binary name was normalized to the reference command name.
+    # The Rust binary is now `pscaf`, so this is a no-op kept for compatibility with
+    # golden fixtures captured during the `pscafng` phase.
     text = text.replace("pscafng", "pscaf")
     # Parser-provided error detail differs between Python and Rust parsers.
     text = re.sub(r"(is not valid TOML: ).*", r"\1<parser-detail>", text)
@@ -372,7 +374,7 @@ def main() -> int:
     parser.add_argument("--reference-only", action="store_true",
                         help="run only the Python reference against golden")
     parser.add_argument("--rust-bin", default=str(DEFAULT_RUST_BIN),
-                        help="path to the Rust pscafng binary")
+                        help="path to the Rust pscaf binary")
     parser.add_argument("--reference-home", default=str(DEFAULT_REFERENCE_HOME),
                         help="directory containing the reference pscaf package")
     parser.add_argument("--phase", type=int, default=99,

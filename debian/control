@@ -23,6 +23,6 @@ Description: project-lifecycle toolkit with a typed stack-plugin ecosystem
  repairs project metadata, and drives deterministic lifecycle tasks. This
  Rust 2.0 implementation keeps an explicit two-way host/plugin contract.
  .
- The development executable is named pscafng so it cannot collide with
- the operational Python pscaf 0.1.0; the Phase 6 cutover renames it back
- to pscaf.
+ The development executable is named pscaf so it cannot collide with
+ the operational Python pscaf 0.1.0 during development; the Phase 6
+ cutover renames it back to pscaf.

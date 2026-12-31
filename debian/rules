@@ -5,8 +5,8 @@
 # rather than the distribution packages, build with:
 #   dpkg-buildpackage -us -uc -b -d
 #
-# D-17: during development the Cargo binary is `pscafng`. The Phase 6 cutover
-# renames the installed binary, man page and completion to `pscaf`.
+# D-17: during development the Cargo binary was `pscafng`. The Phase 6 cutover
+# renamed the installed binary, man page and completion to `pscaf`.
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export CARGO_TERM_COLOR = always
@@ -24,10 +24,10 @@ override_dh_auto_test:
 	cargo test --locked
 
 override_dh_auto_install:
-	install -Dm755 target/release/pscafng debian/pscaf/usr/bin/pscafng
+	install -Dm755 target/release/pscaf debian/pscaf/usr/bin/pscaf
 	install -d debian/pscaf/usr/share/bash-completion/completions
-	printf '%s\n' 'source <(COMPLETE=bash /usr/bin/pscafng)' \
-	    > debian/pscaf/usr/share/bash-completion/completions/pscafng
+	printf '%s\n' 'source <(COMPLETE=bash /usr/bin/pscaf)' \
+	    > debian/pscaf/usr/share/bash-completion/completions/pscaf
 
 override_dh_auto_clean:
 	rm -rf debian/pscaf

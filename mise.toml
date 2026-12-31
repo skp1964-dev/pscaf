@@ -31,8 +31,8 @@ description = "Build a release build of the package"
 depends = ["install"]
 
 [tasks.run]
-run = "cargo run --locked --bin pscafng --"
-description = "Run the pscafng CLI"
+run = "cargo run --locked --bin pscaf --"
+description = "Run the pscaf CLI"
 raw_args = true
 depends = ["build"]
 
@@ -76,7 +76,7 @@ depends = ["rebuild-deb"]
 
 [tasks.install-local]
 run = "make install"
-description = "Build release, then install the pscafng binary and completion into ~/.local (override PREFIX/BASH_COMPLETION_DIR)"
+description = "Build release, then install the pscaf binary and completion into ~/.local (override PREFIX/BASH_COMPLETION_DIR)"
 depends = ["build-release"]
 
 [tasks.uninstall-local]
@@ -110,10 +110,10 @@ if command -v lintian >/dev/null; then lintian "$package"; fi
 # Isolated smoke test: never touches the operational ~/.local/bin/pscaf.
 mkdir -p "$work/home" "$work/config"
 export PSCAF_HOME="$work/home" XDG_CONFIG_HOME="$work/config"
-binary="$work/root/usr/bin/pscafng"
+binary="$work/root/usr/bin/pscaf"
 "$binary" --help >/dev/null
-test -f "$work/root/usr/share/man/man1/pscafng.1.gz"
-completion="$work/root/usr/share/bash-completion/completions/pscafng"
+test -f "$work/root/usr/share/man/man1/pscaf.1.gz"
+completion="$work/root/usr/share/bash-completion/completions/pscaf"
 test -f "$completion"
 bash -n "$completion"
 printf 'verify-deb: OK (%s)\n' "$package"
@@ -257,7 +257,7 @@ raw_args = true
 
 [tasks.parity-rust]
 run = "./scripts/parity"
-description = "Compare Rust pscafng with golden fixtures (reference + Rust)"
+description = "Compare Rust pscaf with golden fixtures (reference + Rust)"
 raw_args = true
 depends = ["build"]
 
@@ -289,13 +289,13 @@ description = "Create a GitHub release"
 # --- Phase 5 agent/MCP layer --------------------------------------------------
 
 [tasks.mcp-serve]
-run = "cargo run --features agent --locked --bin pscafng -- mcp serve"
+run = "cargo run --features agent --locked --bin pscaf -- mcp serve"
 description = "Run the pscaf MCP server over stdio"
 raw_args = true
 depends = ["build"]
 
 [tasks.agent-console]
-run = "cargo run --features agent --locked --bin pscafng -- agent console"
+run = "cargo run --features agent --locked --bin pscaf -- agent console"
 description = "Run the interactive pscaf agent console"
 raw_args = true
 depends = ["build"]

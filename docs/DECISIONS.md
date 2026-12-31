@@ -20,7 +20,8 @@ On 2026-12-21 the owner accepted option **A** (the recommended default)
 for every pending decision D-01 through D-16. The question text and option
 lists remain in `PLAN.md` §11 as the decision record. A subsequent owner
 decision the same day (D-17) renamed the development executable to
-`pscafng`, superseding the binary-naming part of D-16.
+`pscafng`; at Phase 6 cutover the name is restored to `pscaf` as originally specified
+by D-16.
 
 | ID | Topic | Choice (option A) | Status | Date | Rationale |
 |----|-------|-------------------|--------|------|-----------|
@@ -38,8 +39,8 @@ decision the same day (D-17) renamed the development executable to
 | D-12 | Standalone plugin repos | First-party plugins stay as workspace crates initially | ACCEPTED | 2026-12-21 | Avoids repo overhead before the contract stabilizes |
 | D-14 | Rust CLI framework/manuals | `clap` derive, embedded ≤80-col manuals, clap completions | ACCEPTED | 2026-12-21 | Conventional Rust CLI preserving the manual width invariant |
 | D-15 | Legacy Python after cutover | Keep `pscaf-legacy` for one release, then delete | ACCEPTED | 2026-12-21 | Safe rollback window after Phase 6 cutover |
-| D-16 | Crate/binary naming | Crate/package name is `pscaf`; binary naming superseded by D-17 | SUPERSEDED | 2026-12-21 | Package stays `pscaf`; development executable moved to `pscafng` (D-17) |
-| D-17 | Development executable name | Build the Rust executable as `pscafng` during development; rename the executable back to `pscaf` when the Rust version is complete (Phase 6 cutover); package name stays `pscaf` | ACCEPTED | 2026-12-21 | Avoids colliding with the operational Python `pscaf` deployed at `~/.local/bin/pscaf` while both coexist |
+| D-16 | Crate/binary naming | Crate/package name is `pscaf`; binary naming superseded by D-17 | SUPERSEDED | 2026-12-21 | Package stays `pscaf`; at Phase 6 the binary name reverts to `pscaf` |
+| D-17 | Development executable name | Build the Rust executable as `pscafng` during development; rename the executable back to `pscaf` when the Rust version is complete (Phase 6 cutover); package name stays `pscaf`. Cutover completed: binary is now `pscaf`. | COMPLETED | 2026-12-31 | Avoids colliding with the operational Python `pscaf` deployed at `~/.local/bin/pscaf` while both coexist. Cutover done at Phase 6. |
 | D-18 | Interactive agentic console | Add an explicit, feature-gated `pscaf agent console` launch in Phase 5, modeled on coding-agent TUIs but specialized for pscaf capabilities; host-approved plans only; deterministic fallback | ACCEPTED | 2026-12-21 | Owner direction: embedded agent layer should offer a specialized interactive console launch option |
 | D-20 | Ownership manifest introduction | `init` stays byte-identical to the reference (no manifest); the first `update` bootstraps `.pscaf/manifest.jsonc` from the current tree (matching files managed, differing files seeded and never overwritten); `update`/`undo` are new commands on top of the journaled Plan engine | ACCEPTED | 2026-12-21 | Owner chose the lazy manifest so the frozen parity contract stays intact; `update` is the natural owner of the manifest |
 | D-19 | Phase 1 scope split | Phase 1 delivers the CLI, project model, metadata writer and the 14 compiled-in stack generators at byte-exact parity; the JSONC manifest parser/validator, external plugin registry, `Plan`-emitting template engine and the plan/apply journal with dry-run/undo are deferred to Phases 2–3 where they are first exercised | ACCEPTED | 2026-12-21 | Owner confirmed the deferral; it moves two `PLAN.md` §8 Phase 1 bullets, noted there |

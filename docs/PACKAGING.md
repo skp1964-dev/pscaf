@@ -5,9 +5,10 @@ from a developer machine.
 
 ## Development binary name
 
-D-17 keeps the Rust executable named `pscafng` while the Python reference
-`pscaf` remains deployed at `~/.local/bin/pscaf`. This applies to every
-packaged path as well as `make install`:
+D-17 kept the Rust executable named `pscafng` while the Python reference
+`pscaf` remained deployed at `~/.local/bin/pscaf`. At Phase 6 cutover the
+name was restored to `pscaf`. This applies to every packaged path as well
+as `make install`:
 
 | Location | Development name | Phase 6 name |
 |---|---|---|
@@ -17,9 +18,6 @@ packaged path as well as `make install`:
 | `/usr/share/bash-completion/completions/` | `pscafng` | `pscaf` |
 
 The Cargo package, source package and `.deb` package are always `pscaf`.
-The Phase 6 cutover renames the executable, man page and completion in
-`Cargo.toml`, `debian/`, `Makefile`, `mise.toml`, `scripts/release.sh` and
-the workflows in one change, then runs the package verification again.
 
 ## What a release contains
 
@@ -44,21 +42,21 @@ debian/changelog           version 2.0.0, distribution unstable
 debian/copyright           DEP-5, MIT
 debian/source/format       3.0 (native)
 debian/pscaf.manpages      man page list for package pscaf
-debian/pscafng.1           man page (development name)
+debian/pscaf.1              man page
 debian/lintian-overrides   overrides when static libraries need them
 ```
 
-`debian/rules` builds `target/release/pscafng`, runs the test suite, installs
+`debian/rules` builds `target/release/pscaf`, runs the test suite, installs
 the binary, man page (through `dh_installman`) and the bash-completion
 bootstrap:
 
 ```
-/usr/bin/pscafng
-/usr/share/man/man1/pscafng.1.gz
-/usr/share/bash-completion/completions/pscafng
+/usr/bin/pscaf
+/usr/share/man/man1/pscaf.1.gz
+/usr/share/bash-completion/completions/pscaf
 ```
 
-The completion file contains `source <(COMPLETE=bash /usr/bin/pscafng)` so
+The completion file contains `source <(COMPLETE=bash /usr/bin/pscaf)` so
 bash-completion calls the installed binary for live values once the clap
 completion engine is implemented; bumping the CLI keeps the completion in
 sync.
@@ -140,7 +138,7 @@ Runs on pushes to `master`, on pull requests, and manually:
 2. `cargo clippy --all-targets --locked -- -D warnings`;
 3. `cargo test --locked`;
 4. `cargo build --release --locked`;
-5. smoke-tests `pscafng --help` and `pscafng --version`;
+5. smoke-tests `pscaf --help` and `pscaf --version`;
 6. builds the `.deb`, checks its contents, verifies the completion script
    syntax and uploads the package artifact (kept 14 days).
 
@@ -151,7 +149,7 @@ Triggered by a tag matching `v*`, or by manual dispatch with an existing tag.
 1. checks out the tag;
 2. verifies `tag == Cargo.toml version == Cargo.lock version ==
    debian/changelog version`;
-3. builds `pscafng` in release mode;
+3. builds `pscaf` in release mode;
 4. stages the portable tarball;
 5. builds the binary and source Debian packages;
 6. assembles source archives and `SHA256SUMS.txt`;

@@ -1,6 +1,6 @@
 PREFIX ?= $(HOME)/.local/bin
 BASH_COMPLETION_DIR ?= $(HOME)/.local/share/bash-completion/completions
-EXEC = $(PREFIX)/pscafng
+EXEC = $(PREFIX)/pscaf
 DEB_VERSION = $(shell dpkg-parsechangelog -S Version)
 DEB_ARCH = $(shell dpkg --print-architecture)
 DEB_PACKAGE = ../pscaf_$(DEB_VERSION)_$(DEB_ARCH).deb
@@ -11,22 +11,22 @@ build:
 	cargo build --release
 
 install: build
-	install -Dm755 target/release/pscafng $(PREFIX)/pscafng
+	install -Dm755 target/release/pscaf $(PREFIX)/pscaf
 	install -d $(BASH_COMPLETION_DIR)
-	printf '%s\n' 'source <(COMPLETE=bash $(PREFIX)/pscafng)' > $(BASH_COMPLETION_DIR)/pscafng
+	printf '%s\n' 'source <(COMPLETE=bash $(PREFIX)/pscaf)' > $(BASH_COMPLETION_DIR)/pscaf
 	@echo "installed to $(PREFIX); bash completion in $(BASH_COMPLETION_DIR)"
 
 # Remove only the files `make install` put down; project data is never touched.
 uninstall:
-	rm -f $(PREFIX)/pscafng
-	rm -f $(BASH_COMPLETION_DIR)/pscafng
+	rm -f $(PREFIX)/pscaf
+	rm -f $(BASH_COMPLETION_DIR)/pscaf
 	@echo "uninstalled from $(PREFIX); project data kept"
 
-# Bash completion for pscafng (start a new shell to pick it up).
+# Bash completion for pscaf (start a new shell to pick it up).
 install-completions:
 	install -d $(BASH_COMPLETION_DIR)
-	printf '%s\n' 'source <(COMPLETE=bash $(PREFIX)/pscafng)' > $(BASH_COMPLETION_DIR)/pscafng
-	@echo "bash completion: $(BASH_COMPLETION_DIR)/pscafng"
+	printf '%s\n' 'source <(COMPLETE=bash $(PREFIX)/pscaf)' > $(BASH_COMPLETION_DIR)/pscaf
+	@echo "bash completion: $(BASH_COMPLETION_DIR)/pscaf"
 
 test:
 	cargo test --locked

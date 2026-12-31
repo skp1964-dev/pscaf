@@ -1,23 +1,17 @@
-.TH PSCAFNG 1 "2026-12-21" "pscaf 2.0.0" "User Commands"
+.TH PSCAF 1 "2026-12-31" "pscaf 2.0.0" "User Commands"
 .SH NAME
-pscafng \- scaffold mise-based projects for many languages
+pscaf \- scaffold mise-based projects for many languages
 .SH SYNOPSIS
-.B pscafng
+.B pscaf
 .RB [ \-h | \-\-help ]
 .RB [ \-\-version ]
 .I command
 .RI [ args ...]
 .SH DESCRIPTION
-.B pscafng
+.B pscaf
 creates ready-to-use projects from a catalog of stacks. A stack is a
 versioned plugin that contributes templates, tasks, metadata, detection rules
-and diagnostics for one language or framework. This is the Rust 2.0 binary;
-during development it is named
-.B pscafng
-so it cannot collide with the operational Python
-.B pscaf
-0.1.0. The Phase 6 cutover renames it back to
-.BR pscaf .
+and diagnostics for one language or framework. This is the Rust 2.0 binary.
 .PP
 Generated projects record their stack and options in
 .I mise.toml
@@ -28,16 +22,16 @@ and
 (legacy
 .B [_.prj]
 tables are read and migrated by
-.BR "pscafng doctor \-\-fix" ).
+.BR "pscaf doctor \-\-fix" ).
 .SH COMMANDS
 .TP
 .BR init " <stack> [<name>]"
 Create a project from a stack in the current directory or a new
 .I name
 directory. See
-.BR "pscafng init \-\-help"
+.BR "pscaf init \-\-help"
 and
-.BR "pscafng help <stack>"
+.BR "pscaf help <stack>"
 for stack options.
 .TP
 .BR doctor " [<path>] [\-\-stack <name>] [\-\-fix]"

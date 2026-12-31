@@ -7,13 +7,13 @@ Phase 3 started with the plugin manifest v1 contract. This design
 document stays the target architecture.
 **Source of requirements:** [PLAN.md](../PLAN.md) (architecture, phases, verification).
 **Decision record:** [docs/DECISIONS.md](DECISIONS.md) — D-01..D-16 accepted as
-option A on 2026-12-21; D-17 (development executable `pscafng`) accepted the
+option A on 2026-12-21; D-17 (development executable `pscaf`) accepted the
 same day.
 **Implementation state:** the Rust workspace now has `crates/pscaf-core`
 (project model, metadata writer, lifecycle/finish, packaging writers),
 `crates/pscaf-templates` (embedded manuals plus the 14 first-party stack
 generators) and `crates/pscaf-cli` (clap command tree, manuals, exit
-codes), wired through the `pscafng` binary shim in `src/main.rs`
+codes), wired through the `pscaf` binary shim in `src/main.rs`
 (package `pscaf` 2.0.0). Stacks are compiled-in [`Stack`] plugins with
 parser-agnostic `ArgSpec` declarations; the manifest/plugin discovery,
 Plan/apply and doctor layers remain design-only until Phases 2–3. The
@@ -65,19 +65,18 @@ that is out of date before merging code.
 
 `pscaf 2.0` is a single Rust CLI binary that scaffolds and maintains
 projects through generic lifecycle capabilities plus per-stack plugins.
-During development the executable is named `pscafng` to avoid colliding with
-the operational Python `pscaf`; the Cargo package stays `pscaf`, and the
-executable is renamed back to `pscaf` at the Phase 6 cutover (D-17). Command
-examples below use `pscafng`; they apply to the final `pscaf` name too. It
-back-ports the lifecycle features of `oc-context-studio` and preserves
-compatibility with the Python `pscaf 0.1.0` reference, which stays untouched
-until cutover.
+The executable is named `pscaf` (Cargo package `pscaf`). During development
+it was temporarily named `pscaf` to avoid colliding with the operational
+Python `pscaf`; that name was retired at Phase 6 cutover (D-17). Command
+examples use `pscaf`. It back-ports the lifecycle features of
+`oc-context-studio` and preserves compatibility with the Python `pscaf 0.1.0`
+reference, which stays untouched until cutover.
 
 ### 1.1 Design constraints derived from accepted decisions
 
 | Decision | Constraint on this design |
 |----------|---------------------------|
-| D-01 | One Cargo workspace, one host binary (`pscafng` during development, `pscaf` at cutover); crates split per §4.3 of `PLAN.md` plus SDK and testkit. |
+| D-01 | One Cargo workspace, one host binary (`pscaf`); crates split per §4.3 of `PLAN.md` plus SDK and testkit. |
 | D-02 | Declarative plugin data is the default; executable hooks use versioned stdio JSON-RPC; WASM can be added later behind the same transport-agnostic protocol. |
 | D-03 | Ownership state is stored in `.pscaf/manifest.jsonc`; no ownership data in `mise.toml`. |
 | D-04 | A modified managed file is never overwritten implicitly: report a conflict and diff; require `--force` or explicit interactive choice. Seeded files are never overwritten after creation. |
@@ -92,7 +91,7 @@ until cutover.
 | D-14 | `clap` derive for commands/flags/completions; embedded manuals stay ≤80 columns. |
 | D-15 | Legacy Python can remain deployable as `pscaf-legacy` for one release after cutover. |
 | D-16 | Package name is `pscaf`; `pscaf2` is only the repository working label. Binary naming is superseded by D-17. |
-| D-17 | Development executable is `pscafng`; it is renamed back to `pscaf` when the Rust version is complete (Phase 6 cutover). |
+| D-17 | Development executable is `pscaf`; it is renamed back to `pscaf` when the Rust version is complete (Phase 6 cutover). |
 
 ### 1.2 Non-negotiable invariants encoded in the design
 
@@ -122,10 +121,10 @@ agent feature.
 
 | Actor | Interaction |
 |-------|-------------|
-| Developer | Runs `pscafng init/update/doctor/undo/release/package` (final name `pscaf`); edits project files; resolves conflicts. |
-| CI / release automation | Runs generated lifecycle tasks (`mise run`, `make`, workflows); calls `pscafng doctor`, `version-check`, `release-*`, `deb-*` (final name `pscaf`). |
+| Developer | Runs `pscaf init/update/doctor/undo/release/package` (final name `pscaf`); edits project files; resolves conflicts. |
+| CI / release automation | Runs generated lifecycle tasks (`mise run`, `make`, workflows); calls `pscaf doctor`, `version-check`, `release-*`, `deb-*` (final name `pscaf`). |
 | Agent (via MCP) | Lists capabilities/tools and requests plans or diagnosis; mutating calls require policy approval/plan token. |
-| Plugin author | Authors JSONC manifests, templates, migrations and optional SDK-based hooks; runs `pscafng plugin check`. |
+| Plugin author | Authors JSONC manifests, templates, migrations and optional SDK-based hooks; runs `pscaf plugin check`. |
 | External systems (optional) | MCP client, OpenAI/Anthropic-compatible endpoint, local Ollama/vLLM; never required by baseline. |
 
 ```plantuml
@@ -212,7 +211,7 @@ Dependencies are acyclic; `pscaf-cli` is the only composition root and
 skinparam shadowing false
 skinparam packageStyle rectangle
 
-package "pscaf workspace (one host binary: pscafng dev / pscaf cutover)" {
+package "pscaf workspace (one host binary: pscaf)" {
   package "pscaf-cli" as CLI
   package "pscaf-core" as CORE
   package "pscaf-manifest" as MANIFEST
@@ -625,7 +624,7 @@ end note
 ### 4.3 Example project state after `init` (object diagram)
 
 The object diagram shows a generated `cargo` project immediately after
-`pscafng init cargo demo`: metadata lives in `mise.toml`, ownership lives
+`pscaf init cargo demo`: metadata lives in `mise.toml`, ownership lives
 in `.pscaf/manifest.jsonc`, the plugin lockfile records the bundled
 first-party plugin, and the active plugin exposes declarative capabilities.
 
@@ -1397,7 +1396,7 @@ skinparam shadowing false
 autonumber
 
 actor User
-participant "pscafng CLI" as CLI
+participant "pscaf CLI" as CLI
 participant "PluginRegistry" as PR
 participant "TemplateEngine" as TE
 participant "Planner" as PL
@@ -1508,7 +1507,7 @@ skinparam shadowing false
 autonumber
 
 actor User
-participant "pscafng CLI" as CLI
+participant "pscaf CLI" as CLI
 participant "DoctorEngine" as Doc
 participant "DoctorCheck\n(core + plugin)" as Check
 participant "FixPlanner" as Fix
@@ -1729,7 +1728,7 @@ skinparam shadowing false
 autonumber
 
 actor User
-participant "pscafng CLI" as CLI
+participant "pscaf CLI" as CLI
 participant "VersionEngine" as VE
 participant "Version adapters\n(TOML/JSON/changelog)" as VA
 participant "ReleaseEngine" as RE
@@ -1984,7 +1983,7 @@ end
 
 == Optional model connector with offline fallback ==
 Actor User2 as U2
-participant "pscafng CLI\nagent ..." as CLI
+participant "pscaf CLI\nagent ..." as CLI
 participant "AgentService" as Svc
 participant "AgentConnector\n(OpenAI / Anthropic)" as Conn
 participant "SchemaValidator" as Val
@@ -2027,7 +2026,7 @@ skinparam shadowing false
 autonumber
 
 actor User
-participant "pscafng agent console\n(feature = agent)" as CLI
+participant "pscaf agent console\n(feature = agent)" as CLI
 participant "ConsoleSession / TUI" as TUI
 participant "ProjectContext\n(read-only snapshot)" as CTX
 participant "CapabilityRegistry\n+ PlanTokenStore" as REG
@@ -2098,8 +2097,8 @@ allowed), `--yes` (non-interactive confirmation), `--no-color`,
 ### 8.2 Executable name and manuals
 
 - Cargo package name remains `pscaf`; `Cargo.toml` defines
-  `[[bin]] name = "pscafng"` during development (D-17).
-- A single build constant `PSCAF_BIN_NAME` (currently `pscafng`) feeds
+  `[[bin]] name = "pscaf"` during development (D-17).
+- A single build constant `PSCAF_BIN_NAME` (currently `pscaf`) feeds
   `clap` usage/help text, manual headers, generated completions and install
   artefacts. At Phase 6 the constant and `[[bin]]` name change back to
   `pscaf`; parity fixtures normalize the development binary name to the
@@ -2145,12 +2144,12 @@ when errors remain (warnings alone do not fail).
 
 ### 9.1 Runtime deployment and discovery paths (deployment diagram)
 
-`pscafng` is a stand-alone binary with first-party plugins compiled in.
+`pscaf` is a stand-alone binary with first-party plugins compiled in.
 External plugins are optional and discovered from explicit directories in
 this order: `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins`, then
 project-local `.pscaf/plugins/` (trust prompt required). The Python
 reference remains at `~/.local/bin/pscaf` until the Phase 6 cutover; the
-development binary is installed under a different name (`pscafng`) and
+development binary is installed under a different name (`pscaf`) and
 never overwrites it.
 
 ```plantuml
@@ -2160,7 +2159,7 @@ skinparam shadowing false
 
 node "Developer workstation / CI runner (Linux)" as Host {
   node "~/.local/bin" as BinDir {
-    artifact "pscafng\n(development binary)" as BinDev
+    artifact "pscaf\n(development binary)" as BinDev
     artifact "pscaf\n(Phase 6 cutover)" as BinFinal
     artifact "pscaf-legacy\n(one release after cutover)" as BinLegacy
   }
@@ -2213,7 +2212,7 @@ Debian packaging, desktop integration and user install tasks are generated
 by host generators + plugin `ArtifactDecl` facts (D-08: opt-in per stack or
 flag). At Phase 4 the self-hosted `pscaf` repository uses these generators
 for its own `.deb`; the final released package and executable are named
-`pscaf`. Development builds keep the executable name `pscafng` so they do
+`pscaf`. Development builds keep the executable name `pscaf` so they do
 not replace the reference `pscaf`.
 
 ```plantuml
@@ -2259,7 +2258,7 @@ package "Debian source metadata (generated)" as SrcMeta {
 }
 
 package "User-level install (XDG, idempotent)" as UserInstall {
-  artifact "~/.local/bin/pscafng (dev) / pscaf (final)" as UserBin
+  artifact "~/.local/bin/pscaf (dev) / pscaf (final)" as UserBin
   artifact "~/.local/share/applications/pscaf.desktop" as UserDesktop
   artifact "~/.local/share/bash-completion/completions/..." as UserComp
   artifact "~/.config/systemd/user/...\nor ~/.config/autostart/..." as UserAutostart
@@ -2271,7 +2270,7 @@ Deb --> UserInstall : deb-install / deb-reinstall\n(or install* tasks)
 Icon --> DesktopFile : referenced
 DesktopFile --> UserDesktop : install-desktop copy
 BashComp --> UserComp : install-completions copy
-PkgBin --> UserBin : install task (dev name: pscafng)
+PkgBin --> UserBin : install task (dev name: pscaf)
 @enduml
 ```
 
@@ -2290,14 +2289,14 @@ Packaging rules:
   tasks are idempotent and operate on XDG paths at user level; autostart
   units are generated only when a long-running component is declared.
 - During development, package/install tasks use the `PSCAF_BIN_NAME`
-  (`pscafng`) executable name so the reference `pscaf` deployment is never
+  (`pscaf`) executable name so the reference `pscaf` deployment is never
   overwritten; Phase 6 flips the name to `pscaf` and validates the final
   package.
 
 ### 9.3 Repository workflow and release engineering (Phase 0 baseline)
 
 The repository workflow follows the `oc-context-studio` pattern, adapted to
-the `pscafng` development executable name (D-17). The modules are current
+the `pscaf` development executable name (D-17). The modules are current
 repository files; the crate/plugin internals they will package arrive in
 Phases 1–4.
 
@@ -2310,7 +2309,7 @@ Phases 1–4.
 | Contract | `docs/CONTRACT.md` | frozen CLI surface, metadata schema, exit codes and normalization rules |
 | Golden fixtures | `fixtures/cases.json`, `fixtures/seeds/`, `fixtures/golden/` | reference-generated trees, stdout/stderr, commands and modes |
 | Parity harness | `scripts/parity` | isolated sandbox runner comparing Python reference and Rust CLI against fixtures |
-| Debian metadata | `debian/` | `control`, `rules`, `changelog`, `copyright`, `pscaf.manpages`, `pscafng.1`, `source/format`, `lintian-overrides` |
+| Debian metadata | `debian/` | `control`, `rules`, `changelog`, `copyright`, `pscaf.manpages`, `pscaf.1`, `source/format`, `lintian-overrides` |
 | CI | `.github/workflows/ci.yml` | fmt/clippy/test gate and `.deb` artifact |
 | Release | `.github/workflows/release.yml` | tag/dispatch build, packages, checksums, GitHub release |
 | Operator guide | `docs/PACKAGING.md` | tasks, package layout, versioning and release procedure |
@@ -2338,10 +2337,10 @@ Phases 1–4.
   `uninstall-local`/`uninstall`, `version`, `version-check`,
   `release-check`, `release`, `release-push`, `release-verify`, `ci-run`,
   `ci-watch`.
-- **Packaged paths (development name).** `/usr/bin/pscafng`,
-  `/usr/share/man/man1/pscafng.1.gz` and
-  `/usr/share/bash-completion/completions/pscafng`, whose content is
-  `source <(COMPLETE=bash /usr/bin/pscafng)` (dynamic completion wired by
+- **Packaged paths (development name).** `/usr/bin/pscaf`,
+  `/usr/share/man/man1/pscaf.1.gz` and
+  `/usr/share/bash-completion/completions/pscaf`, whose content is
+  `source <(COMPLETE=bash /usr/bin/pscaf)` (dynamic completion wired by
   clap in Phase 1/2). Phase 6 renames all three to `pscaf`.
 - **Release assets.** `verify` expects the GitHub release to carry the
   binary `.deb`, `.dsc` and native `.tar.xz`, `amd64`/`source`
@@ -2476,7 +2475,7 @@ journal entry and reports recovery instructions (or restores on
 - The host core is portable Rust; Debian packaging, desktop entries,
   systemd user units and XDG layout target Linux (primary platform). File
   modes and symlink checks are applied where the OS supports them.
-- The development executable is `pscafng` (D-17); the final release/cutover
+- The development executable is `pscaf` (D-17); the final release/cutover
   uses `pscaf`. Package/crate names never change.
 
 ### 10.5 Diagnostics and observability
@@ -2514,7 +2513,7 @@ journal entry and reports recovery instructions (or restores on
 | D-14 | `clap` derive; embedded ≤80-column manuals; clap completions | §8.2, §3.1 |
 | D-15 | `pscaf-legacy` retained one release after cutover | §9.1, FIG-22 |
 | D-16 | Package name `pscaf`; `pscaf2` is only the repository label | §3.1, §8.2 |
-| D-17 | Development executable `pscafng`; renamed `pscaf` at Phase 6 | §1, §8.2, §9.1, §9.2 |
+| D-17 | Development executable `pscaf`; renamed `pscaf` at Phase 6 | §1, §8.2, §9.1, §9.2 |
 | D-18 | Explicit feature-gated agentic console; host-approved plans; deterministic fallback | §7.3, FIG-25, §8.1 |
 
 ### 11.2 Phase mapping
@@ -2525,9 +2524,9 @@ journal entry and reports recovery instructions (or restores on
 | 1 — Rust host skeleton and init parity | `pscaf-plugin-sdk`, `pscaf-manifest`, `pscaf-core` (Project, Plan/apply/journal, capability registry), `pscaf-templates` renderer, `pscaf-cli` init/stacks/help/version; first-party plugin manifests + templates for all 14 stacks. |
 | 2 — Doctor, update, lifecycle core | `pscaf-doctor` checks/fixes/migrations; ownership manifest + `update`/`undo` conflict policy; version/release adapters, workflow/packaging/install generators, contracts and `AGENTS.md`. |
 | 3 — Plugin ecosystem | Manifest v1 validation hardening, dependency resolution, external discovery + trust, hook RPC/SDK/testkit, lockfile, `plugin` commands and standalone plugin scaffold. |
-| 4 — Self-hosting and release engineering | pscaf repository itself generated/maintained by pscafng; release/version/tag/verify, Debian package, install/uninstall smoke, CI wiring. |
+| 4 — Self-hosting and release engineering | pscaf repository itself generated/maintained by pscaf; release/version/tag/verify, Debian package, install/uninstall smoke, CI wiring. |
 | 5 — Optional agent layer | `pscaf-agent` MCP server (rmcp), tool policy/plan tokens, connectors/presets, offline fallback, feature-gated tests, interactive `agent console` TUI (FIG-25). |
-| 6 — Cutover and cleanup | Dual-run parity, switch `~/.local/bin/pscaf`, rename executable from `pscafng` back to `pscaf`, keep `pscaf-legacy` one release, retire Python path. |
+| 6 — Cutover and cleanup | Dual-run parity, switch `~/.local/bin/pscaf`, rename executable from `pscaf` back to `pscaf`, keep `pscaf-legacy` one release, retire Python path. |
 
 ### 11.3 Verification mapping (PLAN §9)
 

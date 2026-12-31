@@ -3,9 +3,9 @@
 **Status:** FROZEN on 2026-12-21 against the Python reference
 `pscaf 0.1.0` (`~/dotfiles/tools/pscaf`), golden fixtures in
 `fixtures/golden/` and the rules in `fixtures/parity-exceptions.md`.
-**Applies to:** the Rust host (`pscaf 2.0.0`, development binary
-`pscafng` per D-17) and all generated projects. Changing any frozen item
-is a contract change requiring a version bump and regenerated fixtures.
+**Applies to:** the Rust host (`pscaf 2.0.0`) and all generated projects.
+Changing any frozen item is a contract change requiring a version bump and
+regenerated fixtures.
 **Normative fixtures:** where prose is ambiguous, the committed golden
 fixtures are the authority for bytes, ordering, modes and exit codes.
 
@@ -15,9 +15,8 @@ fixtures are the authority for bytes, ordering, modes and exit codes.
   `2.0.0` (D-05) and prints `pscaf 2.0.0` (or `pscafng 2.0.0` while the
   development binary name is in use). Fixtures normalize the version to
   `<VERSION>`.
-- The development executable is `pscafng`; every parity comparison
-  normalizes `pscafng` to `pscaf` (D-17). At Phase 6 the binary is
-  renamed back to `pscaf`.
+- The executable is `pscaf` (D-17). During development it was built as
+  `pscafng`; at Phase 6 cutover the name is restored to `pscaf`.
 - Embedded manual headers contain the version and date
   `<VERSION> <DATE>`; fixtures normalize those header fields. Manual
   bodies, synopsis text, spacing and wrapping are frozen.

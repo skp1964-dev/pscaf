@@ -11,7 +11,7 @@ repository = "https://github.com/skp1964-dev/pscaf"
 agent = ["pscaf-agent/agent", "dep:futures", "dep:tokio"]
 
 [[bin]]
-name = "pscafng"
+name = "pscaf"
 path = "src/main.rs"
 
 [dependencies]

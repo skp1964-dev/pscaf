@@ -43,8 +43,8 @@ jobs:
 
       - name: Smoke test
         run: |
-          ./target/release/pscafng --help > /dev/null
-          ./target/release/pscafng --version > /dev/null
+          ./target/release/pscaf --help > /dev/null
+          ./target/release/pscaf --version > /dev/null
 
   deb:
     name: Debian package
@@ -72,13 +72,12 @@ jobs:
           set -euo pipefail
           rm -rf "$RUNNER_TEMP/deb"
           dpkg-deb -x ../pscaf_*_amd64.deb "$RUNNER_TEMP/deb"
-          test -x "$RUNNER_TEMP/deb/usr/bin/pscafng"
-          test ! -e "$RUNNER_TEMP/deb/usr/bin/pscaf"
-          test -f "$RUNNER_TEMP/deb/usr/share/man/man1/pscafng.1.gz"
-          completion="$RUNNER_TEMP/deb/usr/share/bash-completion/completions/pscafng"
+          test -x "$RUNNER_TEMP/deb/usr/bin/pscaf"
+          test -f "$RUNNER_TEMP/deb/usr/share/man/man1/pscaf.1.gz"
+          completion="$RUNNER_TEMP/deb/usr/share/bash-completion/completions/pscaf"
           test -f "$completion"
           bash -n "$completion"
-          "$RUNNER_TEMP/deb/usr/bin/pscafng" --help > /dev/null
+          "$RUNNER_TEMP/deb/usr/bin/pscaf" --help > /dev/null
 
       - name: Collect artifacts
         run: |

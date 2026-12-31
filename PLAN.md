@@ -272,9 +272,9 @@ plugin contracts and agent integration. The plan borrows selectively:
 Target layout for this repository (`/home/sysadmin/Projects/02-pscaf`),
 initially scaffolded with Python `pscaf init cargo` and then expanded into
 a workspace maintained through a `pscaf` "rust-workspace" scaffold. During
-development the Rust executable is named `pscafng` to avoid colliding with
-the deployed Python `pscaf`; the Cargo package remains `pscaf` and the
-executable is renamed to `pscaf` at the Phase 6 cutover (D-17).
+development the Rust executable was named `pscafng` to avoid colliding
+with the deployed Python `pscaf`; at Phase 6 cutover the Cargo package
+remains `pscaf` and the executable is renamed to `pscaf` (D-17).
 
 ```
 02-pscaf/
@@ -736,7 +736,7 @@ The Python implementation remains the reference until Phase 6.
   lives in `pscaf-manifest`; `pscaf-plugin` discovers plugins from
   `$PSCAF_PLUGIN_PATH`, `~/.config/pscaf/plugins` and
   `.pscaf/plugins`, rejects duplicate ids and resolves dependencies;
-  `pscafng plugin check/list/info/lock/scaffold` expose it,
+  `pscaf plugin check/list/info/lock/scaffold` expose it,
   `.pscaf/plugins.lock.jsonc` pins manifest digests (changed plugins
   are rejected until re-locked), and `plugin scaffold` generates a
   plugin project that `plugin check` accepts. `pscaf-plugin-sdk`
@@ -1013,15 +1013,15 @@ is retained as the decision record.
 - C. Keep a permanent separate name (`pscaf2`).
 
 *(Superseded for the binary name by D-17: the Cargo package stays `pscaf`,
-but the development executable is named `pscafng`.)*
+but the development executable was named `pscafng` and is now renamed back to `pscaf` at Phase 6.)*
 
 **D-17 Development executable name** *(ACCEPTED 2026-12-21)*
-- The Rust executable is built as `pscafng` for the duration of development
-  so it cannot collide with the operational Python `pscaf` deployed at
+- The Rust executable was built as `pscafng` for the duration of development
+  so it could not collide with the operational Python `pscaf` deployed at
   `~/.local/bin/pscaf`.
 - The Cargo package remains `pscaf`.
-- When the Rust version is complete (Phase 6 cutover), the executable is
-  renamed back to `pscaf`; no permanent second binary name is introduced.
+- At Phase 6 cutover, the executable was renamed back to `pscaf`; no
+  permanent second binary name is introduced.
 
 **D-18 Interactive agentic console** *(ACCEPTED 2026-12-21)*
 - The embedded agent layer includes an explicit interactive console launch
