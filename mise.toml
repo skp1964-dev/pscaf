@@ -285,3 +285,22 @@ description = "Initialize a new git repository"
 [tasks.github-release]
 run = "gh release create $VERSION --notes \"Release $VERSION\""
 description = "Create a GitHub release"
+
+# --- Phase 5 agent/MCP layer --------------------------------------------------
+
+[tasks.mcp-serve]
+run = "cargo run --features agent --locked --bin pscafng -- mcp serve"
+description = "Run the pscaf MCP server over stdio"
+raw_args = true
+depends = ["build"]
+
+[tasks.agent-console]
+run = "cargo run --features agent --locked --bin pscafng -- agent console"
+description = "Run the interactive pscaf agent console"
+raw_args = true
+depends = ["build"]
+
+[tasks.check-agent]
+run = "cargo check --features agent --locked"
+description = "Type-check the package with the agent feature enabled"
+depends = ["install"]

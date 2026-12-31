@@ -1,0 +1,36 @@
+[package]
+name = "pscaf-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Optional agent/MCP layer for pscaf (feature-gated, offline by default)"
+
+[features]
+# When enabled, pulls in rmcp and exposes `pscaf mcp serve` / `pscaf agent ...`.
+# Default off keeps the baseline fully offline with no agent crates.
+agent = [
+    "dep:rmcp",
+    "dep:tokio",
+    "dep:reqwest",
+    "dep:async-trait",
+    "dep:futures",
+]
+
+[dependencies]
+pscaf-core = { path = "../pscaf-core" }
+pscaf-doctor = { path = "../pscaf-doctor" }
+pscaf-templates = { path = "../pscaf-templates" }
+pscaf-manifest = { path = "../pscaf-manifest" }
+pscaf-plugin = { path = "../pscaf-plugin" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# MCP SDK — only compiled when the `agent` feature is on.
+rmcp = { version = "3.17.1", features = ["server"], optional = true }
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "io-std"], optional = true }
+reqwest = { version = "0.12", features = ["json"], optional = true }
+async-trait = { version = "0.1", optional = true }
+futures = { version = "0.3", optional = true }
+
+[dev-dependencies]

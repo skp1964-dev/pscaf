@@ -6,12 +6,19 @@ license = "MIT"
 description = "Project-lifecycle toolkit with a typed stack-plugin ecosystem"
 repository = "https://github.com/skp1964-dev/pscaf"
 
+[features]
+# Optional agent/MCP layer — feature-gated, off by default for offline baseline.
+agent = ["pscaf-agent/agent", "dep:futures", "dep:tokio"]
+
 [[bin]]
 name = "pscafng"
 path = "src/main.rs"
 
 [dependencies]
 pscaf-cli = { path = "crates/pscaf-cli" }
+pscaf-agent = { path = "crates/pscaf-agent", optional = true }
+futures = { version = "0.3", optional = true }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "io-std"], optional = true }
 
 [workspace]
 members = [
@@ -23,6 +30,7 @@ members = [
     "crates/pscaf-plugin-testkit",
     "crates/pscaf-doctor",
     "crates/pscaf-cli",
+    "crates/pscaf-agent",
 ]
 resolver = "2"
 
