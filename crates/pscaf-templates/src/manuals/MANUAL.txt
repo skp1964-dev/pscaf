@@ -140,23 +140,22 @@ EXIT STATUS
     130           interrupted (Ctrl-C)
 
 FILES
-    ~/dotfiles/tools/pscaf/cli.py             command tree and dispatch
-    ~/dotfiles/tools/pscaf/common.py          shared scaffolding helpers
-    ~/dotfiles/tools/pscaf/doctor.py          diagnostics and safe repair
-    ~/dotfiles/tools/pscaf/manual.py          embedded manuals (this text)
-    ~/dotfiles/tools/pscaf/stacks/            one module per stack
-    ~/dotfiles/tools/pscaf/tests/             test suite
+    crates/pscaf-cli/src/lib.rs     command tree and dispatch
+    crates/pscaf-core/src/          shared scaffolding helpers
+    crates/pscaf-doctor/src/        diagnostics and safe repair
+    crates/pscaf-templates/src/manuals/  embedded manuals (this text)
+    crates/pscaf-templates/src/stacks/   one module per stack
+    crates/*/tests/                 test suite
 
 SEE ALSO
     pscaf init -h, pscaf init <stack> -h, pscaf doctor -h, pscaf stacks -h,
     mise(1), direnv(1)
 
 EXTENDING
-    A new stack is one module in pscaf/stacks/: define add_args(parser) to
-    declare stack-specific flags and generate(args) to write files, then
-    register(Stack(...)) with optional detect/render/diagnose hooks for
-    pscaf doctor. prepare() and finish() in pscaf/common.py implement target
-    directory rules, prompts, mise install, environment creation, direnv
-    allow, git init and [_.pscaf] metadata.
+    A new stack is one module in crates/pscaf-templates/src/stacks/: it
+    contributes templates, tasks, metadata, detection rules and diagnostics
+    for one language or framework via the pscaf-plugin SDK. Stacks are
+    discovered by pscaf-plugin from the compiled-in plugin set; optional
+    hooks integrate with pscaf doctor for diagnosis and repair.
 
-PSCAF 0.1.0                       2026-12-16                          PSCAF(1)
+pscaf 2.0.1                       2026-12-31                          PSCAF(1)

@@ -123,4 +123,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init cpp -h, pscaf doctor -h, pscaf stacks,
     cmake(1), ctest(1), cpack(1), mise(1)
 
-PSCAF-INIT-C(1) 0.1.0 2026-12-16 PSCAF-INIT-C(1)
+PSCAF-INIT-C(1) 2.0.1 2026-12-31 PSCAF-INIT-C(1)

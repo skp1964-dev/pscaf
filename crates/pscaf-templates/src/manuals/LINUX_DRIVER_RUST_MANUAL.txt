@@ -128,4 +128,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init linux-driver-c -h, pscaf doctor -h,
     pscaf stacks, make(1), cargo(1), rustc(1)
 
-PSCAF-INIT-LINUX-DRIVER-RUST(1) 0.1.0 2026-12-16 PSCAF-INIT-LINUX-DRIVER-RUST(1)
+PSCAF-INIT-LINUX-DRIVER-RUST(1) 2.0.1 2026-12-31 PSCAF-INIT-LINUX-DRIVER-RUST(1)

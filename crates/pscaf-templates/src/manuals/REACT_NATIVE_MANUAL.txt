@@ -139,4 +139,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init react -h, pscaf doctor -h, pscaf stacks,
     react-native(1), node(1), npm(1), mise(1)
 
-PSCAF-INIT-REACT-NATIVE(1) 0.1.0 2026-12-16 PSCAF-INIT-REACT-NATIVE(1)
+PSCAF-INIT-REACT-NATIVE(1) 2.0.1 2026-12-31 PSCAF-INIT-REACT-NATIVE(1)

@@ -107,4 +107,4 @@ SEE ALSO
     pscaf -h, pscaf init <stack> -h, pscaf doctor -h, pscaf stacks -h,
     mise(1), direnv(1)
 
-PSCAF-INIT 0.1.0                  2026-12-16                  PSCAF-INIT(1)
+PSCAF-INIT 2.0.1                  2026-12-31                  PSCAF-INIT(1)

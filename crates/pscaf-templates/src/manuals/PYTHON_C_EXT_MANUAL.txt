@@ -124,4 +124,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf doctor -h, pscaf stacks,
     cmake(1), python3(1), mise(1)
 
-PSCAF-INIT-PYTHON-C-EXT(1) 0.1.0 2026-12-16 PSCAF-INIT-PYTHON-C-EXT(1)
+PSCAF-INIT-PYTHON-C-EXT(1) 2.0.1 2026-12-31 PSCAF-INIT-PYTHON-C-EXT(1)

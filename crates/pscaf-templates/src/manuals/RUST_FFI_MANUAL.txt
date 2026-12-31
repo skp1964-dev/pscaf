@@ -125,4 +125,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init cargo -h, pscaf doctor -h, pscaf stacks,
     cargo(1), rustc(1), mise(1)
 
-PSCAF-INIT-RUST-FFI(1) 0.1.0 2026-12-16 PSCAF-INIT-RUST-FFI(1)
+PSCAF-INIT-RUST-FFI(1) 2.0.1 2026-12-31 PSCAF-INIT-RUST-FFI(1)

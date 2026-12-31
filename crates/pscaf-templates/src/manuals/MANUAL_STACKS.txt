@@ -44,4 +44,4 @@ EXIT STATUS
 SEE ALSO
     pscaf -h, pscaf init -h, pscaf doctor -h
 
-PSCAF-STACKS 0.1.0                2026-12-16                 PSCAF-STACKS(1)
+PSCAF-STACKS 2.0.1                2026-12-31                 PSCAF-STACKS(1)

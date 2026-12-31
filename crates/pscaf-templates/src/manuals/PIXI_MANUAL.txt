@@ -153,4 +153,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init uv -h, pscaf doctor -h, pscaf stacks,
     pixi(1), mise(1), ruff(1), pytest(1), direnv(1)
 
-PSCAF-INIT-PIXI(1) 0.1.0 2026-12-16 PSCAF-INIT-PIXI(1)
+PSCAF-INIT-PIXI(1) 2.0.1 2026-12-31 PSCAF-INIT-PIXI(1)

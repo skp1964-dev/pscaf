@@ -132,4 +132,4 @@ SEE ALSO
     pscaf -h, pscaf init -h, pscaf init node -h, pscaf doctor -h, pscaf stacks,
     node(1), npm(1), tsc(1), mise(1), direnv(1)
 
-PSCAF-INIT-NODE-TS(1) 0.1.0 2026-12-16 PSCAF-INIT-NODE-TS(1)
+PSCAF-INIT-NODE-TS(1) 2.0.1 2026-12-31 PSCAF-INIT-NODE-TS(1)
