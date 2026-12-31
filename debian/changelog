@@ -1,3 +1,9 @@
+pscaf (2.0.1) unstable; urgency=medium
+
+  * Phase 6 cutover: rename binary pscafng→pscaf, deploy Rust binary via chezmoi, drop Python fallback
+
+ -- skp1964-dev <294555602+skp1964-dev@users.noreply.github.com>  Thu, 31 Dec 2026 19:44:01 +0800
+
 pscaf (2.0.0) unstable; urgency=medium
 
   * Rust 2.0 baseline: normalized lifecycle workflow scaffolding (Makefile,
